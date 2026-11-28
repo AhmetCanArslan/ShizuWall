@@ -55,7 +55,6 @@ class ForegroundDetectionService : Service() {
         private const val SETTLE_RECHECK_MS = 350L
 
         private const val RETRY_DELAY_MS = 300L
-        private const val UNMANAGED_ALLOW_THROTTLE_MS = 2000L
         private const val BLOCK_CONFIRM_DELAY_MS = 900L
         private val SMART_MODES = setOf(FirewallMode.SMART_FOREGROUND, FirewallMode.HYBRID)
 
@@ -136,8 +135,6 @@ class ForegroundDetectionService : Service() {
     @Volatile private var dynamicImePackages: Set<String> = emptySet()
     @Volatile private var selectedPackages: Set<String> = emptySet()
     @Volatile private var cachedAppModes: Map<String, Int> = emptyMap()
-    @Volatile private var lastUnmanagedAllowedPackage: String? = null
-    @Volatile private var lastUnmanagedAllowedAtMs: Long = 0L
 
     private fun startForegroundService() {
         try {
@@ -424,9 +421,6 @@ class ForegroundDetectionService : Service() {
                 }
             }
 
-            if (!isPlatformSkip && !isSelected) {
-                allowUnmanagedPackage(newPackage)
-            }
             return
         }
 
@@ -554,34 +548,6 @@ class ForegroundDetectionService : Service() {
                 withContext(Dispatchers.Main) { updateNotification(null) }
             } catch (e: Exception) {
                 Log.e(TAG, "Error blocking $packageName", e)
-            }
-        }
-    }
-
-    private suspend fun allowUnmanagedPackage(packageName: String) {
-        withContext(Dispatchers.IO) {
-            try {
-                val now = System.currentTimeMillis()
-                if (packageName == lastUnmanagedAllowedPackage &&
-                    now - lastUnmanagedAllowedAtMs < UNMANAGED_ALLOW_THROTTLE_MS
-                ) {
-                    return@withContext
-                }
-
-                val executor = getShellExecutor()
-                val result = execWithRetry(executor, FirewallCommands.unblock(packageName))
-                if (result.isEffectivelySuccess) {
-                    lastUnmanagedAllowedPackage = packageName
-                    lastUnmanagedAllowedAtMs = now
-                    Log.d(TAG, "$packageName -> [unmanaged] allowed")
-                } else {
-                    val err = result.stderr.ifEmpty { result.stdout }
-                    Log.w(TAG, "Failed to allow unmanaged package $packageName: $err")
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed unmanaged allow for $packageName", e)
             }
         }
     }
