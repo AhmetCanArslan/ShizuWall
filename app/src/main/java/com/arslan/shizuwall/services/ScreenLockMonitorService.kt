@@ -16,6 +16,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.arslan.shizuwall.FirewallMode
 import com.arslan.shizuwall.R
+import com.arslan.shizuwall.receivers.FirewallControlReceiver
 import com.arslan.shizuwall.receivers.ScreenLockModeReceiver
 import com.arslan.shizuwall.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
@@ -30,9 +31,9 @@ class ScreenLockMonitorService : Service() {
 
     companion object {
         private const val TAG = "ScreenLockMonitorSvc"
+        private const val UNLOCK_CHECK_INTERVAL_MS = 500L
         private const val CHANNEL_ID = "screen_lock_mode_channel"
         private const val NOTIFICATION_ID = 4003
-        private const val UNLOCK_CHECK_INTERVAL_MS = 500L
 
         fun sync(context: Context) {
             val appContext = context.applicationContext
@@ -42,7 +43,7 @@ class ScreenLockMonitorService : Service() {
             val mode = FirewallMode.fromName(
                 prefs.getString(MainActivity.KEY_FIREWALL_MODE, FirewallMode.DEFAULT.name)
             )
-            val shouldRun = enabled && (mode == FirewallMode.SCREEN_LOCK_MODE || mode == FirewallMode.HYBRID)
+            val shouldRun = enabled && mode.watchesScreenLock()
 
             ScreenLockModeWatchdogWorker.sync(appContext, shouldRun)
 
@@ -63,109 +64,56 @@ class ScreenLockMonitorService : Service() {
     private var receiverRegistered = false
     private val serviceJob = SupervisorJob()
     private val serviceScope = CoroutineScope(Dispatchers.Main.immediate + serviceJob)
-    private var unlockCheckJob: Job? = null
     private var pendingLockJob: Job? = null
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == MainActivity.KEY_FIREWALL_ENABLED || key == MainActivity.KEY_FIREWALL_MODE) {
-            if (!isModeActive()) {
-                stopSelf()
-            }
-        } else if (key == MainActivity.KEY_APP_MODES) {
-            if (isModeActive()) {
-                reconcileCurrentState()
-            }
+        when (key) {
+            MainActivity.KEY_FIREWALL_ENABLED, MainActivity.KEY_FIREWALL_MODE -> if (!isModeActive()) stopSelf()
+            MainActivity.KEY_APP_MODES -> reconcileCurrentState()
         }
     }
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent?) {
-            val action = intent?.action ?: return
             if (!isModeActive()) return
-
-            when (action) {
-                Intent.ACTION_SCREEN_OFF -> {
-                    pendingLockJob?.cancel()
-                    unlockCheckJob?.cancel()
-                    startLockDelay()
-                }
-
-                Intent.ACTION_USER_PRESENT -> {
-                    pendingLockJob?.cancel()
-                    unlockCheckJob?.cancel()
-                    dispatchToReceiver(Intent.ACTION_USER_PRESENT)
-                }
-
-                Intent.ACTION_SCREEN_ON -> {
-                    pendingLockJob?.cancel()
-                    startUnlockPolling()
+            pendingLockJob?.cancel()
+            when (intent?.action) {
+                Intent.ACTION_SCREEN_OFF -> startLockDelay()
+                Intent.ACTION_USER_PRESENT -> setLockBlocked(false)
+                Intent.ACTION_SCREEN_ON -> pendingLockJob = serviceScope.launch {
+                    while (ScreenLockModeReceiver.isDeviceLocked(context)) delay(UNLOCK_CHECK_INTERVAL_MS)
+                    setLockBlocked(false)
                 }
             }
         }
     }
 
     private fun startLockDelay() {
-        pendingLockJob?.cancel()
+        val delaySeconds = prefs
+            .getInt(MainActivity.KEY_SCREEN_LOCK_DELAY_SECONDS, MainActivity.DEFAULT_SCREEN_LOCK_DELAY_SECONDS)
+            .coerceIn(2, 10)
         pendingLockJob = serviceScope.launch {
-            if (!isModeActive()) return@launch
-
-            val delaySeconds = prefs
-                .getInt(
-                    MainActivity.KEY_SCREEN_LOCK_DELAY_SECONDS,
-                    MainActivity.DEFAULT_SCREEN_LOCK_DELAY_SECONDS
-                )
-                .coerceIn(2, 10)
-
             delay(delaySeconds * 1000L)
-
-            if (!isModeActive()) return@launch
-            if (ScreenLockModeReceiver.isDeviceLocked(this@ScreenLockMonitorService)) {
-                dispatchToReceiver(Intent.ACTION_SCREEN_OFF)
-            }
-        }
-    }
-
-    private fun startUnlockPolling() {
-        unlockCheckJob?.cancel()
-        unlockCheckJob = serviceScope.launch {
-            while (isModeActive()) {
-                if (!ScreenLockModeReceiver.isDeviceLocked(this@ScreenLockMonitorService)) {
-                    dispatchToReceiver(Intent.ACTION_USER_PRESENT)
-                    return@launch
-                }
-
-                delay(UNLOCK_CHECK_INTERVAL_MS)
-            }
+            if (isModeActive() && ScreenLockModeReceiver.isDeviceLocked(this@ScreenLockMonitorService)) setLockBlocked(true)
         }
     }
 
     private fun reconcileCurrentState() {
         if (!isModeActive()) return
-
-        val activePackages =
-            prefs.getStringSet(MainActivity.KEY_ACTIVE_PACKAGES, emptySet()) ?: emptySet()
-        val hasActiveBlocks = activePackages.any { it.isNotBlank() }
         val locked = ScreenLockModeReceiver.isDeviceLocked(this)
-
-        when {
-            locked && !hasActiveBlocks -> {
-                Log.d(TAG, "Reconcile: locked with no active blocks, requesting lock action")
-                dispatchToReceiver(Intent.ACTION_SCREEN_OFF)
-            }
-
-            !locked && hasActiveBlocks -> {
-                Log.d(TAG, "Reconcile: unlocked with active blocks, requesting unlock action")
-                dispatchToReceiver(Intent.ACTION_USER_PRESENT)
-            }
-        }
+        val blocked = ScreenLockModeReceiver.lockTargets(prefs, MainActivity.KEY_ACTIVE_PACKAGES).isNotEmpty()
+        if (locked != blocked) setLockBlocked(locked)
     }
 
-    private fun dispatchToReceiver(action: String) {
-        try {
-            ScreenLockModeReceiver().handleAction(this@ScreenLockMonitorService, action)
-        } catch (t: Throwable) {
-            Log.e(TAG, "Failed to process screen action=$action", t)
-        }
+    private fun setLockBlocked(block: Boolean) {
+        val keys = ScreenLockModeReceiver.lockTargets(prefs, if (block) MainActivity.KEY_SELECTED_APPS else MainActivity.KEY_ACTIVE_PACKAGES)
+        if (keys.isEmpty()) return
+        sendBroadcast(Intent(this, FirewallControlReceiver::class.java).apply {
+            action = MainActivity.ACTION_FIREWALL_CONTROL
+            putExtra(MainActivity.EXTRA_FIREWALL_ENABLED, block)
+            putExtra(MainActivity.EXTRA_PACKAGES_CSV, keys.joinToString(","))
+            putExtra(FirewallControlReceiver.EXTRA_AUTOMATION_EVENT, true)
+        })
     }
 
     override fun onCreate() {
@@ -206,8 +154,6 @@ class ScreenLockMonitorService : Service() {
     }
 
     override fun onDestroy() {
-        pendingLockJob?.cancel()
-        unlockCheckJob?.cancel()
         serviceScope.cancel()
         try {
             prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
@@ -230,7 +176,7 @@ class ScreenLockMonitorService : Service() {
         val mode = FirewallMode.fromName(
             prefs.getString(MainActivity.KEY_FIREWALL_MODE, FirewallMode.DEFAULT.name)
         )
-        return enabled && (mode == FirewallMode.SCREEN_LOCK_MODE || mode == FirewallMode.HYBRID)
+        return enabled && mode.watchesScreenLock()
     }
 
     private fun createNotificationChannel() {
