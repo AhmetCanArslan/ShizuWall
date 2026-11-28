@@ -7,7 +7,7 @@ import org.json.JSONObject
 object FirewallTargets {
 
     const val APP_MODE_INHERIT = 0
-    const val APP_MODE_NEVER_BLOCK = 1
+    const val APP_MODE_SMART_FOREGROUND = 1
     const val APP_MODE_SCREEN_LOCK = 2
 
     fun parseAppModes(json: String?): Map<String, Int> {
@@ -23,11 +23,13 @@ object FirewallTargets {
         }
     }
 
-    fun hybridBlocks(appMode: Int, isDeviceLocked: Boolean): Boolean = when (appMode) {
-        APP_MODE_NEVER_BLOCK -> false
-        APP_MODE_SCREEN_LOCK -> isDeviceLocked
-        else -> true
-    }
+    fun hybridBlocks(appMode: Int, isDeviceLocked: Boolean): Boolean = appMode != APP_MODE_SCREEN_LOCK || isDeviceLocked
+
+    fun isForegroundManaged(mode: FirewallMode, appMode: Int): Boolean =
+        mode == FirewallMode.SMART_FOREGROUND || (mode == FirewallMode.HYBRID && appMode == APP_MODE_SMART_FOREGROUND)
+
+    fun followsScreenLock(mode: FirewallMode, appMode: Int): Boolean =
+        mode == FirewallMode.SCREEN_LOCK_MODE || (mode == FirewallMode.HYBRID && appMode == APP_MODE_SCREEN_LOCK)
 
     fun effectiveBlockList(
         mode: FirewallMode,

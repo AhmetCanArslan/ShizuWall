@@ -361,12 +361,7 @@ class ForegroundDetectionService : Service() {
 
     private fun speculativelyAllowIfManaged(packageName: String) {
         if (!cachedFirewallEnabled) return
-        val mode = cachedFirewallMode
-        if (mode != FirewallMode.SMART_FOREGROUND && mode != FirewallMode.HYBRID) return
-        val appMode = cachedAppModes[packageName] ?: 0
-        val isSmartForegroundApp = mode == FirewallMode.SMART_FOREGROUND ||
-                (mode == FirewallMode.HYBRID && appMode == 1)
-        if (!isSmartForegroundApp) return
+        if (!FirewallTargets.isForegroundManaged(cachedFirewallMode, cachedAppModes[packageName] ?: FirewallTargets.APP_MODE_INHERIT)) return
         if (!isPackageSelected(packageName) || shouldAlwaysSkipPackage(packageName)) return
 
         serviceScope.launch(Dispatchers.IO) {
@@ -398,14 +393,12 @@ class ForegroundDetectionService : Service() {
     }
 
     private suspend fun processPackageChange(newPackage: String) {
-        if ((cachedFirewallMode != FirewallMode.SMART_FOREGROUND && cachedFirewallMode != FirewallMode.HYBRID) || !cachedFirewallEnabled) return
+        if (cachedFirewallMode !in SMART_MODES || !cachedFirewallEnabled) return
         if (newPackage == currentForegroundPackage) return
 
         val isPlatformSkip = shouldAlwaysSkipPackage(newPackage)
         val isSelected = isPackageSelected(newPackage)
-        val appMode = cachedAppModes[newPackage] ?: 0
-        val isSmartForegroundApp = cachedFirewallMode == FirewallMode.SMART_FOREGROUND || (cachedFirewallMode == FirewallMode.HYBRID && appMode == 1)
-        val shouldManage = isSelected && !isPlatformSkip && isSmartForegroundApp
+        val shouldManage = isSelected && !isPlatformSkip && FirewallTargets.isForegroundManaged(cachedFirewallMode, cachedAppModes[newPackage] ?: FirewallTargets.APP_MODE_INHERIT)
 
         if (!shouldManage) {
             currentForegroundPackage = newPackage

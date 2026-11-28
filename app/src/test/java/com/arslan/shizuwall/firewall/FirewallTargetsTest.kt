@@ -54,9 +54,9 @@ class FirewallTargetsTest {
     }
 
     @Test
-    fun hybridHonoursNeverBlockOverride() {
-        val modes = mapOf("com.a" to FirewallTargets.APP_MODE_NEVER_BLOCK)
-        assertEquals(listOf("com.b", "10:com.a"), block(FirewallMode.HYBRID, false, modes))
+    fun hybridBlocksSmartForegroundAppsUntilForeground() {
+        val modes = mapOf("com.a" to FirewallTargets.APP_MODE_SMART_FOREGROUND)
+        assertEquals(candidates, block(FirewallMode.HYBRID, false, modes))
     }
 
     @Test
@@ -68,15 +68,35 @@ class FirewallTargetsTest {
 
     @Test
     fun hybridOverridesAreKeyedPerClone() {
-        val modes = mapOf("10:com.a" to FirewallTargets.APP_MODE_NEVER_BLOCK)
+        val modes = mapOf("10:com.a" to FirewallTargets.APP_MODE_SCREEN_LOCK)
         assertEquals(listOf("com.a", "com.b"), block(FirewallMode.HYBRID, false, modes))
+    }
+
+    @Test
+    fun foregroundManagedAppsAreBlockedUntilForeground() {
+        val modes = candidates.associateWith { FirewallTargets.APP_MODE_SMART_FOREGROUND }
+        FirewallMode.values().forEach { mode ->
+            val managed = candidates.filter { FirewallTargets.isForegroundManaged(mode, modes.getValue(it)) }
+            assertTrue(mode.name, block(mode, false, modes).containsAll(managed))
+        }
+    }
+
+    @Test
+    fun screenLockAppsAreBlockedOnlyWhileLocked() {
+        val modes = mapOf("com.b" to FirewallTargets.APP_MODE_SCREEN_LOCK)
+        listOf(FirewallMode.SCREEN_LOCK_MODE, FirewallMode.HYBRID).forEach { mode ->
+            val lockKeys = candidates.filter { FirewallTargets.followsScreenLock(mode, modes[it] ?: FirewallTargets.APP_MODE_INHERIT) }
+            assertTrue(mode.name, block(mode, true, modes).containsAll(lockKeys))
+            assertTrue(mode.name, block(mode, false, modes).none { it in lockKeys })
+            assertEquals(mode.name, candidates - lockKeys.toSet(), block(mode, false, modes))
+        }
     }
 
     @Test
     fun hybridBlocksForUnknownOverrideValue() {
         assertTrue(FirewallTargets.hybridBlocks(FirewallTargets.APP_MODE_INHERIT, false))
         assertTrue(FirewallTargets.hybridBlocks(99, false))
-        assertFalse(FirewallTargets.hybridBlocks(FirewallTargets.APP_MODE_NEVER_BLOCK, true))
+        assertTrue(FirewallTargets.hybridBlocks(FirewallTargets.APP_MODE_SMART_FOREGROUND, false))
     }
 
     @Test
