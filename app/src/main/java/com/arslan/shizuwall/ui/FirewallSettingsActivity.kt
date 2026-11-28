@@ -284,8 +284,8 @@ class FirewallSettingsActivity : BaseActivity() {
         val showSkipConfirm = mode == FirewallMode.DEFAULT
         cardSkipConfirm.visibility = if (showSkipConfirm) View.VISIBLE else View.GONE
 
-        cardScreenLockDelay.visibility = if (mode == FirewallMode.SCREEN_LOCK_MODE || mode == FirewallMode.HYBRID) View.VISIBLE else View.GONE
-        if (mode == FirewallMode.SCREEN_LOCK_MODE || mode == FirewallMode.HYBRID) {
+        cardScreenLockDelay.visibility = if (mode.watchesScreenLock()) View.VISIBLE else View.GONE
+        if (mode.watchesScreenLock()) {
             updateScreenLockDelaySummary()
         }
 

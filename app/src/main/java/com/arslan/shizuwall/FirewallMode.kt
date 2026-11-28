@@ -25,5 +25,7 @@ enum class FirewallMode {
     fun requiresForegroundDetection(): Boolean =
         this == SMART_FOREGROUND || this == HYBRID || this == FOCUS_TRACKER
 
+    fun watchesScreenLock(): Boolean = this == SCREEN_LOCK_MODE || this == HYBRID
+
     fun unavailableInVpn(): Boolean = requiresForegroundDetection() || this == SCREEN_LOCK_MODE
 }

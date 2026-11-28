@@ -72,7 +72,7 @@ class FirewallControlReceiver : BroadcastReceiver() {
     }
 
     private suspend fun warnScreenLockFailure(context: Context, mode: FirewallMode) {
-        if (mode != FirewallMode.SCREEN_LOCK_MODE && mode != FirewallMode.HYBRID) return
+        if (!mode.watchesScreenLock()) return
         withContext(Dispatchers.Main) {
             Toast.makeText(context, context.getString(R.string.screen_lock_mode_operation_failed), Toast.LENGTH_SHORT).show()
         }
