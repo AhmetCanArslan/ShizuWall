@@ -11,7 +11,9 @@ import com.arslan.shizuwall.ui.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.TextView
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import android.view.View
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
@@ -488,13 +490,15 @@ class LadbSetupActivity : BaseActivity(), AdbPortListener {
         ladbManager.getSavedConnectPort().takeIf { it > 0 }?.let { etManualPort.setText(it.toString()) }
 
         lifecycleScope.launch {
-            while (true) {
-                val running = withContext(Dispatchers.IO) { daemonManager.isDaemonRunning() }
-                if (isDaemonRunning != running) {
-                    isDaemonRunning = running
-                    updateStatus()
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    val running = withContext(Dispatchers.IO) { daemonManager.isDaemonRunning() }
+                    if (isDaemonRunning != running) {
+                        isDaemonRunning = running
+                        updateStatus()
+                    }
+                    delay(2000)
                 }
-                delay(2000)
             }
         }
 
