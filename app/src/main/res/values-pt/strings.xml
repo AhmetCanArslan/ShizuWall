@@ -529,4 +529,5 @@
     <string name="update_check_failed">Não foi possível verificar atualizações</string>
     <string name="update_skip_version">Ignorar esta versão</string>
     <string name="auto_check_updates">Verificar atualizações automaticamente</string>
+    <string name="helper_message">Esta cópia do ShizuWall é um auxiliar para este perfil. Continue usando o ShizuWall que você instalou primeiro.</string>
 </resources>

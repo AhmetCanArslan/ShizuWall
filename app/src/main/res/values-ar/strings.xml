@@ -535,4 +535,5 @@
     <string name="update_check_failed">تعذّر التحقق من التحديثات</string>
     <string name="update_skip_version">تخطي هذا الإصدار</string>
     <string name="auto_check_updates">التحقق من التحديثات تلقائيًا</string>
+    <string name="helper_message">هذه النسخة من ShizuWall هي مساعد لهذا الملف الشخصي. يرجى الاستمرار في استخدام ShizuWall الذي ثبّته أولاً.</string>
 </resources>

@@ -533,4 +533,5 @@
     <string name="dismiss">Dismiss</string>
     <string name="update_skip_version">Skip this version</string>
     <string name="auto_check_updates">Auto check updates</string>
+    <string name="helper_message">This copy of ShizuWall is a helper for this profile. Please keep using the ShizuWall you installed first.</string>
 </resources>

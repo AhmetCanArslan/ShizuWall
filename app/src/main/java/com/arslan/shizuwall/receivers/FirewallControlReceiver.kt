@@ -34,6 +34,7 @@ class FirewallControlReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != MainActivity.ACTION_FIREWALL_CONTROL) return
+        if (context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE).getBoolean(MainActivity.KEY_HELPER, false)) return
 
         val pending = goAsync()
         val enabled = intent.getBooleanExtra(MainActivity.EXTRA_FIREWALL_ENABLED, false)

@@ -531,4 +531,5 @@
     <string name="update_check_failed">No se pudo buscar actualizaciones</string>
     <string name="update_skip_version">Omitir esta versión</string>
     <string name="auto_check_updates">Buscar actualizaciones automáticamente</string>
+    <string name="helper_message">Esta copia de ShizuWall es un asistente para este perfil. Sigue usando el ShizuWall que instalaste primero.</string>
 </resources>

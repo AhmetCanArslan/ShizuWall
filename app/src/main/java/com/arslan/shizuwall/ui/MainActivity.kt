@@ -107,6 +107,7 @@ class MainActivity : BaseActivity() {
         const val KEY_SELECTED_APPS = "selected_apps"
         const val KEY_SELECTED_COUNT = "selected_count"
         const val KEY_VPN_PARKED_APPS = "vpn_parked_apps"
+        const val KEY_HELPER = "helper"
         const val KEY_FAVORITE_APPS = "favorite_apps"
         const val KEY_FIREWALL_ENABLED = "firewall_enabled"
         const val KEY_ACTIVE_PACKAGES = "active_packages"
@@ -348,6 +349,14 @@ class MainActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         
         sharedPreferences = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        if (sharedPreferences.getBoolean(KEY_HELPER, false)) {
+            MaterialAlertDialogBuilder(this)
+                .setMessage(R.string.helper_message)
+                .setCancelable(false)
+                .setPositiveButton(android.R.string.ok) { _, _ -> finish() }
+                .show()
+            return
+        }
         isFirewallEnabled = loadFirewallEnabled()
 
         enableEdgeToEdge()

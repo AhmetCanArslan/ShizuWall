@@ -17,6 +17,11 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     
+    <permission
+        android:name="${applicationId}.permission.HELPER"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="${applicationId}.permission.HELPER" />
+
     <application
         android:name=".ShizuWallApp"
         android:allowBackup="true"
@@ -102,6 +107,11 @@
                 <action android:name="shizuwall.CONTROL" />
             </intent-filter>
         </receiver>
+
+        <receiver
+            android:name=".receivers.HelperReceiver"
+            android:exported="true"
+            android:permission="${applicationId}.permission.HELPER" />
 
         <receiver
             android:name=".receivers.ProfileControlReceiver"
