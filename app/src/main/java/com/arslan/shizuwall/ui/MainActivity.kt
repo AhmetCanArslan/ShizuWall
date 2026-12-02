@@ -1770,7 +1770,7 @@ class MainActivity : BaseActivity() {
                         PackageManager.MATCH_DISABLED_COMPONENTS or
                         PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS
                 } else {
-                    PackageManager.GET_PERMISSIONS
+                    PackageManager.GET_PERMISSIONS or PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS
                 }
                 val packages = pm.getInstalledPackages(queryFlags)
 
@@ -2544,7 +2544,7 @@ class MainActivity : BaseActivity() {
             val maybeApp = withContext(Dispatchers.IO) {
                 try {
                     val pm = packageManager
-                    val pi = pm.getPackageInfo(pkg, 0)
+                    val pi = pm.getPackageInfo(pkg, PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS)
                     val ai = pi.applicationInfo ?: return@withContext null
                     if (!ai.enabled) return@withContext null
                     val isSystemApp = (ai.flags and ApplicationInfo.FLAG_SYSTEM) != 0

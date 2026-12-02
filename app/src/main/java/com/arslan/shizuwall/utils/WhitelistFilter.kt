@@ -26,7 +26,7 @@ object WhitelistFilter {
 
     fun compute(context: Context, selectedPkgs: List<String>, showSystemApps: Boolean): WhitelistResult {
         val pm = context.packageManager
-        val packages = pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+        val packages = pm.getInstalledPackages(PackageManager.GET_PERMISSIONS or PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS)
         val selfPkg = context.packageName
         val toBlock = mutableListOf<String>()
         val toAllow = mutableListOf<String>()
