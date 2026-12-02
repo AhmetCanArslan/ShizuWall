@@ -47,7 +47,8 @@ object FirewallUtils {
         if (!enabled) return false
         val savedElapsed = prefs.getLong(MainActivity.KEY_FIREWALL_SAVED_ELAPSED, -1L)
         if (savedElapsed == -1L) return false
-        return SystemClock.elapsedRealtime() >= savedElapsed
+        return SystemClock.elapsedRealtime() >= savedElapsed ||
+            WorkingMode.fromName(prefs.getString(MainActivity.KEY_WORKING_MODE, null)) == WorkingMode.VPN
     }
 
     fun loadSelectedApps(context: Context, prefs: SharedPreferences): List<String> {
@@ -344,6 +345,7 @@ object FirewallUtils {
             .putStringSet(MainActivity.KEY_SELECTED_APPS, next)
             .putInt(MainActivity.KEY_SELECTED_COUNT, next.size)
             .putStringSet(MainActivity.KEY_VPN_PARKED_APPS, if (vpn) parked + secondary else emptySet())
+        if (vpn && !loadFirewallEnabled(prefs)) edit.remove(MainActivity.KEY_FIREWALL_ENABLED)
         if (vpn && firewallMode(prefs).unavailableInVpn()) {
             edit.putString(MainActivity.KEY_FIREWALL_MODE, FirewallMode.ADAPTIVE.name)
                 .putBoolean(MainActivity.KEY_SKIP_ENABLE_CONFIRM, true)

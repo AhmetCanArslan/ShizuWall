@@ -9,6 +9,8 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.Settings
+import android.net.VpnService
+import android.os.SystemClock
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import com.arslan.shizuwall.receivers.FirewallControlReceiver
@@ -28,7 +30,11 @@ class ShizuWallApp : Application() {
     override fun onCreate() {
         super.onCreate()
         AppCompatDelegate.setDefaultNightMode(getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE).getInt(MainActivity.KEY_NIGHT_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM))
-        if (WorkingMode.of(this) == WorkingMode.VPN) FirewallVpnService.apply(this) {}
+        if (WorkingMode.of(this) == WorkingMode.VPN) {
+            val prefs = getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+            if (FirewallUtils.loadFirewallEnabled(prefs) && SystemClock.elapsedRealtime() < prefs.getLong(MainActivity.KEY_FIREWALL_SAVED_ELAPSED, 0L)) VpnService.prepare(this)
+            FirewallVpnService.apply(this) {}
+        }
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) { startedActivities++ }
             override fun onActivityStopped(activity: Activity) { startedActivities-- }
