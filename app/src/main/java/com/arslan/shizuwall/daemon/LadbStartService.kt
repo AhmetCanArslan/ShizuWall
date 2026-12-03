@@ -79,10 +79,13 @@ class LadbStartService : Service() {
         super.onDestroy()
     }
 
+    private fun wanted() = WorkingMode.of(this) == WorkingMode.LADB &&
+        getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE).getBoolean(MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, false)
+
     private suspend fun run() {
         val daemon = PersistentDaemonManager(this)
-        while (WorkingMode.of(this) == WorkingMode.LADB && !daemon.isDaemonRunning() && !start(daemon)) delay(RETRY_DELAY_MS)
-        if (enableFirewall && WorkingMode.of(this) == WorkingMode.LADB) {
+        while (wanted() && !daemon.isDaemonRunning() && !start(daemon)) delay(RETRY_DELAY_MS)
+        if (enableFirewall && wanted()) {
             FirewallUtils.toggle(this, getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE), true)
         }
         stopSelf()
