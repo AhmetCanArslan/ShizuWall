@@ -296,10 +296,12 @@ class LadbSetupActivity : BaseActivity(), AdbPortListener {
             .setMessage(R.string.enter_pairing_code_hint)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.open_developer_settings) { _, _ ->
-                val intent = Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
-                
+                val key = "toggle_adb_wireless"
+                startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .putExtra(":settings:fragment_args_key", key)
+                    .putExtra(":settings:show_fragment_args", android.os.Bundle().apply { putString(":settings:fragment_args_key", key) }))
+
                 proceedWithPairing()
             }
             .show()
