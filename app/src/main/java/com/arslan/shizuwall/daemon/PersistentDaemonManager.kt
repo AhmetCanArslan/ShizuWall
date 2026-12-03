@@ -67,7 +67,7 @@ class PersistentDaemonManager(private val context: Context) {
             FileOutputStream(tokenFile).use { it.write(regenerateToken().toByteArray()) }
 
             onProgress("Stopping existing daemon...")
-            ladb.execShell("pkill -f 'com.arslan.shizuwall.daemon.[S]ystemDaemon' 2>/dev/null || true")
+            ladb.execShell("pkill -9 -f 'com.arslan.shizuwall.daemon.[S]ystemDaemon' 2>/dev/null || true")
             delay(500)
 
             onProgress("Moving files to /data/local/tmp/...")

@@ -63,7 +63,7 @@ class AdbDaemonBootstrap(private val context: Context) {
             fi
             rm -f "${'$'}PID_FILE"
         fi
-        pkill -f 'com.arslan.shizuwall.daemon.SystemDaemon' 2>/dev/null
+        pkill -9 -f 'com.arslan.shizuwall.daemon.SystemDaemon' 2>/dev/null
         sleep 1
 
         : > "${'$'}LOG_FILE"

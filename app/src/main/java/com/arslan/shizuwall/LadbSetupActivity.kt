@@ -544,7 +544,7 @@ class LadbSetupActivity : BaseActivity(), AdbPortListener {
         btnKillDaemon.setOnClickListener {
             appendLog(getString(R.string.log_killing_daemon))
             lifecycleScope.launch {
-                val cmd = "kill \$(cat /data/local/tmp/daemon.pid 2>/dev/null) 2>/dev/null; pkill -f 'com.arslan.shizuwall.daemon.[S]ystemDaemon'"
+                val cmd = "kill \$(cat /data/local/tmp/daemon.pid 2>/dev/null) 2>/dev/null; pkill -9 -f 'com.arslan.shizuwall.daemon.[S]ystemDaemon'"
                 isDaemonRunning = withContext(Dispatchers.IO) {
                     if (ladbManager.isConnected()) ladbManager.execShell(cmd) else daemonManager.executeCommand(cmd)
                     delay(300)

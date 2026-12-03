@@ -300,7 +300,7 @@ class SettingsActivity : BaseActivity() {
             )
 
             if (mode == "LADB") {
-                executor.exec("kill \\$(cat /data/local/tmp/daemon.pid 2>/dev/null) 2>/dev/null; pkill -f 'com.arslan.shizuwall.daemon.SystemDaemon' 2>/dev/null || true")
+                executor.exec("kill \\$(cat /data/local/tmp/daemon.pid 2>/dev/null) 2>/dev/null; pkill -9 -f 'com.arslan.shizuwall.daemon.SystemDaemon' 2>/dev/null || true")
             }
 
             chainResult.success

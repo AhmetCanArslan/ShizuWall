@@ -33,7 +33,7 @@ if [ -f "$PID_FILE" ]; then
     rm -f "$PID_FILE"
 fi
 
-pkill -f 'com.arslan.shizuwall.daemon.SystemDaemon' 2>/dev/null || true
+pkill -9 -f 'com.arslan.shizuwall.daemon.SystemDaemon' 2>/dev/null || true
 sleep 1
 
 : > "$LOG_FILE"
