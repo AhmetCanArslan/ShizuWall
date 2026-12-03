@@ -94,20 +94,28 @@ class LadbStartService : Service() {
 
     private suspend fun start(daemon: PersistentDaemonManager): Boolean {
         Settings.Global.putInt(contentResolver, Settings.Global.ADB_ENABLED, 1)
+        Settings.Global.putLong(contentResolver, ADB_ALLOWED_CONNECTION_TIME, 0L)
         Settings.Global.putInt(contentResolver, ADB_WIFI_ENABLED, 1)
-        val (host, port) = withTimeoutOrNull(DISCOVERY_TIMEOUT_MS) { discover() } ?: return false
-        LadbManager.getInstance(this).saveConnectConfig(host, port)
-        return daemon.installDaemon {}
+        val refused = mutableSetOf<Int>()
+        repeat(CONNECT_ATTEMPTS) { attempt ->
+            delay(attempt * CONNECT_BACKOFF_MS)
+            if (!wanted()) return false
+            val (host, port) = withTimeoutOrNull(DISCOVERY_TIMEOUT_MS) { discover(refused) } ?: return false
+            LadbManager.getInstance(this).saveConnectConfig(host, port)
+            if (daemon.installDaemon {}) return true
+            refused += port
+        }
+        return false
     }
 
-    private suspend fun discover(): Pair<String, Int> = suspendCancellableCoroutine { cont ->
+    private suspend fun discover(refused: Set<Int>): Pair<String, Int> = suspendCancellableCoroutine { cont ->
         val local = NetworkInterface.getNetworkInterfaces().toList()
             .flatMap { it.inetAddresses.toList() }.mapNotNull { it.hostAddress }.toSet()
         lateinit var finder: AdbPortFinder
         finder = AdbPortFinder(this, object : AdbPortListener {
             override fun onPairingPortFound(host: String, port: Int) = Unit
             override fun onConnectPortFound(host: String, port: Int) {
-                if (host !in local || !cont.isActive) return
+                if (host !in local || port in refused || !cont.isActive) return
                 finder.stopDiscovery()
                 cont.resume(host to port)
             }
@@ -118,6 +126,9 @@ class LadbStartService : Service() {
 
     companion object {
         private const val ADB_WIFI_ENABLED = "adb_wifi_enabled"
+        private const val ADB_ALLOWED_CONNECTION_TIME = "adb_allowed_connection_time"
+        private const val CONNECT_ATTEMPTS = 5
+        private const val CONNECT_BACKOFF_MS = 2_000L
         private const val EXTRA_ENABLE = "enable"
         private const val CHANNEL_ID = "ladb_start"
         private const val NOTIFICATION_ID = 1002
