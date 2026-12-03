@@ -6,9 +6,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import com.arslan.shizuwall.daemon.LadbStartWorker
+import com.arslan.shizuwall.daemon.LadbStartService
 import android.content.SharedPreferences
 import android.os.SystemClock
 import android.os.UserManager
@@ -34,7 +32,7 @@ class BootReceiver : BroadcastReceiver() {
 
     companion object {
         private const val CHANNEL_ID = "shizuwall_boot_channel"
-        const val NOTIFICATION_ID = 1001
+        private const val NOTIFICATION_ID = 1001
         private const val TAG = "BootReceiver"
         private val PACKAGE_NAME_REGEX = Regex("^(\\d+:)?[a-zA-Z0-9_.]+$")
     }
@@ -81,13 +79,10 @@ class BootReceiver : BroadcastReceiver() {
         }
 
         val rebootDetected = enabled && savedElapsed > 0L && SystemClock.elapsedRealtime() < savedElapsed
-        val ladbStarting = action == Intent.ACTION_BOOT_COMPLETED && LadbStartWorker.enqueue(
+        val ladbStarting = action == Intent.ACTION_BOOT_COMPLETED && LadbStartService.start(
             context, readString(dpPrefs, normalPrefs, MainActivity.KEY_WORKING_MODE, WorkingMode.SHIZUKU.name),
             readBoolean(dpPrefs, normalPrefs, MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, false), rebootDetected
         )
-        val onWifi = context.getSystemService(ConnectivityManager::class.java).let { it.getNetworkCapabilities(it.activeNetwork) }
-            ?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-        if (ladbStarting && !onWifi) postBootNotification(context, R.string.ladb_waiting_wifi_message, R.string.ladb_waiting_wifi_title)
         if (ladbStarting && rebootDetected) {
             clearFirewallState(dpPrefs)
             clearFirewallState(normalPrefs)
@@ -274,7 +269,7 @@ class BootReceiver : BroadcastReceiver() {
         }
     }
 
-    private fun postBootNotification(context: Context, messageRes: Int, titleRes: Int = R.string.firewall_reboot_title) {
+    private fun postBootNotification(context: Context, messageRes: Int) {
         createChannelIfNeeded(context)
         val intentToOpen = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -286,7 +281,7 @@ class BootReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_IMMUTABLE
         )
 
-        val title = context.getString(titleRes)
+        val title = context.getString(R.string.firewall_reboot_title)
         val text = context.getString(messageRes)
 
         val notifBuilder = NotificationCompat.Builder(context, CHANNEL_ID)

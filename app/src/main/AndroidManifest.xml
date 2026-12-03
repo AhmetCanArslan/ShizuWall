@@ -188,6 +188,11 @@
             android:exported="false" />
 
         <service
+            android:name=".daemon.LadbStartService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+
+        <service
             android:name=".services.AppMonitorService"
             android:enabled="true"
             android:exported="false"

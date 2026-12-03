@@ -1,6 +1,6 @@
 package com.arslan.shizuwall.ui
 
-import com.arslan.shizuwall.daemon.LadbStartWorker
+import com.arslan.shizuwall.daemon.LadbStartService
 import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.receivers.HelperReceiver
 import kotlinx.coroutines.launch
@@ -119,7 +119,7 @@ class BackendSettingsActivity : BaseActivity() {
             sharedPreferences.edit().putBoolean(MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, isChecked).apply()
             setResult(RESULT_OK)
             if (isChecked && WorkingMode.of(this) == WorkingMode.LADB) lifecycleScope.launch {
-                if (!LadbStartWorker.grantSecureSettings(this@BackendSettingsActivity)) {
+                if (!LadbStartService.grantSecureSettings(this@BackendSettingsActivity)) {
                     Toast.makeText(this@BackendSettingsActivity, R.string.ladb_start_on_boot_needs_daemon, Toast.LENGTH_LONG).show()
                     switchApplyRootRulesAfterReboot.isChecked = false
                 }
