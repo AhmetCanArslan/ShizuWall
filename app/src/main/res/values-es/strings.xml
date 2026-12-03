@@ -541,8 +541,8 @@
     <string name="helper_status_idle">Nada que bloquear</string>
     <string name="helper_status_unreachable">No responde. Puede que el perfil esté en pausa.</string>
     <string name="helper_status_missing">No instalado. Toca para instalar.</string>
-    <string name="ladb_start_on_boot_description">Requiere Wi-Fi. Tras el arranque, activa la depuración inalámbrica al conectarse a una Wi-Fi, inicia el servicio y vuelve a aplicar las últimas reglas del firewall</string>
-    <string name="ladb_start_on_boot_needs_daemon">Inicia el servicio LADB una vez y luego activa esta opción.</string>
-    <string name="ladb_waiting_wifi_title">Esperando Wi-Fi</string>
-    <string name="ladb_waiting_wifi_message">La depuración inalámbrica necesita Wi-Fi. ShizuWall se iniciará solo cuando se conecte a una Wi-Fi.</string>
+    <string name="ladb_start_on_boot_description">Al reiniciar se borran las reglas del firewall. Con esto activado, ShizuWall inicia solo el servicio LADB al conectarse a una Wi-Fi y vuelve a bloquear tus apps.</string>
+    <string name="ladb_start_on_boot_needs_daemon">Configura primero la depuración inalámbrica y luego activa esta opción.</string>
+    <string name="ladb_waiting_wifi_title">LADB esperando Wi-Fi</string>
+    <string name="ladb_waiting_wifi_message">La depuración inalámbrica necesita Wi-Fi. ShizuWall iniciará el servicio LADB al conectarse a una Wi-Fi.</string>
 </resources>

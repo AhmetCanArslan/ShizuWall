@@ -541,8 +541,8 @@
     <string name="helper_status_idle">Není co blokovat</string>
     <string name="helper_status_unreachable">Neodpovídá. Profil může být pozastaven.</string>
     <string name="helper_status_missing">Nenainstalováno. Klepnutím nainstalujete.</string>
-    <string name="ladb_start_on_boot_description">Vyžaduje Wi-Fi. Po spuštění zapne bezdrátové ladění, jakmile se připojí Wi-Fi, spustí démona a znovu použije poslední aktivní pravidla firewallu</string>
-    <string name="ladb_start_on_boot_needs_daemon">Jednou spusťte démona LADB a pak tuto volbu zapněte.</string>
-    <string name="ladb_waiting_wifi_title">Čekání na Wi-Fi</string>
-    <string name="ladb_waiting_wifi_message">Bezdrátové ladění potřebuje Wi-Fi. ShizuWall se spustí sám, jakmile se Wi-Fi připojí.</string>
+    <string name="ladb_start_on_boot_description">Restart smaže pravidla firewallu. Když je tato volba zapnutá, ShizuWall po připojení k Wi-Fi sám spustí démona LADB a znovu zablokuje vaše aplikace.</string>
+    <string name="ladb_start_on_boot_needs_daemon">Nejprve nastavte bezdrátové ladění a pak tuto volbu zapněte.</string>
+    <string name="ladb_waiting_wifi_title">LADB čeká na Wi-Fi</string>
+    <string name="ladb_waiting_wifi_message">Bezdrátové ladění potřebuje Wi-Fi. Po připojení k Wi-Fi ShizuWall spustí démona LADB.</string>
 </resources>

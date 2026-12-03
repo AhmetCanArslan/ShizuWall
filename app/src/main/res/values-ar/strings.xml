@@ -545,8 +545,8 @@
     <string name="helper_status_idle">لا شيء للحظر</string>
     <string name="helper_status_unreachable">لا يستجيب. قد يكون الملف الشخصي متوقفًا مؤقتًا.</string>
     <string name="helper_status_missing">غير مثبّت. انقر للتثبيت.</string>
-    <string name="ladb_start_on_boot_description">يتطلب Wi-Fi. بعد الإقلاع، يتم تشغيل تصحيح الأخطاء اللاسلكي عند الاتصال بشبكة Wi-Fi وبدء الخدمة وإعادة تطبيق آخر قواعد جدار الحماية النشطة</string>
-    <string name="ladb_start_on_boot_needs_daemon">شغّل خدمة LADB مرة واحدة، ثم فعّل هذا الخيار.</string>
-    <string name="ladb_waiting_wifi_title">في انتظار Wi-Fi</string>
-    <string name="ladb_waiting_wifi_message">يحتاج تصحيح الأخطاء اللاسلكي إلى Wi-Fi. سيبدأ ShizuWall تلقائيًا عند الاتصال بشبكة Wi-Fi.</string>
+    <string name="ladb_start_on_boot_description">إعادة التشغيل تمسح قواعد جدار الحماية. عند تفعيل هذا الخيار، يشغّل ShizuWall خدمة LADB تلقائيًا عند الاتصال بشبكة Wi-Fi ويحظر تطبيقاتك مجددًا.</string>
+    <string name="ladb_start_on_boot_needs_daemon">أعدّ تصحيح الأخطاء اللاسلكي أولًا، ثم فعّل هذا الخيار.</string>
+    <string name="ladb_waiting_wifi_title">LADB في انتظار Wi-Fi</string>
+    <string name="ladb_waiting_wifi_message">يحتاج تصحيح الأخطاء اللاسلكي إلى Wi-Fi. سيشغّل ShizuWall خدمة LADB عند الاتصال بشبكة Wi-Fi.</string>
 </resources>
