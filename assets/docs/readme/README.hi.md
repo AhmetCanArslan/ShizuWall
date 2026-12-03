@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://play.google.com/store/apps/details?id=com.arslan.shizuwall">
-    <img src="../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
+    <img src="../../../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
   </a>
   <h1>ShizuWall</h1>
   <strong>बिना VPN वाला Android फ़ायरवॉल।</strong><br/>
@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <a href="../README.md">English</a> ·
+  <a href="../../../README.md">English</a> ·
   <a href="README.tr.md">Türkçe</a> ·
   <a href="README.de.md">Deutsch</a> ·
   <a href="README.it.md">Italiano</a> ·
@@ -64,7 +64,7 @@ Android 11+ और इनमें से कोई एक बैकएंड:
 ## स्क्रीनशॉट
 
 <p align="center">
-  <img src="../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
+  <img src="../../../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
 </p>
 
 ## यह कैसे काम करता है
@@ -137,7 +137,7 @@ ShizuWall **"जैसा है"** के आधार पर, बिना क
 
 ## लाइसेंस
 
-[GPLv3](../LICENSE.md)। साथ में दिया गया ट्रैकर सिग्नेचर डेटा अलग से ODbL v1.0 के तहत लाइसेंस प्राप्त है, देखें [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md)।
+[GPLv3](../../../LICENSE.md)। साथ में दिया गया ट्रैकर सिग्नेचर डेटा अलग से ODbL v1.0 के तहत लाइसेंस प्राप्त है, देखें [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md)।
 
 ## आभार
 

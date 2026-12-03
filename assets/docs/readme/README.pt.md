@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://play.google.com/store/apps/details?id=com.arslan.shizuwall">
-    <img src="../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
+    <img src="../../../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
   </a>
   <h1>ShizuWall</h1>
   <strong>Firewall para Android sem VPN.</strong><br/>
@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <a href="../README.md">English</a> ·
+  <a href="../../../README.md">English</a> ·
   <a href="README.tr.md">Türkçe</a> ·
   <a href="README.de.md">Deutsch</a> ·
   <a href="README.it.md">Italiano</a> ·
@@ -64,7 +64,7 @@ Android 11+ e um destes backends:
 ## Captura de tela
 
 <p align="center">
-  <img src="../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
+  <img src="../../../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
 </p>
 
 ## Como funciona
@@ -138,7 +138,7 @@ A permissão `INTERNET` é solicitada apenas para o pareamento da depuração se
 
 ## Licença
 
-[GPLv3](../LICENSE.md). Os dados de assinaturas de rastreadores incluídos são licenciados separadamente sob ODbL v1.0, veja [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md).
+[GPLv3](../../../LICENSE.md). Os dados de assinaturas de rastreadores incluídos são licenciados separadamente sob ODbL v1.0, veja [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md).
 
 ## Créditos
 

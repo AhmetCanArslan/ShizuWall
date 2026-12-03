@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://play.google.com/store/apps/details?id=com.arslan.shizuwall">
-    <img src="../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
+    <img src="../../../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
   </a>
   <h1>ShizuWall</h1>
   <strong>Firewall pro Android bez VPN.</strong><br/>
@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <a href="../README.md">English</a> ·
+  <a href="../../../README.md">English</a> ·
   <a href="README.tr.md">Türkçe</a> ·
   <a href="README.de.md">Deutsch</a> ·
   <a href="README.it.md">Italiano</a> ·
@@ -64,7 +64,7 @@ Android 11+ a jeden z těchto backendů:
 ## Snímek obrazovky
 
 <p align="center">
-  <img src="../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
+  <img src="../../../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
 </p>
 
 ## Jak to funguje
@@ -138,7 +138,7 @@ Oprávnění `INTERNET` se vyžaduje jen pro párování bezdrátového ladění
 
 ## Licence
 
-[GPLv3](../LICENSE.md). Přibalená data signatur trackerů jsou licencována samostatně pod ODbL v1.0, viz [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md).
+[GPLv3](../../../LICENSE.md). Přibalená data signatur trackerů jsou licencována samostatně pod ODbL v1.0, viz [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md).
 
 ## Poděkování
 

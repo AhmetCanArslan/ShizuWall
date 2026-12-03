@@ -9,16 +9,16 @@
 
 <p align="center">
   <b>English</b> ·
-  <a href="docs/README.tr.md">Türkçe</a> ·
-  <a href="docs/README.de.md">Deutsch</a> ·
-  <a href="docs/README.it.md">Italiano</a> ·
-  <a href="docs/README.pt.md">Português</a> ·
-  <a href="docs/README.cs.md">Čeština</a> ·
-  <a href="docs/README.ru.md">Русский</a> ·
-  <a href="docs/README.ar.md">العربية</a> ·
-  <a href="docs/README.hi.md">हिन्दी</a> ·
-  <a href="docs/README.zh.md">中文</a> ·
-  <a href="docs/README.ja.md">日本語</a>
+  <a href="assets/docs/readme/README.tr.md">Türkçe</a> ·
+  <a href="assets/docs/readme/README.de.md">Deutsch</a> ·
+  <a href="assets/docs/readme/README.it.md">Italiano</a> ·
+  <a href="assets/docs/readme/README.pt.md">Português</a> ·
+  <a href="assets/docs/readme/README.cs.md">Čeština</a> ·
+  <a href="assets/docs/readme/README.ru.md">Русский</a> ·
+  <a href="assets/docs/readme/README.ar.md">العربية</a> ·
+  <a href="assets/docs/readme/README.hi.md">हिन्दी</a> ·
+  <a href="assets/docs/readme/README.zh.md">中文</a> ·
+  <a href="assets/docs/readme/README.ja.md">日本語</a>
 </p>
 <div style="height: 20px;">&nbsp;</div>
 <p align="center">
@@ -137,7 +137,7 @@ ShizuWall is provided **"as is"**, without warranty. It relies on advanced syste
 
 ## License
 
-[GPLv3](LICENSE.md). The bundled tracker signature data is licensed separately under ODbL v1.0, see [TRACKER_DATA_LICENSE.md](TRACKER_DATA_LICENSE.md).
+[GPLv3](LICENSE.md). The bundled tracker signature data is licensed separately under ODbL v1.0, see [TRACKER_DATA_LICENSE.md](assets/docs/TRACKER_DATA_LICENSE.md).
 
 ## Credits
 

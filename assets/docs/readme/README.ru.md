@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://play.google.com/store/apps/details?id=com.arslan.shizuwall">
-    <img src="../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
+    <img src="../../../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
   </a>
   <h1>ShizuWall</h1>
   <strong>Файрвол для Android без VPN.</strong><br/>
@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <a href="../README.md">English</a> ·
+  <a href="../../../README.md">English</a> ·
   <a href="README.tr.md">Türkçe</a> ·
   <a href="README.de.md">Deutsch</a> ·
   <a href="README.it.md">Italiano</a> ·
@@ -64,7 +64,7 @@ Android 11+ и один из этих бэкендов:
 ## Скриншот
 
 <p align="center">
-  <img src="../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
+  <img src="../../../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
 </p>
 
 ## Как это работает
@@ -138,7 +138,7 @@ ShizuWall предоставляется **«как есть»**, без гар�
 
 ## Лицензия
 
-[GPLv3](../LICENSE.md). Включённые данные сигнатур трекеров лицензируются отдельно по ODbL v1.0, см. [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md).
+[GPLv3](../../../LICENSE.md). Включённые данные сигнатур трекеров лицензируются отдельно по ODbL v1.0, см. [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md).
 
 ## Благодарности
 

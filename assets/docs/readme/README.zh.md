@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://play.google.com/store/apps/details?id=com.arslan.shizuwall">
-    <img src="../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
+    <img src="../../../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
   </a>
   <h1>ShizuWall</h1>
   <strong>无需 VPN 的 Android 防火墙。</strong><br/>
@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <a href="../README.md">English</a> ·
+  <a href="../../../README.md">English</a> ·
   <a href="README.tr.md">Türkçe</a> ·
   <a href="README.de.md">Deutsch</a> ·
   <a href="README.it.md">Italiano</a> ·
@@ -64,7 +64,7 @@ Android 11+ 以及以下任一后端：
 ## 截图
 
 <p align="center">
-  <img src="../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
+  <img src="../../../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
 </p>
 
 ## 工作原理
@@ -138,7 +138,7 @@ ShizuWall 按**“原样”**提供，不附带任何保证。它依赖高级系
 
 ## 许可证
 
-[GPLv3](../LICENSE.md)。随附的追踪器特征数据单独以 ODbL v1.0 授权，参见 [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md)。
+[GPLv3](../../../LICENSE.md)。随附的追踪器特征数据单独以 ODbL v1.0 授权，参见 [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md)。
 
 ## 致谢
 

@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://play.google.com/store/apps/details?id=com.arslan.shizuwall">
-    <img src="../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
+    <img src="../../../app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="ShizuWall Icon" width="72" />
   </a>
   <h1>ShizuWall</h1>
   <strong>VPN kullanmayan Android güvenlik duvarı.</strong><br/>
@@ -8,7 +8,7 @@
 </div>
 
 <p align="center">
-  <a href="../README.md">English</a> ·
+  <a href="../../../README.md">English</a> ·
   <b>Türkçe</b> ·
   <a href="README.de.md">Deutsch</a> ·
   <a href="README.it.md">Italiano</a> ·
@@ -63,7 +63,7 @@ Android 11+ ve şu arka uçlardan biri:
 ## Ekran Görüntüsü
 
 <p align="center">
-  <img src="../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
+  <img src="../../../assets/screenshots/v4.6/1.png" alt="ShizuWall" width="30%" />
 </p>
 
 ## Nasıl Çalışır
@@ -136,7 +136,7 @@ ShizuWall hiçbir garanti verilmeksizin **"olduğu gibi"** sunulur. Gelişmiş s
 
 ## Lisans
 
-[GPLv3](../LICENSE.md). Uygulamayla gelen izleyici imza verisi ayrıca ODbL v1.0 ile lisanslıdır, bkz. [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md).
+[GPLv3](../../../LICENSE.md). Uygulamayla gelen izleyici imza verisi ayrıca ODbL v1.0 ile lisanslıdır, bkz. [TRACKER_DATA_LICENSE.md](../TRACKER_DATA_LICENSE.md).
 
 ## Teşekkürler
 
