@@ -15,6 +15,7 @@ import java.io.PrintWriter;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Arrays;
@@ -146,8 +147,9 @@ public class SystemDaemon {
     private static void startSocketServer() throws Exception {
         new Thread(() -> {
             try {
-                ServerSocket server = new ServerSocket(PORT, 50, InetAddress.getByName("127.0.0.1"));
+                ServerSocket server = new ServerSocket();
                 server.setReuseAddress(true);
+                server.bind(new InetSocketAddress(InetAddress.getByName("127.0.0.1"), PORT), 50);
                 System.out.println("SystemDaemon: Listening on 127.0.0.1:" + PORT);
                 
                 while (running) {
@@ -183,6 +185,7 @@ public class SystemDaemon {
             } catch (Exception e) {
                 System.err.println("SystemDaemon: Socket server error");
                 e.printStackTrace();
+                System.exit(1);
             }
         }, "SocketServer").start();
     }
