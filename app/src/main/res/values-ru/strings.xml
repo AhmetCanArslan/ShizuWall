@@ -535,5 +535,5 @@
     <string name="auto_check_updates">Автоматически проверять обновления</string>
     <string name="helper_message">Эта копия ShizuWall — помощник для этого профиля. Продолжайте пользоваться ShizuWall, установленным первым.</string>
     <string name="install_helper">Установить помощника</string>
-    <string name="helper_install_failed">Не удалось установить помощника. Для этого один раз нужен Shizuku.</string>
+    <string name="helper_install_failed">Не удалось установить помощника. Для этого один раз нужен Shizuku, LADB или root.</string>
 </resources>

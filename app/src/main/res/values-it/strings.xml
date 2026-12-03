@@ -532,5 +532,5 @@
     <string name="auto_check_updates">Controlla aggiornamenti automaticamente</string>
     <string name="helper_message">Questa copia di ShizuWall è un helper per questo profilo. Continua a usare lo ShizuWall che hai installato per primo.</string>
     <string name="install_helper">Installa helper</string>
-    <string name="helper_install_failed">Impossibile installare l\'helper. Serve Shizuku una volta per farlo.</string>
+    <string name="helper_install_failed">Impossibile installare l\'helper. Serve Shizuku, LADB o root una volta per farlo.</string>
 </resources>

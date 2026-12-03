@@ -533,5 +533,5 @@
     <string name="auto_check_updates">アップデートを自動確認</string>
     <string name="helper_message">このShizuWallはこのプロファイル用のヘルパーです。最初にインストールしたShizuWallを引き続きご利用ください。</string>
     <string name="install_helper">ヘルパーをインストール</string>
-    <string name="helper_install_failed">ヘルパーをインストールできませんでした。一度だけShizukuが必要です。</string>
+    <string name="helper_install_failed">ヘルパーをインストールできませんでした。一度だけShizuku、LADB、またはrootが必要です。</string>
 </resources>

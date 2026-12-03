@@ -531,5 +531,5 @@
     <string name="auto_check_updates">Güncellemeleri otomatik denetle</string>
     <string name="helper_message">Bu ShizuWall kopyası bu profil için bir yardımcıdır. Lütfen ilk kurduğunuz ShizuWall ile devam edin.</string>
     <string name="install_helper">Yardımcıyı kur</string>
-    <string name="helper_install_failed">Yardımcı kurulamadı. Bunun için bir kez Shizuku gerekli.</string>
+    <string name="helper_install_failed">Yardımcı kurulamadı. Bunun için bir kez Shizuku, LADB veya root gerekli.</string>
 </resources>

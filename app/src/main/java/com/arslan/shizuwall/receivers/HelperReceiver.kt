@@ -10,7 +10,11 @@ import android.os.Looper
 import android.os.Process
 import android.os.UserHandle
 import android.content.SharedPreferences
-import com.arslan.shizuwall.shell.ShellExecutorProvider
+import com.arslan.shizuwall.daemon.DaemonShellExecutor
+import com.arslan.shizuwall.daemon.PersistentDaemonManager
+import com.arslan.shizuwall.shell.RootShellExecutor
+import com.arslan.shizuwall.shell.ShellExecutor
+import com.arslan.shizuwall.shizuku.ShizukuShellExecutor
 import com.arslan.shizuwall.utils.AppKey
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -82,7 +86,11 @@ class HelperReceiver : BroadcastReceiver() {
             val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             val setup = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
                 " && appops write-settings && pm grant $pkg android.permission.INTERACT_ACROSS_USERS"
-            if (!ShellExecutorProvider.forContext(context).exec(setup).success) return@withContext false
+            suspend fun run(shell: ShellExecutor) = runCatching { shell.exec(setup).success }.getOrDefault(false)
+            val installed = run(ShizukuShellExecutor()) ||
+                (PersistentDaemonManager(context).isDaemonRunning() && run(DaemonShellExecutor(context))) ||
+                (RootShellExecutor.hasRootAccess() && run(RootShellExecutor()))
+            if (!installed) return@withContext false
             if (!send(context, userId, emptySet())) return@withContext false
             prefs.edit().putStringSet(MainActivity.KEY_HELPER_USERS, users(prefs) + userId.toString()).commit()
         }
