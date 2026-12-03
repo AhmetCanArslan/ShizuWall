@@ -80,7 +80,8 @@ class BootReceiver : BroadcastReceiver() {
 
         val rebootDetected = enabled && savedElapsed > 0L && SystemClock.elapsedRealtime() < savedElapsed
         val ladbStarting = action == Intent.ACTION_BOOT_COMPLETED && LadbStartWorker.enqueue(
-            context, readString(dpPrefs, normalPrefs, MainActivity.KEY_WORKING_MODE, WorkingMode.SHIZUKU.name), rebootDetected
+            context, readString(dpPrefs, normalPrefs, MainActivity.KEY_WORKING_MODE, WorkingMode.SHIZUKU.name),
+            readBoolean(dpPrefs, normalPrefs, MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, false), rebootDetected
         )
         if (ladbStarting && rebootDetected) {
             clearFirewallState(dpPrefs)

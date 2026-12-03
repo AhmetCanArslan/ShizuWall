@@ -538,4 +538,6 @@
     <string name="helper_status_idle">无需阻止</string>
     <string name="helper_status_unreachable">无响应。该配置文件可能已暂停。</string>
     <string name="helper_status_missing">未安装。点按即可安装。</string>
+    <string name="ladb_start_on_boot_description">开机后在 Wi-Fi 上开启无线调试，启动守护进程并重新应用上次生效的防火墙规则</string>
+    <string name="ladb_start_on_boot_needs_daemon">请先启动一次 LADB 守护进程，然后再开启此选项。</string>
 </resources>

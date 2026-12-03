@@ -545,4 +545,6 @@
     <string name="helper_status_idle">لا شيء للحظر</string>
     <string name="helper_status_unreachable">لا يستجيب. قد يكون الملف الشخصي متوقفًا مؤقتًا.</string>
     <string name="helper_status_missing">غير مثبّت. انقر للتثبيت.</string>
+    <string name="ladb_start_on_boot_description">تشغيل تصحيح الأخطاء اللاسلكي على Wi-Fi بعد الإقلاع، وبدء الخدمة وإعادة تطبيق آخر قواعد جدار الحماية النشطة</string>
+    <string name="ladb_start_on_boot_needs_daemon">شغّل خدمة LADB مرة واحدة، ثم فعّل هذا الخيار.</string>
 </resources>

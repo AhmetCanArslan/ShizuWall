@@ -39,6 +39,7 @@ class LadbStartWorker(context: Context, params: WorkerParameters) : CoroutineWor
     }
 
     private suspend fun start(context: Context, daemon: PersistentDaemonManager): Boolean {
+        Settings.Global.putInt(context.contentResolver, Settings.Global.ADB_ENABLED, 1)
         Settings.Global.putInt(context.contentResolver, ADB_WIFI_ENABLED, 1)
         val (host, port) = withTimeoutOrNull(DISCOVERY_TIMEOUT_MS) { discover(context) } ?: return false
         LadbManager.getInstance(context).saveConnectConfig(host, port)
@@ -67,9 +68,17 @@ class LadbStartWorker(context: Context, params: WorkerParameters) : CoroutineWor
         private const val MAX_ATTEMPTS = 5
         private const val DISCOVERY_TIMEOUT_MS = 30_000L
 
-        fun enqueue(context: Context, workingMode: String, enableFirewall: Boolean): Boolean {
-            if (WorkingMode.fromName(workingMode) != WorkingMode.LADB) return false
-            if (context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED) return false
+        private fun canWrite(context: Context) =
+            context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
+
+        suspend fun grantSecureSettings(context: Context): Boolean {
+            if (canWrite(context) || !PersistentDaemonManager(context).isDaemonRunning()) return canWrite(context)
+            DaemonShellExecutor(context).exec("pm grant ${context.packageName} ${Manifest.permission.WRITE_SECURE_SETTINGS}")
+            return canWrite(context)
+        }
+
+        fun enqueue(context: Context, workingMode: String, enabled: Boolean, enableFirewall: Boolean): Boolean {
+            if (!enabled || WorkingMode.fromName(workingMode) != WorkingMode.LADB || !canWrite(context)) return false
             val request = OneTimeWorkRequestBuilder<LadbStartWorker>()
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.UNMETERED).build())
                 .setInputData(workDataOf(KEY_ENABLE to enableFirewall))

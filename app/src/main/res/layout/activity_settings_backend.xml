@@ -309,6 +309,7 @@
                             android:textColor="?android:attr/textColorPrimary" />
 
                         <TextView
+                            android:id="@+id/tvApplyAfterRebootSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/apply_root_rules_after_reboot_description"

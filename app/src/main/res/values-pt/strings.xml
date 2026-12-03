@@ -539,4 +539,6 @@
     <string name="helper_status_idle">Nada para bloquear</string>
     <string name="helper_status_unreachable">Sem resposta. O perfil pode estar pausado.</string>
     <string name="helper_status_missing">Não instalado. Toque para instalar.</string>
+    <string name="ladb_start_on_boot_description">Após a inicialização, ativar a depuração sem fio no Wi-Fi, iniciar o serviço e reaplicar as últimas regras do firewall</string>
+    <string name="ladb_start_on_boot_needs_daemon">Inicie o serviço LADB uma vez e depois ative esta opção.</string>
 </resources>

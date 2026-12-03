@@ -1,5 +1,6 @@
 package com.arslan.shizuwall.ui
 
+import com.arslan.shizuwall.daemon.LadbStartWorker
 import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.receivers.HelperReceiver
 import kotlinx.coroutines.launch
@@ -117,6 +118,12 @@ class BackendSettingsActivity : BaseActivity() {
         switchApplyRootRulesAfterReboot.setOnCheckedChangeListener { _, isChecked ->
             sharedPreferences.edit().putBoolean(MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, isChecked).apply()
             setResult(RESULT_OK)
+            if (isChecked && WorkingMode.of(this) == WorkingMode.LADB) lifecycleScope.launch {
+                if (!LadbStartWorker.grantSecureSettings(this@BackendSettingsActivity)) {
+                    Toast.makeText(this@BackendSettingsActivity, R.string.ladb_start_on_boot_needs_daemon, Toast.LENGTH_LONG).show()
+                    switchApplyRootRulesAfterReboot.isChecked = false
+                }
+            }
         }
 
         radioGroupWorkingMode.setOnCheckedChangeListener { _, checkedId ->
@@ -265,8 +272,9 @@ class BackendSettingsActivity : BaseActivity() {
         if (mode == WorkingMode.VPN) showHelpers()
         cardAutoEnableOnShizukuStart.visibility = if (isShizuku) View.VISIBLE else View.GONE
         switchAutoEnableOnShizukuStart.isEnabled = isShizuku
-        cardApplyRootRulesAfterReboot.visibility = if (isRoot) View.VISIBLE else View.GONE
-        switchApplyRootRulesAfterReboot.isEnabled = isRoot
+        cardApplyRootRulesAfterReboot.visibility = if (isRoot || isLadb) View.VISIBLE else View.GONE
+        switchApplyRootRulesAfterReboot.isEnabled = isRoot || isLadb
+        findViewById<TextView>(R.id.tvApplyAfterRebootSummary).setText(if (isLadb) R.string.ladb_start_on_boot_description else R.string.apply_root_rules_after_reboot_description)
 
         if (!isShizuku) {
             autoEnablePreviousState = switchAutoEnableOnShizukuStart.isChecked
@@ -279,7 +287,7 @@ class BackendSettingsActivity : BaseActivity() {
             sharedPreferences.edit().putBoolean(MainActivity.KEY_AUTO_ENABLE_ON_SHIZUKU_START, true).apply()
         }
 
-        if (!isRoot) {
+        if (!isRoot && !isLadb) {
             rootReapplyPreviousState = switchApplyRootRulesAfterReboot.isChecked
             if (switchApplyRootRulesAfterReboot.isChecked) {
                 switchApplyRootRulesAfterReboot.isChecked = false

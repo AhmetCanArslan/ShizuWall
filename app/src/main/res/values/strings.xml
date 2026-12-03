@@ -543,4 +543,6 @@
     <string name="helper_status_idle">Nothing to block</string>
     <string name="helper_status_unreachable">Not responding. The profile may be paused.</string>
     <string name="helper_status_missing">Not installed. Tap to install.</string>
+    <string name="ladb_start_on_boot_description">Turn on wireless debugging on Wi-Fi after boot, start the daemon and re-apply the last active firewall rules</string>
+    <string name="ladb_start_on_boot_needs_daemon">Start the LADB daemon once, then turn this on.</string>
 </resources>

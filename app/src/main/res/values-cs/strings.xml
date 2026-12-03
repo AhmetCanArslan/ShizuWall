@@ -541,4 +541,6 @@
     <string name="helper_status_idle">Není co blokovat</string>
     <string name="helper_status_unreachable">Neodpovídá. Profil může být pozastaven.</string>
     <string name="helper_status_missing">Nenainstalováno. Klepnutím nainstalujete.</string>
+    <string name="ladb_start_on_boot_description">Po spuštění zapnout na Wi-Fi bezdrátové ladění, spustit démona a znovu použít poslední aktivní pravidla firewallu</string>
+    <string name="ladb_start_on_boot_needs_daemon">Jednou spusťte démona LADB a pak tuto volbu zapněte.</string>
 </resources>
