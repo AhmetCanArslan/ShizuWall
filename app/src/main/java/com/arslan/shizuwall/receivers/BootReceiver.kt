@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.arslan.shizuwall.daemon.LadbStartWorker
 import android.content.SharedPreferences
 import android.os.SystemClock
 import android.os.UserManager
@@ -78,6 +79,14 @@ class BootReceiver : BroadcastReceiver() {
         }
 
         val rebootDetected = enabled && savedElapsed > 0L && SystemClock.elapsedRealtime() < savedElapsed
+        val ladbStarting = action == Intent.ACTION_BOOT_COMPLETED && LadbStartWorker.enqueue(
+            context, readString(dpPrefs, normalPrefs, MainActivity.KEY_WORKING_MODE, WorkingMode.SHIZUKU.name), rebootDetected
+        )
+        if (ladbStarting && rebootDetected) {
+            clearFirewallState(dpPrefs)
+            clearFirewallState(normalPrefs)
+            return
+        }
         if (!rebootDetected) {
             Log.d(TAG, "No reboot detected (currentElapsed >= savedElapsed)")
             if (enabled && action == Intent.ACTION_BOOT_COMPLETED) {

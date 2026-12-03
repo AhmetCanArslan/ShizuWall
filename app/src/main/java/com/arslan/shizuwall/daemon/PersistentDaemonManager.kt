@@ -85,6 +85,7 @@ class PersistentDaemonManager(private val context: Context) {
                 return@withContext false
             }
 
+            ladb.execShell("pm grant ${context.packageName} android.permission.WRITE_SECURE_SETTINGS")
             onProgress("Starting daemon...")
             val result = ladb.execShell("/system/bin/sh /data/local/tmp/daemon.sh 2>&1")
             val scriptOutput = result.stdout
