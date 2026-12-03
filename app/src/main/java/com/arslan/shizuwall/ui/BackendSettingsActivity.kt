@@ -97,6 +97,9 @@ class BackendSettingsActivity : BaseActivity() {
     private fun loadSettings() {
         switchAutoEnableOnShizukuStart.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_AUTO_ENABLE_ON_SHIZUKU_START, false)
         switchApplyRootRulesAfterReboot.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, false)
+        if (switchApplyRootRulesAfterReboot.isChecked && WorkingMode.of(this) == WorkingMode.LADB) lifecycleScope.launch {
+            if (!LadbStartService.grantSecureSettings(this@BackendSettingsActivity)) switchApplyRootRulesAfterReboot.isChecked = false
+        }
 
         val workingMode = WorkingMode.of(this)
         checkWorkingModeRadio(workingMode)
