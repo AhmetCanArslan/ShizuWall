@@ -118,6 +118,7 @@ class BackendSettingsActivity : BaseActivity() {
         switchApplyRootRulesAfterReboot.setOnCheckedChangeListener { _, isChecked ->
             sharedPreferences.edit().putBoolean(MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, isChecked).apply()
             setResult(RESULT_OK)
+            if (!isChecked) stopService(Intent(this, LadbStartService::class.java))
             if (isChecked && WorkingMode.of(this) == WorkingMode.LADB) lifecycleScope.launch {
                 if (!LadbStartService.grantSecureSettings(this@BackendSettingsActivity)) {
                     Toast.makeText(this@BackendSettingsActivity, R.string.ladb_start_on_boot_needs_daemon, Toast.LENGTH_LONG).show()
