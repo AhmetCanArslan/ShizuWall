@@ -84,8 +84,9 @@ class LadbStartService : Service() {
 
     private suspend fun run() {
         val daemon = PersistentDaemonManager(this)
-        while (wanted() && !daemon.isDaemonRunning() && !start(daemon)) delay(RETRY_DELAY_MS)
-        if (enableFirewall && wanted()) {
+        var rounds = 0
+        while (wanted() && !daemon.isDaemonRunning() && !start(daemon) && ++rounds < START_ROUNDS) delay(RETRY_DELAY_MS)
+        if (enableFirewall && wanted() && daemon.isDaemonRunning()) {
             FirewallUtils.toggle(this, getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE), true)
         }
         stopSelf()
@@ -120,6 +121,7 @@ class LadbStartService : Service() {
         private const val EXTRA_ENABLE = "enable"
         private const val CHANNEL_ID = "ladb_start"
         private const val NOTIFICATION_ID = 1002
+        private const val START_ROUNDS = 8
         private const val RETRY_DELAY_MS = 15_000L
         private const val DISCOVERY_TIMEOUT_MS = 30_000L
 
