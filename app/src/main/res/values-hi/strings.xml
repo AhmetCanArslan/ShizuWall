@@ -535,4 +535,9 @@
     <string name="helper_install_failed">हेल्पर इंस्टॉल नहीं हो सका। इसके लिए एक बार Shizuku, LADB या रूट ज़रूरी है।</string>
     <string name="helper_name">ShizuWall हेल्पर</string>
     <string name="helper_stopped">दूसरी प्रोफ़ाइल का हेल्पर बंद हो गया, शायद वहाँ कोई दूसरा VPN शुरू हुआ। उसके ऐप्स अनब्लॉक कर दिए गए।</string>
+    <string name="helper_status_title">प्रोफ़ाइल हेल्पर</string>
+    <string name="helper_status_running">ब्लॉक कर रहा है</string>
+    <string name="helper_status_idle">ब्लॉक करने को कुछ नहीं</string>
+    <string name="helper_status_unreachable">जवाब नहीं दे रहा। प्रोफ़ाइल रुकी हो सकती है।</string>
+    <string name="helper_status_missing">इंस्टॉल नहीं है। इंस्टॉल करने के लिए टैप करें।</string>
 </resources>

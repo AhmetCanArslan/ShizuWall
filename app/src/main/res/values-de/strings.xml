@@ -534,4 +534,9 @@
     <string name="helper_install_failed">Der Helfer konnte nicht installiert werden. Dafür wird einmalig Shizuku, LADB oder Root benötigt.</string>
     <string name="helper_name">ShizuWall-Helfer</string>
     <string name="helper_stopped">Der Helfer in einem anderen Profil wurde beendet, vielleicht weil dort ein anderes VPN gestartet wurde. Seine Apps wurden freigegeben.</string>
+    <string name="helper_status_title">Profil-Helfer</string>
+    <string name="helper_status_running">Blockiert</string>
+    <string name="helper_status_idle">Nichts zu blockieren</string>
+    <string name="helper_status_unreachable">Reagiert nicht. Das Profil ist eventuell pausiert.</string>
+    <string name="helper_status_missing">Nicht installiert. Zum Installieren tippen.</string>
 </resources>

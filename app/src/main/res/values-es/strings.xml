@@ -536,4 +536,9 @@
     <string name="helper_install_failed">No se pudo instalar el asistente. Se necesita Shizuku, LADB o root una vez para esto.</string>
     <string name="helper_name">Asistente de ShizuWall</string>
     <string name="helper_stopped">El asistente de otro perfil se detuvo, quizá porque allí se inició otra VPN. Sus apps se desbloquearon.</string>
+    <string name="helper_status_title">Asistentes de perfil</string>
+    <string name="helper_status_running">Bloqueando</string>
+    <string name="helper_status_idle">Nada que bloquear</string>
+    <string name="helper_status_unreachable">No responde. Puede que el perfil esté en pausa.</string>
+    <string name="helper_status_missing">No instalado. Toca para instalar.</string>
 </resources>

@@ -536,4 +536,9 @@
     <string name="helper_install_failed">Pomocníka nelze nainstalovat. Jednou je k tomu potřeba Shizuku, LADB nebo root.</string>
     <string name="helper_name">Pomocník ShizuWall</string>
     <string name="helper_stopped">Pomocník v jiném profilu se zastavil, možná proto, že se tam spustila jiná VPN. Jeho aplikace byly odblokovány.</string>
+    <string name="helper_status_title">Pomocníci profilů</string>
+    <string name="helper_status_running">Blokuje</string>
+    <string name="helper_status_idle">Není co blokovat</string>
+    <string name="helper_status_unreachable">Neodpovídá. Profil může být pozastaven.</string>
+    <string name="helper_status_missing">Nenainstalováno. Klepnutím nainstalujete.</string>
 </resources>

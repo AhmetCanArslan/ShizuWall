@@ -536,4 +536,9 @@
     <string name="helper_install_failed">ヘルパーをインストールできませんでした。一度だけShizuku、LADB、またはrootが必要です。</string>
     <string name="helper_name">ShizuWall ヘルパー</string>
     <string name="helper_stopped">別のプロファイルのヘルパーが停止しました。そこで別のVPNが開始された可能性があります。そのアプリのブロックは解除されました。</string>
+    <string name="helper_status_title">プロファイルヘルパー</string>
+    <string name="helper_status_running">ブロック中</string>
+    <string name="helper_status_idle">ブロック対象なし</string>
+    <string name="helper_status_unreachable">応答がありません。プロファイルが一時停止している可能性があります。</string>
+    <string name="helper_status_missing">未インストール。タップしてインストール。</string>
 </resources>

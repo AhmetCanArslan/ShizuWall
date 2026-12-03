@@ -540,4 +540,9 @@
     <string name="helper_install_failed">تعذّر تثبيت المساعد. يلزم Shizuku أو LADB أو الروت مرة واحدة لذلك.</string>
     <string name="helper_name">مساعد ShizuWall</string>
     <string name="helper_stopped">توقف المساعد في ملف شخصي آخر، ربما لأن شبكة VPN أخرى بدأت هناك. تم إلغاء حظر تطبيقاته.</string>
+    <string name="helper_status_title">مساعدو الملفات الشخصية</string>
+    <string name="helper_status_running">يحظر</string>
+    <string name="helper_status_idle">لا شيء للحظر</string>
+    <string name="helper_status_unreachable">لا يستجيب. قد يكون الملف الشخصي متوقفًا مؤقتًا.</string>
+    <string name="helper_status_missing">غير مثبّت. انقر للتثبيت.</string>
 </resources>

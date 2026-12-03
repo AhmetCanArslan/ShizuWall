@@ -534,4 +534,9 @@
     <string name="helper_install_failed">Yardımcı kurulamadı. Bunun için bir kez Shizuku, LADB veya root gerekli.</string>
     <string name="helper_name">ShizuWall Yardımcı</string>
     <string name="helper_stopped">Başka bir profildeki yardımcı durdu, orada başka bir VPN başlamış olabilir. Uygulamalarının engeli kaldırıldı.</string>
+    <string name="helper_status_title">Profil yardımcıları</string>
+    <string name="helper_status_running">Engelliyor</string>
+    <string name="helper_status_idle">Engellenecek uygulama yok</string>
+    <string name="helper_status_unreachable">Yanıt vermiyor. Profil duraklatılmış olabilir.</string>
+    <string name="helper_status_missing">Kurulu değil. Kurmak için dokunun.</string>
 </resources>

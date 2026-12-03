@@ -24,6 +24,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
+import com.arslan.shizuwall.R
 import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.utils.AppIds
@@ -103,6 +104,16 @@ class HelperReceiver : BroadcastReceiver() {
                 }
             }
             return stopped
+        }
+
+        suspend fun status(context: Context, userId: Int): Int {
+            val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+            if (userId.toString() !in users(prefs)) return R.string.helper_status_missing
+            return when (send(context, userId, null)) {
+                Activity.RESULT_OK -> R.string.helper_status_running
+                Activity.RESULT_FIRST_USER -> R.string.helper_status_idle
+                else -> if (installed(context, userId)) R.string.helper_status_unreachable else R.string.helper_status_missing
+            }
         }
 
         private fun installed(context: Context, userId: Int): Boolean = runCatching {

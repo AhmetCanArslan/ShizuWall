@@ -1,5 +1,13 @@
 package com.arslan.shizuwall.ui
 
+import com.arslan.shizuwall.utils.MultiUserApps
+import com.arslan.shizuwall.receivers.HelperReceiver
+import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
+import android.widget.LinearLayout
+import android.util.TypedValue
+import android.os.UserManager
+import android.os.Process
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
@@ -143,6 +151,43 @@ class BackendSettingsActivity : BaseActivity() {
         makeCardClickableForSwitch(switchApplyRootRulesAfterReboot)
     }
 
+    private fun showHelpers() {
+        val list = findViewById<LinearLayout>(R.id.layoutVpnHelpers)
+        val own = Process.myUserHandle()
+        val users = getSystemService(UserManager::class.java).userProfiles.filter { it != own }.map { it.hashCode() }.toSet() +
+            sharedPreferences.getStringSet(MainActivity.KEY_HELPER_USERS, emptySet()).orEmpty().map { it.toInt() }
+        lifecycleScope.launch {
+            val rows = users.sorted().map { it to HelperReceiver.status(this@BackendSettingsActivity, it) }
+            list.removeViews(1, list.childCount - 1)
+            rows.forEach { (userId, status) -> list.addView(helperRow(userId, status)) }
+        }
+    }
+
+    private fun helperRow(userId: Int, status: Int): View {
+        val pad = (16 * resources.displayMetrics.density).roundToInt()
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            minimumHeight = (64 * resources.displayMetrics.density).roundToInt()
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(pad, pad / 2, pad, pad / 2)
+        }
+        listOf(MultiUserApps.userLabel(this, userId) to com.google.android.material.R.style.TextAppearance_Material3_BodyLarge, getString(status) to com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
+            .forEach { (text, style) -> row.addView(TextView(this).apply { this.text = text; setTextAppearance(style) }) }
+        if (status == R.string.helper_status_missing) {
+            row.setBackgroundResource(TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }.resourceId)
+            row.setOnClickListener {
+                row.isEnabled = false
+                lifecycleScope.launch {
+                    if (!HelperReceiver.install(this@BackendSettingsActivity, userId)) {
+                        Toast.makeText(this@BackendSettingsActivity, R.string.helper_install_failed, Toast.LENGTH_LONG).show()
+                    }
+                    showHelpers()
+                }
+            }
+        }
+        return row
+    }
+
     private fun setupModeIcons() {
         val iconSize = (24 * resources.displayMetrics.density).roundToInt()
         modeRadios.forEach { (mode, id) ->
@@ -216,6 +261,8 @@ class BackendSettingsActivity : BaseActivity() {
         val isRoot = mode == WorkingMode.ROOT
 
         cardSetLadb.visibility = if (isLadb) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.cardVpnHelpers).isVisible = mode == WorkingMode.VPN
+        if (mode == WorkingMode.VPN) showHelpers()
         cardAutoEnableOnShizukuStart.visibility = if (isShizuku) View.VISIBLE else View.GONE
         switchAutoEnableOnShizukuStart.isEnabled = isShizuku
         cardApplyRootRulesAfterReboot.visibility = if (isRoot) View.VISIBLE else View.GONE
