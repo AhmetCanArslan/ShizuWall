@@ -351,14 +351,6 @@ class MainActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         
         sharedPreferences = getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        if (sharedPreferences.getBoolean(KEY_HELPER, false)) {
-            MaterialAlertDialogBuilder(this)
-                .setMessage(R.string.helper_message)
-                .setCancelable(false)
-                .setPositiveButton(android.R.string.ok) { _, _ -> finish() }
-                .show()
-            return
-        }
         isFirewallEnabled = loadFirewallEnabled()
 
         enableEdgeToEdge()
@@ -593,6 +585,12 @@ class MainActivity : BaseActivity() {
 
         if (!isFirewallProcessRunning) {
             setToggleChecked(loadFirewallEnabled())
+        }
+
+        if (currentWorkingMode() == WorkingMode.VPN) lifecycleScope.launch {
+            val stopped = HelperReceiver.sync(this@MainActivity)
+            if (stopped) Toast.makeText(this@MainActivity, R.string.helper_stopped, Toast.LENGTH_LONG).show()
+            loadInstalledApps()
         }
 
         firewallMode = FirewallMode.fromName(sharedPreferences.getString(KEY_FIREWALL_MODE, FirewallMode.DEFAULT.name))

@@ -536,4 +536,6 @@
     <string name="helper_message">Эта копия ShizuWall — помощник для этого профиля. Продолжайте пользоваться ShizuWall, установленным первым.</string>
     <string name="install_helper">Установить помощника</string>
     <string name="helper_install_failed">Не удалось установить помощника. Для этого один раз нужен Shizuku, LADB или root.</string>
+    <string name="helper_name">Помощник ShizuWall</string>
+    <string name="helper_stopped">Помощник в другом профиле остановился, возможно, там запустился другой VPN. Его приложения разблокированы.</string>
 </resources>

@@ -3,7 +3,11 @@ package com.arslan.shizuwall.receivers
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
+import com.arslan.shizuwall.ui.HelperActivity
 import android.net.VpnService
 import android.os.Handler
 import android.os.Looper
@@ -34,11 +38,17 @@ class HelperReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         if (Process.myUid() < AppIds.PER_USER_RANGE) return
-        val keys = intent.getStringArrayExtra(MainActivity.EXTRA_PACKAGES_CSV)?.filterTo(mutableSetOf()) { it.isNotBlank() } ?: return
+        val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+        val keys = intent.getStringArrayExtra(MainActivity.EXTRA_PACKAGES_CSV)?.filterTo(mutableSetOf()) { it.isNotBlank() }
+        if (keys == null) {
+            resultCode = if (FirewallUtils.loadFirewallEnabled(prefs)) Activity.RESULT_OK else Activity.RESULT_FIRST_USER
+            return
+        }
+        listOf(MainActivity::class.java to PackageManager.COMPONENT_ENABLED_STATE_DISABLED, HelperActivity::class.java to PackageManager.COMPONENT_ENABLED_STATE_ENABLED)
+            .forEach { (cls, state) -> context.packageManager.setComponentEnabledSetting(ComponentName(context, cls), state, PackageManager.DONT_KILL_APP) }
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
                 FirewallUtils.stateLock.withLock {
                     FirewallUtils.setWorkingMode(prefs, WorkingMode.VPN)
                     prefs.edit()
@@ -73,7 +83,48 @@ class HelperReceiver : BroadcastReceiver() {
                     .filter { AppKey.userIdOf(it) == userId }.mapTo(mutableSetOf()) { AppKey.packageOf(it) }
             }
             val next = current.toMutableSet().apply(transform)
-            return send(context, userId, next).also { if (it) synchronized(sent) { sent[userId] = next } }
+            val ok = send(context, userId, next) == Activity.RESULT_OK
+            if (ok) synchronized(sent) { sent[userId] = next } else if (!installed(context, userId)) forget(context, prefs, userId)
+            return ok
+        }
+
+        suspend fun sync(context: Context): Boolean {
+            val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+            var stopped = false
+            users(prefs).map { it.toInt() }.forEach { userId ->
+                val expected = synchronized(sent) { sent[userId] } ?: FirewallUtils.loadActivePackages(prefs).filter { AppKey.userIdOf(it) == userId }
+                when (send(context, userId, null)) {
+                    Activity.RESULT_FIRST_USER -> if (expected.isNotEmpty()) {
+                        synchronized(sent) { sent[userId] = emptySet() }
+                        dropKeys(prefs, userId, MainActivity.KEY_ACTIVE_PACKAGES, MainActivity.KEY_SELECTED_APPS)
+                        stopped = true
+                    }
+                    Activity.RESULT_CANCELED -> if (!installed(context, userId)) forget(context, prefs, userId)
+                }
+            }
+            return stopped
+        }
+
+        private fun installed(context: Context, userId: Int): Boolean = runCatching {
+            context.getSystemService(LauncherApps::class.java)
+                .getApplicationInfo(context.packageName, 0, UserHandle.getUserHandleForUid(userId * AppIds.PER_USER_RANGE))
+        }.exceptionOrNull() !is PackageManager.NameNotFoundException
+
+        private fun forget(context: Context, prefs: SharedPreferences, userId: Int) {
+            synchronized(sent) { sent.remove(userId) }
+            prefs.edit().putStringSet(MainActivity.KEY_HELPER_USERS, users(prefs) - userId.toString()).commit()
+            dropKeys(prefs, userId, MainActivity.KEY_ACTIVE_PACKAGES)
+            FirewallUtils.setWorkingMode(prefs, WorkingMode.of(context))
+        }
+
+        private fun dropKeys(prefs: SharedPreferences, userId: Int, vararg names: String) {
+            val edit = prefs.edit()
+            names.forEach { name ->
+                val kept = prefs.getStringSet(name, emptySet()).orEmpty().filterTo(mutableSetOf()) { AppKey.userIdOf(it) != userId }
+                edit.putStringSet(name, kept)
+                if (name == MainActivity.KEY_SELECTED_APPS) edit.putInt(MainActivity.KEY_SELECTED_COUNT, kept.size)
+            }
+            edit.commit()
         }
 
         suspend fun clearAll(context: Context) {
@@ -91,19 +142,30 @@ class HelperReceiver : BroadcastReceiver() {
                 (PersistentDaemonManager(context).isDaemonRunning() && run(DaemonShellExecutor(context))) ||
                 (RootShellExecutor.hasRootAccess() && run(RootShellExecutor()))
             if (!installed) return@withContext false
-            if (!send(context, userId, emptySet())) return@withContext false
-            prefs.edit().putStringSet(MainActivity.KEY_HELPER_USERS, users(prefs) + userId.toString()).commit()
+            val parked = prefs.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty().filterTo(mutableSetOf()) { AppKey.userIdOf(it) == userId }
+            val keys = if (FirewallUtils.loadFirewallEnabled(prefs)) parked else emptySet()
+            val packages = keys.mapTo(mutableSetOf()) { AppKey.packageOf(it) }
+            if (send(context, userId, packages) != Activity.RESULT_OK) return@withContext false
+            synchronized(sent) { sent[userId] = packages }
+            val selected = prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty() + parked
+            prefs.edit()
+                .putStringSet(MainActivity.KEY_HELPER_USERS, users(prefs) + userId.toString())
+                .putStringSet(MainActivity.KEY_VPN_PARKED_APPS, prefs.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty() - parked)
+                .putStringSet(MainActivity.KEY_SELECTED_APPS, selected)
+                .putInt(MainActivity.KEY_SELECTED_COUNT, selected.size)
+                .putStringSet(MainActivity.KEY_ACTIVE_PACKAGES, FirewallUtils.loadActivePackages(prefs) + keys)
+                .commit()
         }
 
-        private suspend fun send(context: Context, userId: Int, keys: Set<String>): Boolean {
+        private suspend fun send(context: Context, userId: Int, keys: Set<String>?): Int {
             val intent = Intent(context, HelperReceiver::class.java)
                 .addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES or Intent.FLAG_RECEIVER_FOREGROUND)
-                .putExtra(MainActivity.EXTRA_PACKAGES_CSV, keys.toTypedArray())
+            keys?.let { intent.putExtra(MainActivity.EXTRA_PACKAGES_CSV, it.toTypedArray()) }
             return withTimeoutOrNull(10_000) {
                 suspendCancellableCoroutine { cont ->
                     val reply = object : BroadcastReceiver() {
                         override fun onReceive(context: Context, intent: Intent) {
-                            if (cont.isActive) cont.resume(resultCode == Activity.RESULT_OK)
+                            if (cont.isActive) cont.resume(resultCode)
                         }
                     }
                     runCatching {
@@ -111,9 +173,9 @@ class HelperReceiver : BroadcastReceiver() {
                             intent, UserHandle.getUserHandleForUid(userId * AppIds.PER_USER_RANGE), null,
                             reply, Handler(Looper.getMainLooper()), Activity.RESULT_CANCELED, null, null
                         )
-                    }.onFailure { if (cont.isActive) cont.resume(false) }
+                    }.onFailure { if (cont.isActive) cont.resume(Activity.RESULT_CANCELED) }
                 }
-            } ?: false
+            } ?: Activity.RESULT_CANCELED
         }
     }
 }
