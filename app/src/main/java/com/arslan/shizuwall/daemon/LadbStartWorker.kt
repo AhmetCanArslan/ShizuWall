@@ -4,7 +4,9 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.Settings
+import androidx.core.app.NotificationManagerCompat
 import androidx.work.Constraints
+import com.arslan.shizuwall.receivers.BootReceiver
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
@@ -27,6 +29,7 @@ class LadbStartWorker(context: Context, params: WorkerParameters) : CoroutineWor
 
     override suspend fun doWork(): Result {
         val context = applicationContext
+        NotificationManagerCompat.from(context).cancel(BootReceiver.NOTIFICATION_ID)
         if (WorkingMode.of(context) != WorkingMode.LADB) return Result.success()
         val daemon = PersistentDaemonManager(context)
         if (!daemon.isDaemonRunning() && !start(context, daemon)) {

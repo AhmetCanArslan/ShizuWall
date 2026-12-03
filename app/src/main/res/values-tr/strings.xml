@@ -539,6 +539,8 @@
     <string name="helper_status_idle">Engellenecek uygulama yok</string>
     <string name="helper_status_unreachable">Yanıt vermiyor. Profil duraklatılmış olabilir.</string>
     <string name="helper_status_missing">Kurulu değil. Kurmak için dokunun.</string>
-    <string name="ladb_start_on_boot_description">Açılıştan sonra Wi-Fi\'de kablosuz hata ayıklamayı aç, daemon\'u başlat ve son etkin firewall kurallarını yeniden uygula</string>
+    <string name="ladb_start_on_boot_description">Wi-Fi gerekli. Açılıştan sonra Wi-Fi bağlanınca kablosuz hata ayıklamayı açar, daemon\'u başlatır ve son etkin firewall kurallarını yeniden uygular</string>
     <string name="ladb_start_on_boot_needs_daemon">Önce LADB daemon\'unu bir kez başlatın, sonra bunu açın.</string>
+    <string name="ladb_waiting_wifi_title">Wi-Fi bekleniyor</string>
+    <string name="ladb_waiting_wifi_message">Kablosuz hata ayıklama için Wi-Fi gerekli. Wi-Fi bağlanınca ShizuWall kendini başlatacak.</string>
 </resources>

@@ -540,6 +540,8 @@
     <string name="helper_status_idle">ब्लॉक करने को कुछ नहीं</string>
     <string name="helper_status_unreachable">जवाब नहीं दे रहा। प्रोफ़ाइल रुकी हो सकती है।</string>
     <string name="helper_status_missing">इंस्टॉल नहीं है। इंस्टॉल करने के लिए टैप करें।</string>
-    <string name="ladb_start_on_boot_description">बूट के बाद Wi-Fi पर वायरलेस डीबगिंग चालू करें, डेमन शुरू करें और पिछले सक्रिय फ़ायरवॉल नियम फिर से लागू करें</string>
+    <string name="ladb_start_on_boot_description">Wi-Fi ज़रूरी है। बूट के बाद Wi-Fi से जुड़ते ही वायरलेस डीबगिंग चालू करें, डेमन शुरू करें और पिछले सक्रिय फ़ायरवॉल नियम फिर से लागू करें</string>
     <string name="ladb_start_on_boot_needs_daemon">पहले एक बार LADB डेमन शुरू करें, फिर इसे चालू करें।</string>
+    <string name="ladb_waiting_wifi_title">Wi-Fi का इंतज़ार</string>
+    <string name="ladb_waiting_wifi_message">वायरलेस डीबगिंग के लिए Wi-Fi चाहिए। Wi-Fi से जुड़ते ही ShizuWall अपने आप शुरू हो जाएगा।</string>
 </resources>

@@ -540,6 +540,8 @@
     <string name="helper_status_idle">Niente da bloccare</string>
     <string name="helper_status_unreachable">Non risponde. Il profilo potrebbe essere in pausa.</string>
     <string name="helper_status_missing">Non installato. Tocca per installare.</string>
-    <string name="ladb_start_on_boot_description">Dopo l\'avvio, attiva il debug wireless su Wi-Fi, avvia il servizio e riapplica le ultime regole firewall attive</string>
+    <string name="ladb_start_on_boot_description">Richiede il Wi-Fi. Dopo l\'avvio, attiva il debug wireless quando il Wi-Fi si connette, avvia il servizio e riapplica le ultime regole firewall attive</string>
     <string name="ladb_start_on_boot_needs_daemon">Avvia una volta il servizio LADB, poi attiva questa opzione.</string>
+    <string name="ladb_waiting_wifi_title">In attesa del Wi-Fi</string>
+    <string name="ladb_waiting_wifi_message">Il debug wireless richiede il Wi-Fi. ShizuWall si avvierà da solo quando il Wi-Fi si connette.</string>
 </resources>

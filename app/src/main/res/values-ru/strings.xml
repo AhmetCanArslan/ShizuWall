@@ -543,6 +543,8 @@
     <string name="helper_status_idle">Нечего блокировать</string>
     <string name="helper_status_unreachable">Не отвечает. Возможно, профиль приостановлен.</string>
     <string name="helper_status_missing">Не установлен. Нажмите, чтобы установить.</string>
-    <string name="ladb_start_on_boot_description">После загрузки включать отладку по Wi-Fi, запускать демон и снова применять последние активные правила брандмауэра</string>
+    <string name="ladb_start_on_boot_description">Нужен Wi-Fi. После загрузки включает отладку по Wi-Fi при подключении к Wi-Fi, запускает демон и снова применяет последние активные правила брандмауэра</string>
     <string name="ladb_start_on_boot_needs_daemon">Сначала один раз запустите демон LADB, затем включите этот параметр.</string>
+    <string name="ladb_waiting_wifi_title">Ожидание Wi-Fi</string>
+    <string name="ladb_waiting_wifi_message">Для отладки по Wi-Fi нужен Wi-Fi. ShizuWall запустится сам, когда Wi-Fi подключится.</string>
 </resources>

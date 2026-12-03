@@ -541,6 +541,8 @@
     <string name="helper_status_idle">ブロック対象なし</string>
     <string name="helper_status_unreachable">応答がありません。プロファイルが一時停止している可能性があります。</string>
     <string name="helper_status_missing">未インストール。タップしてインストール。</string>
-    <string name="ladb_start_on_boot_description">起動後にWi-Fiでワイヤレスデバッグをオンにし、デーモンを起動して最後に有効だったファイアウォールルールを再適用します</string>
+    <string name="ladb_start_on_boot_description">Wi-Fiが必要です。起動後、Wi-Fiに接続したらワイヤレスデバッグをオンにし、デーモンを起動して最後に有効だったファイアウォールルールを再適用します</string>
     <string name="ladb_start_on_boot_needs_daemon">LADBデーモンを一度起動してから、これをオンにしてください。</string>
+    <string name="ladb_waiting_wifi_title">Wi-Fiを待機中</string>
+    <string name="ladb_waiting_wifi_message">ワイヤレスデバッグにはWi-Fiが必要です。Wi-Fiに接続するとShizuWallが自動で起動します。</string>
 </resources>

@@ -539,6 +539,8 @@
     <string name="helper_status_idle">Nichts zu blockieren</string>
     <string name="helper_status_unreachable">Reagiert nicht. Das Profil ist eventuell pausiert.</string>
     <string name="helper_status_missing">Nicht installiert. Zum Installieren tippen.</string>
-    <string name="ladb_start_on_boot_description">Nach dem Start im WLAN das kabellose Debugging einschalten, den Dienst starten und die zuletzt aktiven Firewall-Regeln erneut anwenden</string>
+    <string name="ladb_start_on_boot_description">Benötigt WLAN. Nach dem Start wird kabelloses Debugging eingeschaltet, sobald WLAN verbunden ist, der Dienst gestartet und die zuletzt aktiven Firewall-Regeln erneut angewendet</string>
     <string name="ladb_start_on_boot_needs_daemon">Starte den LADB-Dienst einmal und schalte dies dann ein.</string>
+    <string name="ladb_waiting_wifi_title">Warte auf WLAN</string>
+    <string name="ladb_waiting_wifi_message">Kabelloses Debugging braucht WLAN. ShizuWall startet sich selbst, sobald WLAN verbunden ist.</string>
 </resources>
