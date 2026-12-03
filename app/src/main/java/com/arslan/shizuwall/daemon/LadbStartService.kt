@@ -124,13 +124,14 @@ class LadbStartService : Service() {
             context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
 
         suspend fun grantSecureSettings(context: Context): Boolean {
+            if (!LadbManager.getInstance(context).isPaired()) return false
             if (canWrite(context) || !PersistentDaemonManager(context).isDaemonRunning()) return canWrite(context)
             DaemonShellExecutor(context).exec("pm grant ${context.packageName} ${Manifest.permission.WRITE_SECURE_SETTINGS}")
             return canWrite(context)
         }
 
         fun start(context: Context, workingMode: String, enabled: Boolean, enableFirewall: Boolean): Boolean {
-            if (!enabled || WorkingMode.fromName(workingMode) != WorkingMode.LADB || !canWrite(context)) return false
+            if (!enabled || WorkingMode.fromName(workingMode) != WorkingMode.LADB || !canWrite(context) || !LadbManager.getInstance(context).isPaired()) return false
             context.startForegroundService(Intent(context, LadbStartService::class.java).putExtra(EXTRA_ENABLE, enableFirewall))
             return true
         }
