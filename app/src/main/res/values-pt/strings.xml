@@ -530,4 +530,6 @@
     <string name="update_skip_version">Ignorar esta versão</string>
     <string name="auto_check_updates">Verificar atualizações automaticamente</string>
     <string name="helper_message">Esta cópia do ShizuWall é um auxiliar para este perfil. Continue usando o ShizuWall que você instalou primeiro.</string>
+    <string name="install_helper">Instalar auxiliar</string>
+    <string name="helper_install_failed">Não foi possível instalar o auxiliar. O Shizuku é necessário uma vez para isso.</string>
 </resources>

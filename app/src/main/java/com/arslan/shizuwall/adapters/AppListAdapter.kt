@@ -42,7 +42,8 @@ class AppListAdapter(
     private val onAppClick: (AppInfo) -> Unit,
     private val onAppLongClick: (AppInfo) -> Unit,
     private val onAppIconClick: (AppInfo) -> Unit = {},
-    private val onAppSwitchLongClick: (AppInfo) -> Unit = {}
+    private val onAppSwitchLongClick: (AppInfo) -> Unit = {},
+    private val onInstallHelper: (AppInfo) -> Unit = {}
 ) : ListAdapter<AppInfo, AppListAdapter.AppViewHolder>(AppInfoDiffCallback()) {
 
     private val iconCache = object : LruCache<String, Bitmap>(
@@ -341,10 +342,10 @@ class AppListAdapter(
                         appInfo.hasInternet -> R.string.app_unsupported_system_uid
                         else -> R.string.app_info_internet_no
                     }
-                    Snackbar.make(itemView, message, Snackbar.LENGTH_LONG)
-                        .setTextMaxLines(4)
-                        .setAction(R.string.ok) { }
-                        .show()
+                    val snackbar = Snackbar.make(itemView, message, Snackbar.LENGTH_LONG).setTextMaxLines(4)
+                    if (appInfo.vpnLocked) snackbar.setAction(R.string.install_helper) { onInstallHelper(appInfo) }
+                    else snackbar.setAction(R.string.ok) { }
+                    snackbar.show()
                 }
             } else {
                 itemView.setOnClickListener(null)

@@ -530,4 +530,6 @@
     <string name="update_skip_version">Diese Version überspringen</string>
     <string name="auto_check_updates">Automatisch nach Updates suchen</string>
     <string name="helper_message">Diese ShizuWall-Kopie ist ein Helfer für dieses Profil. Bitte verwende weiterhin das zuerst installierte ShizuWall.</string>
+    <string name="install_helper">Helfer installieren</string>
+    <string name="helper_install_failed">Der Helfer konnte nicht installiert werden. Dafür wird einmalig Shizuku benötigt.</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.arslan.shizuwall.utils
 
+import com.arslan.shizuwall.ui.MainActivity
+import com.arslan.shizuwall.receivers.HelperReceiver
 import android.Manifest
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -49,7 +51,9 @@ object WhitelistFilter {
         }
 
         val perProfileSelection = MultiUserApps.isEnabled(context)
-        val secondary = if (WorkingMode.of(context) == WorkingMode.VPN) emptyList() else MultiUserApps.cachedSnapshot(context).apps
+        val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+        val vpn = WorkingMode.of(context) == WorkingMode.VPN
+        val secondary = MultiUserApps.cachedSnapshot(context).apps.filter { !vpn || HelperReceiver.covers(prefs, it.key) }
         for (app in secondary) {
             if (!AppIds.isBlockable(app.uid)) continue
             if (isSelected(selectedPkgs, app, perProfileSelection)) toAllow.add(app.key)

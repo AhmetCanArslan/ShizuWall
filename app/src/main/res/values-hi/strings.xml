@@ -531,4 +531,6 @@
     <string name="update_skip_version">इस संस्करण को छोड़ें</string>
     <string name="auto_check_updates">अपडेट अपने आप जाँचें</string>
     <string name="helper_message">ShizuWall की यह कॉपी इस प्रोफ़ाइल के लिए एक हेल्पर है। कृपया वही ShizuWall इस्तेमाल करते रहें जो आपने पहले इंस्टॉल किया था।</string>
+    <string name="install_helper">हेल्पर इंस्टॉल करें</string>
+    <string name="helper_install_failed">हेल्पर इंस्टॉल नहीं हो सका। इसके लिए एक बार Shizuku ज़रूरी है।</string>
 </resources>

@@ -16,6 +16,7 @@ import com.arslan.shizuwall.firewall.PerUidFirewall
 import com.arslan.shizuwall.ladb.LadbLogStore
 import com.arslan.shizuwall.profiles.ProfileTileSlots
 import com.arslan.shizuwall.receivers.FirewallControlReceiver
+import com.arslan.shizuwall.receivers.HelperReceiver
 import com.arslan.shizuwall.receivers.ScreenLockModeReceiver
 import com.arslan.shizuwall.services.FloatingButtonService
 import com.arslan.shizuwall.services.ForegroundDetectionService
@@ -174,7 +175,7 @@ object FirewallUtils {
     ): Boolean = withContext(Dispatchers.IO) {
         val vpn = WorkingMode.of(context) == WorkingMode.VPN
         val candidates = keys.map { AppKey.normalize(it) }.flatMap { sharedUidKeys(context, it) }.distinct()
-            .filterNot { isSelfOrBackend(context, it) || (vpn && AppKey.isSecondary(it)) }
+            .filterNot { isSelfOrBackend(context, it) || (vpn && AppKey.isSecondary(it) && !HelperReceiver.covers(prefs, it)) }
         val targets = if (block) candidates.filter { PerUidFirewall.isBlockableKey(context, it) } else candidates
         if (targets.isEmpty()) return@withContext false
         val toApply = if (block && syncSelection) modeAdapted(context, prefs, targets) else targets
@@ -338,7 +339,7 @@ object FirewallUtils {
         val vpn = mode == WorkingMode.VPN
         val selected = prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty()
         val parked = prefs.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty()
-        val secondary = selected.filterTo(mutableSetOf()) { AppKey.isSecondary(it) }
+        val secondary = selected.filterTo(mutableSetOf()) { AppKey.isSecondary(it) && !HelperReceiver.covers(prefs, it) }
         val next = if (vpn) selected - secondary else selected + parked
         val edit = prefs.edit()
             .putString(MainActivity.KEY_WORKING_MODE, mode.name)

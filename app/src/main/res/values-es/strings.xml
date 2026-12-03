@@ -532,4 +532,6 @@
     <string name="update_skip_version">Omitir esta versión</string>
     <string name="auto_check_updates">Buscar actualizaciones automáticamente</string>
     <string name="helper_message">Esta copia de ShizuWall es un asistente para este perfil. Sigue usando el ShizuWall que instalaste primero.</string>
+    <string name="install_helper">Instalar asistente</string>
+    <string name="helper_install_failed">No se pudo instalar el asistente. Se necesita Shizuku una vez para esto.</string>
 </resources>

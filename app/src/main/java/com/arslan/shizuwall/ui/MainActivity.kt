@@ -63,6 +63,7 @@ import com.arslan.shizuwall.adapters.AppListAdapter
 import com.arslan.shizuwall.adapters.SelectedAppsAdapter
 import com.arslan.shizuwall.adapters.ErrorDetailsAdapter
 import com.arslan.shizuwall.model.AppInfo
+import com.arslan.shizuwall.receivers.HelperReceiver
 import com.arslan.shizuwall.repo.FirewallStateRepository
 import com.arslan.shizuwall.daemon.PersistentDaemonManager
 import com.arslan.shizuwall.BuildConfig
@@ -108,6 +109,7 @@ class MainActivity : BaseActivity() {
         const val KEY_SELECTED_COUNT = "selected_count"
         const val KEY_VPN_PARKED_APPS = "vpn_parked_apps"
         const val KEY_HELPER = "helper"
+        const val KEY_HELPER_USERS = "helper_users"
         const val KEY_FAVORITE_APPS = "favorite_apps"
         const val KEY_FIREWALL_ENABLED = "firewall_enabled"
         const val KEY_ACTIVE_PACKAGES = "active_packages"
@@ -915,6 +917,12 @@ class MainActivity : BaseActivity() {
         backendBannerOpenShizuku.setOnClickListener { ShizukuPackageResolver.launch(this) }
         recyclerView.layoutManager = LinearLayoutManager(this)
         appListAdapter = AppListAdapter(
+            onInstallHelper = { appInfo ->
+                lifecycleScope.launch {
+                    if (HelperReceiver.install(this@MainActivity, appInfo.userId)) loadInstalledApps()
+                    else Toast.makeText(this@MainActivity, R.string.helper_install_failed, Toast.LENGTH_LONG).show()
+                }
+            },
             onAppClick = { appInfo ->
                 if (isFirewallProcessRunning) return@AppListAdapter
                 if (firewallMode.allowsDynamicSelection() && isFirewallEnabled && !checkPermission(SHIZUKU_PERMISSION_REQUEST_CODE)) {
@@ -1941,7 +1949,7 @@ class MainActivity : BaseActivity() {
                 userId = app.userId,
                 uid = app.uid,
                 hasInternet = app.packageName in internetPackages || app.packageName !in primaryPackageNames,
-                vpnLocked = currentWorkingMode() == WorkingMode.VPN
+                vpnLocked = currentWorkingMode() == WorkingMode.VPN && !HelperReceiver.covers(sharedPreferences, key)
             )
         }
     }
@@ -1975,7 +1983,7 @@ class MainActivity : BaseActivity() {
                         userId = userId,
                         uid = obj.optInt("uid", -1),
                         hasInternet = obj.optBoolean("hasInternet", true),
-                        vpnLocked = userId != 0 && currentWorkingMode() == WorkingMode.VPN
+                        vpnLocked = userId != 0 && currentWorkingMode() == WorkingMode.VPN && !HelperReceiver.covers(sharedPreferences, key)
                     )
                 )
             }
