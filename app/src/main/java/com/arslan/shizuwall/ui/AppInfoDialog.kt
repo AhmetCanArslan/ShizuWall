@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import com.arslan.shizuwall.R
 import com.arslan.shizuwall.shell.ShellExecutorProvider
 import com.arslan.shizuwall.trackers.TrackerScanner
+import com.arslan.shizuwall.trackers.UadRegistry
 import com.arslan.shizuwall.utils.AppIds
 import com.arslan.shizuwall.utils.CrossUserAppInfo
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -26,6 +27,13 @@ import java.text.DateFormat
 import java.util.Date
 
 object AppInfoDialog {
+
+    private val UAD_LEVELS = listOf(
+        R.string.uad_recommended to R.color.uad_recommended,
+        R.string.uad_advanced to R.color.uad_advanced,
+        R.string.uad_expert to R.color.uad_expert,
+        R.string.uad_unsafe to R.color.uad_unsafe
+    )
 
     fun show(context: Context, owner: LifecycleOwner, packageName: String, appName: String, userId: Int = 0) {
         val view = LayoutInflater.from(context).inflate(R.layout.dialog_app_info, null)
@@ -50,6 +58,17 @@ object AppInfoDialog {
         packageView.text = packageName
         iconView.setImageDrawable(CrossUserAppInfo.icon(context, packageName, userId))
         metaView.text = buildMeta(context, packageInfo)
+
+        owner.lifecycleScope.launch {
+            val uad = withContext(Dispatchers.IO) { UadRegistry.lookup(context, packageName) } ?: return@launch
+            val levelView = view.findViewById<TextView>(R.id.infoUadLevel)
+            val descriptionView = view.findViewById<TextView>(R.id.infoUadDescription)
+            levelView.text = context.getString(UAD_LEVELS[uad.level].first)
+            levelView.setTextColor(context.getColor(UAD_LEVELS[uad.level].second))
+            levelView.visibility = View.VISIBLE
+            descriptionView.text = uad.description
+            descriptionView.visibility = if (uad.description.isEmpty()) View.GONE else View.VISIBLE
+        }
 
         val cachedResult = TrackerScanner.cachedResult(context, packageName, userId)
         if (cachedResult != null) {
