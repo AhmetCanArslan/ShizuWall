@@ -36,7 +36,7 @@ Consider supporting their work: <https://exodus-privacy.eu.org/en/page/contribut
 Long-form descriptions and documentation fields were dropped and the tracker
 signature strings were split into a list, reducing 572 KB to 62 KB. Tracker ids,
 names, categories and websites are unchanged. The transformation is reproducible
-with [`tools/refresh_trackers.py`](../../tools/refresh_trackers.py).
+with [`tools/refresh_data.py`](../../tools/refresh_data.py).
 
 No definitions are added, removed or edited by hand: the Exodus Privacy database
 is the sole source, so what ShizuWall reports is exactly what upstream states.
