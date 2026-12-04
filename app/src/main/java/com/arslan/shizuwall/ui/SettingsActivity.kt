@@ -51,6 +51,7 @@ class SettingsActivity : BaseActivity() {
     companion object {
         const val TRANSITION_NAME = "settings"
         private const val EXPORT_SCHEMA = "shizuwall.preferences"
+        private val DEVICE_PREFS = setOf(LadbManager.PREFS_NAME, "daemon_prefs")
         private val APP_LOCK_KEYS = setOf(AppLock.KEY_ENABLED, AppLock.KEY_PIN, AppLock.KEY_BIOMETRIC, AppLock.KEY_PIN_LENGTH)
         private const val EXPORT_VERSION = 3
     }
@@ -391,8 +392,6 @@ class SettingsActivity : BaseActivity() {
                         )
                     )
                     put("app_prefs", exportSharedPreferences("app_prefs"))
-                    put(LadbManager.PREFS_NAME, exportSharedPreferences(LadbManager.PREFS_NAME))
-                    put("daemon_prefs", exportSharedPreferences("daemon_prefs"))
                 }
 
                 val exportJson = JSONObject().apply {
@@ -526,6 +525,7 @@ class SettingsActivity : BaseActivity() {
         var success = false
         while (fileNames.hasNext()) {
             val sharedPreferencesName = fileNames.next()
+            if (sharedPreferencesName in DEVICE_PREFS) continue
             val fileObj = files.optJSONObject(sharedPreferencesName)
             if (fileObj == null) {
                 android.util.Log.w("SettingsActivity", "Import warning: missing object for $sharedPreferencesName")
