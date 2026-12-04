@@ -486,7 +486,7 @@
     <string name="backend_banner_message_root">ShizuWall herhangi bir uygulamayı engelleyebilmek için root erişimine ihtiyaç duyar.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall herhangi bir uygulamayı engelleyebilmek için VPN iznine ihtiyaç duyar. Başka bir VPN \"Her zaman açık\" olarak ayarlıysa önce onu kapatın.</string>
-    <string name="vpn_mode_info">VPN modu yalnızca ana kullanıcının uygulamalarını engeller. Ekran Kilidi Modu, Akıllı Ön Plan, Odak Takipçisi ve Hibrit Mod kullanılamaz. Diğer profillerden seçili uygulamaların seçimi kaldırılır ve başka bir çalışma moduna geçtiğinizde yeniden seçilir.</string>
+    <string name="vpn_mode_info">VPN modu diğer profillerin uygulamalarını yalnızca oraya yardımcı kurulduktan sonra engeller. Ekran Kilidi Modu, Akıllı Ön Plan, Odak Takipçisi ve Hibrit Mod kullanılamaz. Yardımcı kurulu olmayan profillerden seçili uygulamaların seçimi kaldırılır ve yardımcıyı kurduğunuzda veya başka bir çalışma moduna geçtiğinizde yeniden seçilir.</string>
     <string name="vpn_other_profiles_unsupported">Diğer profillerdeki uygulamalar VPN modunda engellenemez.</string>
     <string name="vpn_mode_unavailable">VPN modunda kullanılamaz</string>
     <string name="backend_banner_action">Kur</string>

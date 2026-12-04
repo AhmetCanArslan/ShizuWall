@@ -492,7 +492,7 @@
     <string name="backend_banner_message_root">يحتاج ShizuWall إلى صلاحيات الروت قبل أن يتمكن من حظر أي تطبيق.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">يحتاج ShizuWall إلى إذن VPN قبل أن يتمكن من حظر أي تطبيق. إذا كان هناك VPN آخر مضبوطًا على «دائم التشغيل»، أوقف ذلك أولًا.</string>
-    <string name="vpn_mode_info">يحظر وضع VPN تطبيقات المستخدم الرئيسي فقط. أوضاع قفل الشاشة والواجهة الذكية ومتتبع التركيز والوضع الهجين غير متاحة. يُلغى تحديد التطبيقات المحددة من الملفات الشخصية الأخرى، ويُعاد تحديدها عند التبديل إلى وضع عمل آخر.</string>
+    <string name="vpn_mode_info">يحظر وضع VPN تطبيقات الملفات الشخصية الأخرى فقط بعد تثبيت المساعد فيها. أوضاع قفل الشاشة والواجهة الذكية ومتتبع التركيز والوضع الهجين غير متاحة. يُلغى تحديد التطبيقات المحددة من الملفات الشخصية التي لا تحتوي على المساعد، ويُعاد تحديدها عند تثبيت المساعد أو التبديل إلى وضع عمل آخر.</string>
     <string name="vpn_other_profiles_unsupported">لا يمكن حظر تطبيقات الملفات الشخصية الأخرى في وضع VPN.</string>
     <string name="vpn_mode_unavailable">غير متاح في وضع VPN</string>
     <string name="backend_banner_action">إعداد</string>

@@ -488,7 +488,7 @@
     <string name="backend_banner_message_root">ShizuWall necesita acceso root antes de poder bloquear aplicaciones.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall necesita el permiso de VPN antes de poder bloquear aplicaciones. Si otra VPN está configurada como «VPN siempre activada», desactívala primero.</string>
-    <string name="vpn_mode_info">El modo VPN solo bloquea las aplicaciones del usuario principal. Modo de bloqueo de pantalla, Primer Plano Inteligente, Rastreador de enfoque y Modo Híbrido no están disponibles. Las aplicaciones seleccionadas de otros perfiles se deseleccionan y se vuelven a seleccionar al cambiar a otro modo de funcionamiento.</string>
+    <string name="vpn_mode_info">El modo VPN bloquea las aplicaciones de otros perfiles solo después de instalar allí el asistente. Modo de bloqueo de pantalla, Primer Plano Inteligente, Rastreador de enfoque y Modo Híbrido no están disponibles. Las aplicaciones seleccionadas de perfiles sin asistente se deseleccionan y se vuelven a seleccionar al instalar el asistente o cambiar a otro modo de funcionamiento.</string>
     <string name="vpn_other_profiles_unsupported">Las aplicaciones de otros perfiles no se pueden bloquear en modo VPN.</string>
     <string name="vpn_mode_unavailable">No disponible en modo VPN</string>
     <string name="backend_banner_action">Configurar</string>

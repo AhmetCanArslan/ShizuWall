@@ -488,7 +488,7 @@
     <string name="backend_banner_message_root">アプリをブロックするには root 権限が必要です。</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">アプリをブロックするには VPN の許可が必要です。別の VPN が「常時接続」に設定されている場合は、先にオフにしてください。</string>
-    <string name="vpn_mode_info">VPN モードはメインユーザーのアプリのみをブロックします。画面ロックモード、スマートフォアグラウンド、フォーカス・トラッカー、ハイブリッドモード は使用できません。他のプロファイルで選択したアプリは選択解除され、別の動作モードに切り替えると再び選択されます。</string>
+    <string name="vpn_mode_info">VPN モードは、他のプロファイルにヘルパーをインストールした後にのみ、そのプロファイルのアプリをブロックします。画面ロックモード、スマートフォアグラウンド、フォーカス・トラッカー、ハイブリッドモード は使用できません。ヘルパーのないプロファイルで選択したアプリは選択解除され、ヘルパーをインストールするか別の動作モードに切り替えると再び選択されます。</string>
     <string name="vpn_other_profiles_unsupported">VPN モードでは他のプロファイルのアプリをブロックできません。</string>
     <string name="vpn_mode_unavailable">VPN モードでは使用できません</string>
     <string name="backend_banner_action">設定する</string>
