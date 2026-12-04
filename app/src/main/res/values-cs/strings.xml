@@ -441,6 +441,10 @@
     <string name="app_info_trackers_failed">Tuto aplikaci se nepodařilo prohlédnout</string>
     <string name="app_info_trackers_note">Nalezeno analýzou kódu aplikace. ShizuWall nezkoumá provoz. Tyto sledovače jsou odstřiženy, dokud je aplikace blokována.</string>
     <string name="tracker_data_attribution">Data o sledovačích: Exodus Privacy, ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): Doporučeno, bezpečné odebrat</string>
+    <string name="uad_advanced">Debloat (UAD): Pokročilé, může narušit některé funkce</string>
+    <string name="uad_expert">Debloat (UAD): Expert, může narušit důležité funkce</string>
+    <string name="uad_unsafe">Debloat (UAD): Nebezpečné, může poškodit systém</string>
     <string name="show_other_profiles">Zobrazit aplikace z jiných profilů</string>
     <string name="main_profile">Hlavní profil</string>
     <string name="show_other_profiles_description">Pracovní profil, soukromý prostor, Secure Folder a klonované aplikace. Když je vypnuto, zablokování aplikace zablokuje i všechny její kopie; zaškrtnutím budete každou kopii ovládat zvlášť. Vyžaduje běžící backendovou službu (Root, Shizuku nebo Bezdrátové ladění) s udělenými oprávněními.</string>

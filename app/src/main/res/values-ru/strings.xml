@@ -443,6 +443,10 @@
     <string name="app_info_trackers_failed">Не удалось проверить это приложение</string>
     <string name="app_info_trackers_note">Найдены при анализе кода приложения. ShizuWall не анализирует трафик. Эти трекеры отрезаны, пока приложение заблокировано.</string>
     <string name="tracker_data_attribution">Данные о трекерах: Exodus Privacy, ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): Рекомендуется, безопасно удалить</string>
+    <string name="uad_advanced">Debloat (UAD): Продвинутый, может нарушить некоторые функции</string>
+    <string name="uad_expert">Debloat (UAD): Эксперт, может нарушить важные функции</string>
+    <string name="uad_unsafe">Debloat (UAD): Небезопасно, может нарушить работу системы</string>
     <string name="show_other_profiles">Показывать приложения из других профилей</string>
     <string name="main_profile">Основной профиль</string>
     <string name="show_other_profiles_description">Рабочий профиль, приватное пространство, Secure Folder и клоны приложений. Когда выключено, блокировка приложения блокирует и все его копии; включите, чтобы управлять каждой копией отдельно. Требуется работающая служба бэкенда (Root, Shizuku или Отладка по Wi-Fi) с предоставленными разрешениями.</string>

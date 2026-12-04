@@ -441,6 +441,10 @@
     <string name="app_info_trackers_failed">このアプリはスキャンできませんでした</string>
     <string name="app_info_trackers_note">アプリのコードを調べて検出しました。ShizuWall は通信の中身を見ません。このアプリをブロックする間、これらのトラッカーも遮断されます。</string>
     <string name="tracker_data_attribution">トラッカーデータ: Exodus Privacy、ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): 推奨、削除しても安全</string>
+    <string name="uad_advanced">Debloat (UAD): 上級、一部の機能が壊れる可能性</string>
+    <string name="uad_expert">Debloat (UAD): エキスパート、重要な機能が壊れる可能性</string>
+    <string name="uad_unsafe">Debloat (UAD): 危険、システムが壊れる可能性</string>
     <string name="show_other_profiles">他のプロファイルのアプリを表示</string>
     <string name="main_profile">メインプロファイル</string>
     <string name="show_other_profiles_description">仕事用プロファイル、プライベートスペース、Secure Folder、クローンアプリ。オフの場合、アプリをブロックするとそのすべてのコピーもブロックされます。コピーごとに個別に管理するにはオンにしてください。 実行中のバックエンドサービス（Root、Shizuku または ワイヤレス デバッグ）と権限の付与が必要です。</string>

@@ -6,4 +6,8 @@
     <color name="widget_content_dark">#FFECECEC</color>
     <color name="mono_fg">#FF000000</color>
     <color name="mono_bg">#FFFFFFFF</color>
+    <color name="uad_recommended">#FF2E7D32</color>
+    <color name="uad_advanced">#FF9E7700</color>
+    <color name="uad_expert">#FFD84315</color>
+    <color name="uad_unsafe">#FFC62828</color>
 </resources>

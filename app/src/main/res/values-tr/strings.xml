@@ -439,6 +439,10 @@
     <string name="app_info_trackers_failed">Bu uygulama taranamadı</string>
     <string name="app_info_trackers_note">Uygulamanın kodu taranarak bulundu. ShizuWall trafiği incelemez. Bu uygulama engellendiğinde bu izleyiciler de kesilir.</string>
     <string name="tracker_data_attribution">İzleyici verisi: Exodus Privacy, ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): Önerilen, kaldırmak güvenli</string>
+    <string name="uad_advanced">Debloat (UAD): İleri düzey, bazı özellikleri bozabilir</string>
+    <string name="uad_expert">Debloat (UAD): Uzman, önemli özellikleri bozabilir</string>
+    <string name="uad_unsafe">Debloat (UAD): Güvensiz, sistemi bozabilir</string>
     <string name="show_other_profiles">Diğer profillerdeki uygulamalar</string>
     <string name="main_profile">Ana profil</string>
     <string name="show_other_profiles_description">İş profili, gizli alan, Güvenli Klasör ve klonlanmış uygulamalar. Kapalıyken bir uygulamayı engellemek tüm kopyalarını da engeller; her kopyayı ayrı yönetmek için işaretleyin. Çalışan bir arka uç servisi (Root, Shizuku veya Kablosuz hata ayıklama) ve verilmiş izinler gerektirir.</string>

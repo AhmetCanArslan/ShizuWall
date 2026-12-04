@@ -438,6 +438,10 @@
     <string name="app_info_trackers_failed">无法扫描此应用</string>
     <string name="app_info_trackers_note">通过扫描应用代码发现。ShizuWall 不检查流量。封锁该应用时，这些追踪器也会被断开。</string>
     <string name="tracker_data_attribution">追踪器数据：Exodus Privacy，ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): 推荐，可安全移除</string>
+    <string name="uad_advanced">Debloat (UAD): 进阶，可能影响部分功能</string>
+    <string name="uad_expert">Debloat (UAD): 专家，可能影响重要功能</string>
+    <string name="uad_unsafe">Debloat (UAD): 不安全，可能损坏系统</string>
     <string name="show_other_profiles">显示其他配置文件中的应用</string>
     <string name="main_profile">主配置文件</string>
     <string name="show_other_profiles_description">工作资料、私密空间、安全文件夹和克隆应用。关闭时，阻止某个应用也会阻止它的所有副本；勾选后可分别控制每个副本。 需要正在运行的后端服务（Root、Shizuku 或无线调试）并已授予权限。</string>

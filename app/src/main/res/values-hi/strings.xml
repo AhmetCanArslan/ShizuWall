@@ -440,6 +440,10 @@
     <string name="app_info_trackers_failed">इस ऐप को स्कैन नहीं किया जा सका</string>
     <string name="app_info_trackers_note">ऐप के कोड को स्कैन करके पाए गए। ShizuWall कभी ट्रैफ़िक की जाँच नहीं करता। यह ऐप ब्लॉक रहने तक ये ट्रैकर कट जाते हैं।</string>
     <string name="tracker_data_attribution">ट्रैकर डेटा: Exodus Privacy, ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): अनुशंसित, हटाना सुरक्षित</string>
+    <string name="uad_advanced">Debloat (UAD): उन्नत, कुछ सुविधाएँ बिगड़ सकती हैं</string>
+    <string name="uad_expert">Debloat (UAD): विशेषज्ञ, महत्वपूर्ण सुविधाएँ बिगड़ सकती हैं</string>
+    <string name="uad_unsafe">Debloat (UAD): असुरक्षित, सिस्टम बिगड़ सकता है</string>
     <string name="show_other_profiles">अन्य प्रोफ़ाइलों के ऐप्स दिखाएँ</string>
     <string name="main_profile">मुख्य प्रोफ़ाइल</string>
     <string name="show_other_profiles_description">वर्क प्रोफ़ाइल, प्राइवेट स्पेस, Secure Folder और क्लोन किए गए ऐप्स। बंद होने पर किसी ऐप को ब्लॉक करने से उसकी सभी प्रतियाँ भी ब्लॉक होती हैं; हर प्रति को अलग-अलग नियंत्रित करने के लिए इसे चालू करें। चालू बैकएंड सेवा (Root, Shizuku या वायरलेस डीबगिंग) और दी गई अनुमतियाँ आवश्यक हैं।</string>

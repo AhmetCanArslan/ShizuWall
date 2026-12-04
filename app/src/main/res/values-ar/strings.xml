@@ -445,6 +445,10 @@
     <string name="app_info_trackers_failed">تعذر فحص هذا التطبيق</string>
     <string name="app_info_trackers_note">تم اكتشافها بفحص شفرة التطبيق. لا يفحص ShizuWall الحركة. تُقطع هذه المتتبعات طالما التطبيق محظور.</string>
     <string name="tracker_data_attribution">بيانات المتتبعات: Exodus Privacy، ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): موصى به، إزالته آمنة</string>
+    <string name="uad_advanced">Debloat (UAD): متقدم، قد يعطل بعض الميزات</string>
+    <string name="uad_expert">Debloat (UAD): خبير، قد يعطل ميزات مهمة</string>
+    <string name="uad_unsafe">Debloat (UAD): غير آمن، قد يعطل النظام</string>
     <string name="show_other_profiles">إظهار التطبيقات في الملفات الشخصية الأخرى</string>
     <string name="main_profile">الملف الشخصي الرئيسي</string>
     <string name="show_other_profiles_description">ملف العمل والمساحة الخاصة و Secure Folder والتطبيقات المستنسخة. عند إيقافه، يؤدي حظر تطبيق إلى حظر جميع نسخه أيضًا؛ فعّل هذا الخيار للتحكم في كل نسخة على حدة. يتطلب خدمة خلفية قيد التشغيل (Root أو Shizuku أو تصحيح الأخطاء اللاسلكي) مع منح الأذونات.</string>

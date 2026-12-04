@@ -3,4 +3,8 @@
     <color name="widget_content_system">#FFECECEC</color>
     <color name="mono_fg">#FFFFFFFF</color>
     <color name="mono_bg">#FF000000</color>
+    <color name="uad_recommended">#FF81C784</color>
+    <color name="uad_advanced">#FFFFD54F</color>
+    <color name="uad_expert">#FFFFAB91</color>
+    <color name="uad_unsafe">#FFEF9A9A</color>
 </resources>

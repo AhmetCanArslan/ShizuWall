@@ -439,6 +439,10 @@
     <string name="app_info_trackers_failed">Diese App konnte nicht geprüft werden</string>
     <string name="app_info_trackers_note">Durch Analyse des App-Codes gefunden. ShizuWall untersucht keinen Datenverkehr. Diese Tracker sind abgeschnitten, solange die App blockiert ist.</string>
     <string name="tracker_data_attribution">Tracker-Daten: Exodus Privacy, ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): Empfohlen, sicher entfernbar</string>
+    <string name="uad_advanced">Debloat (UAD): Fortgeschritten, kann Funktionen beeinträchtigen</string>
+    <string name="uad_expert">Debloat (UAD): Experte, kann wichtige Funktionen beeinträchtigen</string>
+    <string name="uad_unsafe">Debloat (UAD): Unsicher, kann das System beschädigen</string>
     <string name="show_other_profiles">Apps in anderen Profilen anzeigen</string>
     <string name="main_profile">Hauptprofil</string>
     <string name="show_other_profiles_description">Arbeitsprofil, privater Bereich, Secure Folder und geklonte Apps. Wenn deaktiviert, blockiert das Sperren einer App auch alle ihre Kopien; aktivieren Sie dies, um jede Kopie einzeln zu steuern. Erfordert einen laufenden Backend-Dienst (Root, Shizuku oder Debugging über WLAN) mit erteilten Berechtigungen.</string>

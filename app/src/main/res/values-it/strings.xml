@@ -440,6 +440,10 @@
     <string name="app_info_trackers_failed">Impossibile analizzare questa app</string>
     <string name="app_info_trackers_note">Rilevati analizzando il codice dell\'app. ShizuWall non ispeziona mai il traffico. Questi tracker vengono interrotti mentre l\'app è bloccata.</string>
     <string name="tracker_data_attribution">Dati sui tracker: Exodus Privacy, ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): Consigliato, sicuro da rimuovere</string>
+    <string name="uad_advanced">Debloat (UAD): Avanzato, può compromettere alcune funzioni</string>
+    <string name="uad_expert">Debloat (UAD): Esperto, può compromettere funzioni importanti</string>
+    <string name="uad_unsafe">Debloat (UAD): Non sicuro, può danneggiare il sistema</string>
     <string name="show_other_profiles">Mostra le app di altri profili</string>
     <string name="main_profile">Profilo principale</string>
     <string name="show_other_profiles_description">Profilo di lavoro, spazio privato, Secure Folder e app clonate. Se disattivato, bloccare un\'app blocca anche tutte le sue copie; attivalo per controllare ogni copia separatamente. Richiede un servizio backend in esecuzione (Root, Shizuku o Debug wireless) con i permessi concessi.</string>

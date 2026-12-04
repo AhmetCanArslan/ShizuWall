@@ -441,6 +441,10 @@
     <string name="app_info_trackers_failed">This app could not be scanned</string>
     <string name="app_info_trackers_note">Found by scanning the app\'s code. ShizuWall never inspects traffic. These trackers are cut off while this app is blocked.</string>
     <string name="tracker_data_attribution">Tracker data: Exodus Privacy, ODbL 1.0</string>
+    <string name="uad_recommended">Debloat (UAD): Recommended, safe to remove</string>
+    <string name="uad_advanced">Debloat (UAD): Advanced, may break some features</string>
+    <string name="uad_expert">Debloat (UAD): Expert, may break important features</string>
+    <string name="uad_unsafe">Debloat (UAD): Unsafe, can break the system</string>
     <string name="show_other_profiles">Show apps in other profiles</string>
     <string name="main_profile">Main profile</string>
     <string name="show_other_profiles_description">Work profile, private space, Secure Folder and cloned apps. When off, blocking an app also blocks all of its copies; check this to control each copy separately. Requires a running backend service (Root, Shizuku or Wireless debugging) with permissions granted.</string>
