@@ -144,3 +144,4 @@ ShizuWall is provided **"as is"**, without warranty. It relies on advanced syste
 - [Shizuku](https://github.com/RikkaApps/Shizuku): privileged command execution.
 - [LibADB](https://github.com/MuntashirAkon/libadb-android): reference for the built-in ADB pairing and connection client.
 - [Exodus Privacy](https://exodus-privacy.eu.org/): tracker signature database. ShizuWall bundles a trimmed copy and never contacts their API.
+- [Universal Android Debloater Next Generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) (GPLv3): package removal-safety list shown in the app info dialog. ShizuWall bundles a trimmed copy.
