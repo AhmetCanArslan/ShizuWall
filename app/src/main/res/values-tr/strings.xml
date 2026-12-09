@@ -533,7 +533,7 @@
     <string name="update_check_failed">Güncellemeler denetlenemedi</string>
     <string name="update_skip_version">Bu sürümü atla</string>
     <string name="auto_check_updates">Güncellemeleri otomatik denetle</string>
-    <string name="helper_message">Bu ShizuWall kopyası bu profil için bir yardımcıdır. Lütfen ilk kurduğunuz ShizuWall ile devam edin.</string>
+    <string name="helper_message">Bu ShizuWall kopyası bu profil için bir yardımcıdır. VPN modunun buradaki uygulamaları engelleyebilmesi için kaldırmayın. Ayarları değiştirmek için ilk kurduğunuz ShizuWall\'ı kullanın.</string>
     <string name="install_helper">Yardımcıyı kur</string>
     <string name="helper_install_failed">Yardımcı kurulamadı. Bunun için bir kez Shizuku, LADB veya root gerekli.</string>
     <string name="helper_name">ShizuWall Yardımcı</string>

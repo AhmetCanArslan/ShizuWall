@@ -539,7 +539,7 @@
     <string name="update_check_failed">تعذّر التحقق من التحديثات</string>
     <string name="update_skip_version">تخطي هذا الإصدار</string>
     <string name="auto_check_updates">التحقق من التحديثات تلقائيًا</string>
-    <string name="helper_message">هذه النسخة من ShizuWall هي مساعد لهذا الملف الشخصي. يرجى الاستمرار في استخدام ShizuWall الذي ثبّته أولاً.</string>
+    <string name="helper_message">هذه النسخة من ShizuWall هي مساعد لهذا الملف الشخصي. أبقِها مثبتة ليتمكن وضع VPN من حظر التطبيقات هنا. استخدم ShizuWall الذي ثبّته أولاً لتغيير الإعدادات.</string>
     <string name="install_helper">تثبيت المساعد</string>
     <string name="helper_install_failed">تعذّر تثبيت المساعد. يلزم Shizuku أو LADB أو الروت مرة واحدة لذلك.</string>
     <string name="helper_name">مساعد ShizuWall</string>

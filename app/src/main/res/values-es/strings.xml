@@ -535,7 +535,7 @@
     <string name="update_check_failed">No se pudo buscar actualizaciones</string>
     <string name="update_skip_version">Omitir esta versión</string>
     <string name="auto_check_updates">Buscar actualizaciones automáticamente</string>
-    <string name="helper_message">Esta copia de ShizuWall es un asistente para este perfil. Sigue usando el ShizuWall que instalaste primero.</string>
+    <string name="helper_message">Esta copia de ShizuWall es un asistente para este perfil. Mantenla instalada para que el modo VPN pueda bloquear apps aquí. Usa el ShizuWall que instalaste primero para cambiar los ajustes.</string>
     <string name="install_helper">Instalar asistente</string>
     <string name="helper_install_failed">No se pudo instalar el asistente. Se necesita Shizuku, LADB o root una vez para esto.</string>
     <string name="helper_name">Asistente de ShizuWall</string>

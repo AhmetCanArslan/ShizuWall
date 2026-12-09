@@ -535,7 +535,7 @@
     <string name="update_check_failed">Aktualizace se nepodařilo zkontrolovat</string>
     <string name="update_skip_version">Přeskočit tuto verzi</string>
     <string name="auto_check_updates">Automaticky kontrolovat aktualizace</string>
-    <string name="helper_message">Tato kopie ShizuWall je pomocníkem pro tento profil. Pokračujte prosím v ShizuWall, který jste nainstalovali jako první.</string>
+    <string name="helper_message">Tato kopie ShizuWall je pomocníkem pro tento profil. Nechte ji nainstalovanou, aby režim VPN mohl blokovat aplikace zde. Nastavení měňte v ShizuWall, který jste nainstalovali jako první.</string>
     <string name="install_helper">Nainstalovat pomocníka</string>
     <string name="helper_install_failed">Pomocníka nelze nainstalovat. Jednou je k tomu potřeba Shizuku, LADB nebo root.</string>
     <string name="helper_name">Pomocník ShizuWall</string>
