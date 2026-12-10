@@ -537,6 +537,7 @@
     <string name="helper_message">Bu ShizuWall kopyası bu profil için bir yardımcıdır. VPN modunun buradaki uygulamaları engelleyebilmesi için kaldırmayın. Ayarları değiştirmek için ilk kurduğunuz ShizuWall\'ı kullanın.</string>
     <string name="install_helper">Yardımcıyı kur</string>
     <string name="helper_install_failed">Yardımcı kurulamadı. Bunun için bir kez Shizuku, LADB veya root gerekli.</string>
+    <string name="helper_install_locked">Bu profil kilitli. Kilidini açıp helper\'ı tekrar kurun.</string>
     <string name="helper_name">ShizuWall Yardımcı</string>
     <string name="helper_stopped">Başka bir profildeki yardımcı durdu, orada başka bir VPN başlamış olabilir. Uygulamalarının engeli kaldırıldı.</string>
     <string name="helper_status_title">Profil yardımcıları</string>

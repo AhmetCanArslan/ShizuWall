@@ -537,6 +537,7 @@
     <string name="helper_message">Esta cópia do ShizuWall é um auxiliar para este perfil. Mantenha-a instalada para que o modo VPN possa bloquear apps aqui. Use o ShizuWall que você instalou primeiro para alterar as configurações.</string>
     <string name="install_helper">Instalar auxiliar</string>
     <string name="helper_install_failed">Não foi possível instalar o auxiliar. Shizuku, LADB ou root é necessário uma vez para isso.</string>
+    <string name="helper_install_locked">Este perfil está bloqueado. Desbloqueie-o e instale o auxiliar novamente.</string>
     <string name="helper_name">Auxiliar ShizuWall</string>
     <string name="helper_stopped">O auxiliar em outro perfil parou, talvez porque outra VPN foi iniciada lá. Os apps dele foram desbloqueados.</string>
     <string name="helper_status_title">Auxiliares de perfil</string>

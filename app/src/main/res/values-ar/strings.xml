@@ -543,6 +543,7 @@
     <string name="helper_message">هذه النسخة من ShizuWall هي مساعد لهذا الملف الشخصي. أبقِها مثبتة ليتمكن وضع VPN من حظر التطبيقات هنا. استخدم ShizuWall الذي ثبّته أولاً لتغيير الإعدادات.</string>
     <string name="install_helper">تثبيت المساعد</string>
     <string name="helper_install_failed">تعذّر تثبيت المساعد. يلزم Shizuku أو LADB أو الروت مرة واحدة لذلك.</string>
+    <string name="helper_install_locked">هذا الملف الشخصي مقفل. افتح قفله ثم ثبّت المساعد مرة أخرى.</string>
     <string name="helper_name">مساعد ShizuWall</string>
     <string name="helper_stopped">توقف المساعد في ملف شخصي آخر، ربما لأن شبكة VPN أخرى بدأت هناك. تم إلغاء حظر تطبيقاته.</string>
     <string name="helper_status_title">مساعدو الملفات الشخصية</string>

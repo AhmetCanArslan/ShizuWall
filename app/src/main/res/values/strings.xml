@@ -541,6 +541,7 @@
     <string name="helper_message">This copy of ShizuWall is a helper for this profile. Keep it installed so VPN mode can block apps here. Use the ShizuWall you installed first to change settings.</string>
     <string name="install_helper">Install helper</string>
     <string name="helper_install_failed">Couldn\'t install the helper. Shizuku, LADB or root is needed once for this.</string>
+    <string name="helper_install_locked">This profile is locked. Unlock it, then install the helper again.</string>
     <string name="helper_name">ShizuWall Helper</string>
     <string name="helper_stopped">The helper in another profile stopped, maybe because another VPN started there. Its apps were unblocked.</string>
     <string name="helper_status_title">Profile helpers</string>

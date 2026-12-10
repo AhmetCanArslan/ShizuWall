@@ -918,7 +918,7 @@ class MainActivity : BaseActivity() {
             onInstallHelper = { appInfo ->
                 lifecycleScope.launch {
                     if (HelperReceiver.install(this@MainActivity, appInfo.userId)) loadInstalledApps()
-                    else Toast.makeText(this@MainActivity, R.string.helper_install_failed, Toast.LENGTH_LONG).show()
+                    else Toast.makeText(this@MainActivity, HelperReceiver.installError(this@MainActivity, appInfo.userId), Toast.LENGTH_LONG).show()
                 }
             },
             onAppClick = { appInfo ->

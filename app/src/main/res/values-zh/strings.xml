@@ -536,6 +536,7 @@
     <string name="helper_message">此 ShizuWall 副本是该配置文件的助手。请保留安装，以便 VPN 模式能在此拦截应用。请在您最先安装的 ShizuWall 中更改设置。</string>
     <string name="install_helper">安装助手</string>
     <string name="helper_install_failed">无法安装助手。此操作需要使用一次 Shizuku、LADB 或 root。</string>
+    <string name="helper_install_locked">此配置文件已锁定。请解锁后重新安装助手。</string>
     <string name="helper_name">ShizuWall 助手</string>
     <string name="helper_stopped">另一个配置文件中的助手已停止，可能是那里启动了另一个 VPN。其应用已解除阻止。</string>
     <string name="helper_status_title">配置文件助手</string>

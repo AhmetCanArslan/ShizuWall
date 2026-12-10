@@ -15,6 +15,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Process
 import android.os.UserHandle
+import android.os.UserManager
 import android.content.SharedPreferences
 import com.arslan.shizuwall.daemon.DaemonShellExecutor
 import com.arslan.shizuwall.daemon.PersistentDaemonManager
@@ -128,7 +129,7 @@ class HelperReceiver : BroadcastReceiver() {
             }
         }
 
-        private fun installed(context: Context, userId: Int): Boolean = runCatching {
+        private fun installed(context: Context, userId: Int): Boolean = !unlocked(context, userId) || runCatching {
             context.getSystemService(LauncherApps::class.java)
                 .getApplicationInfo(context.packageName, 0, UserHandle.getUserHandleForUid(userId * AppIds.PER_USER_RANGE))
         }.exceptionOrNull() !is PackageManager.NameNotFoundException
@@ -154,6 +155,13 @@ class HelperReceiver : BroadcastReceiver() {
             val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             users(prefs).forEach { update(context, it.toInt()) { keys -> keys.clear() } }
         }
+
+        private fun unlocked(context: Context, userId: Int): Boolean = runCatching {
+            context.getSystemService(UserManager::class.java).isUserUnlocked(UserHandle.getUserHandleForUid(userId * AppIds.PER_USER_RANGE))
+        }.getOrDefault(true)
+
+        fun installError(context: Context, userId: Int): Int =
+            if (unlocked(context, userId)) R.string.helper_install_failed else R.string.helper_install_locked
 
         suspend fun install(context: Context, userId: Int): Boolean = withContext(Dispatchers.IO) {
             val pkg = context.packageName

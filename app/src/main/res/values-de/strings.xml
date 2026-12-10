@@ -537,6 +537,7 @@
     <string name="helper_message">Diese ShizuWall-Kopie ist ein Helfer für dieses Profil. Lass sie installiert, damit der VPN-Modus hier Apps blockieren kann. Ändere Einstellungen im zuerst installierten ShizuWall.</string>
     <string name="install_helper">Helfer installieren</string>
     <string name="helper_install_failed">Der Helfer konnte nicht installiert werden. Dafür wird einmalig Shizuku, LADB oder Root benötigt.</string>
+    <string name="helper_install_locked">Dieses Profil ist gesperrt. Entsperre es und installiere den Helfer erneut.</string>
     <string name="helper_name">ShizuWall-Helfer</string>
     <string name="helper_stopped">Der Helfer in einem anderen Profil wurde beendet, vielleicht weil dort ein anderes VPN gestartet wurde. Seine Apps wurden freigegeben.</string>
     <string name="helper_status_title">Profil-Helfer</string>

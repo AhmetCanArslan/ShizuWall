@@ -539,6 +539,7 @@
     <string name="helper_message">このShizuWallはこのプロファイル用のヘルパーです。VPNモードでここのアプリをブロックするため、アンインストールしないでください。設定は最初にインストールしたShizuWallで変更してください。</string>
     <string name="install_helper">ヘルパーをインストール</string>
     <string name="helper_install_failed">ヘルパーをインストールできませんでした。一度だけShizuku、LADB、またはrootが必要です。</string>
+    <string name="helper_install_locked">このプロファイルはロックされています。ロックを解除してから、もう一度ヘルパーをインストールしてください。</string>
     <string name="helper_name">ShizuWall ヘルパー</string>
     <string name="helper_stopped">別のプロファイルのヘルパーが停止しました。そこで別のVPNが開始された可能性があります。そのアプリのブロックは解除されました。</string>
     <string name="helper_status_title">プロファイルヘルパー</string>

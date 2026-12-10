@@ -190,7 +190,7 @@ class BackendSettingsActivity : BaseActivity() {
                 row.isEnabled = false
                 lifecycleScope.launch {
                     if (!HelperReceiver.install(this@BackendSettingsActivity, userId)) {
-                        Toast.makeText(this@BackendSettingsActivity, R.string.helper_install_failed, Toast.LENGTH_LONG).show()
+                        Toast.makeText(this@BackendSettingsActivity, HelperReceiver.installError(this@BackendSettingsActivity, userId), Toast.LENGTH_LONG).show()
                     }
                     showHelpers()
                 }
