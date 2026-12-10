@@ -495,6 +495,7 @@
     <string name="vpn_mode_unavailable">Недоступно в режиме VPN</string>
     <string name="backend_banner_action">Настроить</string>
     <string name="app_unsupported_system_uid">Это приложение работает под системным UID (меньше 10000). Android исключает системные UID из правил брандмауэра для отдельных приложений, поэтому его нельзя заблокировать.</string>
+    <string name="app_vpn_system_uid">Режим VPN блокирует по UID, а не по приложению. %1$d приложений используют этот системный UID и блокируются или разрешаются вместе.</string>
     <string name="settings_category_security_title">Безопасность</string>
     <string name="settings_category_security_desc">Блокировка приложения, PIN-код и биометрия</string>
     <string name="app_lock_title">Блокировка приложения</string>

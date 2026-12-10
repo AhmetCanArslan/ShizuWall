@@ -492,6 +492,7 @@
     <string name="vpn_mode_unavailable">Non disponibile in modalità VPN</string>
     <string name="backend_banner_action">Configura</string>
     <string name="app_unsupported_system_uid">Questa app gira con un UID di sistema (inferiore a 10000). Android esclude gli UID di sistema dalle regole firewall per app, quindi non può essere bloccata.</string>
+    <string name="app_vpn_system_uid">La modalità VPN blocca per UID, non per app. %1$d app condividono questo UID di sistema e vengono bloccate o consentite insieme.</string>
     <string name="settings_category_security_title">Sicurezza</string>
     <string name="settings_category_security_desc">Blocco app, PIN e biometria</string>
     <string name="app_lock_title">Blocco app</string>

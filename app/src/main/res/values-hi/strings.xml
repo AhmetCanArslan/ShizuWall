@@ -492,6 +492,7 @@
     <string name="vpn_mode_unavailable">VPN मोड में उपलब्ध नहीं</string>
     <string name="backend_banner_action">सेटअप करें</string>
     <string name="app_unsupported_system_uid">यह ऐप सिस्टम UID (10000 से कम) पर चलता है। Android सिस्टम UID को प्रति-ऐप फ़ायरवॉल नियमों से छूट देता है, इसलिए इसे ब्लॉक नहीं किया जा सकता।</string>
+    <string name="app_vpn_system_uid">VPN मोड ऐप के बजाय UID के आधार पर ब्लॉक करता है। %1$d ऐप यह सिस्टम UID साझा करते हैं और एक साथ ब्लॉक या अनुमत होते हैं।</string>
     <string name="settings_category_security_title">सुरक्षा</string>
     <string name="settings_category_security_desc">ऐप लॉक, PIN और बायोमेट्रिक्स</string>
     <string name="app_lock_title">ऐप लॉक</string>

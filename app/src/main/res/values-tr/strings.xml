@@ -491,6 +491,7 @@
     <string name="vpn_mode_unavailable">VPN modunda kullanılamaz</string>
     <string name="backend_banner_action">Kur</string>
     <string name="app_unsupported_system_uid">Bu uygulama bir sistem UID\'si (10000\'in altı) altında çalışıyor. Android, sistem UID\'lerini uygulama başına güvenlik duvarı kurallarından muaf tuttuğu için engellenemez.</string>
+    <string name="app_vpn_system_uid">VPN modu uygulamaya göre değil UID\'ye göre engeller. Bu sistem UID\'sini %1$d uygulama paylaşıyor ve birlikte engellenir ya da izin verilir.</string>
     <string name="settings_category_security_title">Güvenlik</string>
     <string name="settings_category_security_desc">Uygulama kilidi, PIN ve biyometri</string>
     <string name="app_lock_title">Uygulama kilidi</string>

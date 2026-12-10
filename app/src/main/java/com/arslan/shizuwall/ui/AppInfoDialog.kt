@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.arslan.shizuwall.R
+import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.shell.ShellExecutorProvider
 import com.arslan.shizuwall.trackers.TrackerScanner
 import com.arslan.shizuwall.trackers.UadRegistry
@@ -196,8 +197,12 @@ object AppInfoDialog {
             )
         )
 
-        if (hasInternet && packageInfo.applicationInfo?.let { AppIds.isBlockable(it.uid) } == false) {
-            lines.add(context.getString(R.string.app_unsupported_system_uid))
+        val uid = packageInfo.applicationInfo?.uid
+        if (hasInternet && uid != null && !AppIds.isBlockable(uid)) {
+            lines.add(
+                if (WorkingMode.of(context) != WorkingMode.VPN) context.getString(R.string.app_unsupported_system_uid)
+                else context.getString(R.string.app_vpn_system_uid, context.packageManager.getPackagesForUid(uid)?.size ?: 1)
+            )
         }
 
         return lines.joinToString("\n")
