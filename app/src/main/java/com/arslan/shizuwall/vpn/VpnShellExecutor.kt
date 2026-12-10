@@ -14,8 +14,8 @@ class VpnShellExecutor(private val context: Context) : ShellExecutor {
     private val shizuku = ShizukuShellExecutor()
 
     override suspend fun exec(command: String): ShellResult = when (command.trim()) {
-        FirewallCommands.CHAIN3_ENABLE -> if (VpnService.prepare(context) == null) OK else FAILED
-        FirewallCommands.CHAIN3_DISABLE -> update { it.clear() }.also { HelperReceiver.clearAll(context) }
+        FirewallCommands.CHAIN3_ENABLE -> if (VpnService.prepare(context) == null) update(keep = true) {} else FAILED
+        FirewallCommands.CHAIN3_DISABLE -> update(keep = false) { it.clear() }.also { HelperReceiver.clearAll(context) }
         else -> if (FirewallCommands.isNetworkingCommand(command.trim())) execBatch(listOf(command)).first() else shizuku.exec(command)
     }
 
@@ -35,8 +35,8 @@ class VpnShellExecutor(private val context: Context) : ShellExecutor {
         return parsed.map { helpers[AppKey.userIdOf(it.key)].takeIf { _ -> AppKey.isSecondary(it.key) } ?: result }
     }
 
-    private fun update(transform: (MutableSet<String>) -> Unit): ShellResult =
-        if (FirewallVpnService.apply(context, transform)) OK else FAILED
+    private fun update(keep: Boolean? = null, transform: (MutableSet<String>) -> Unit): ShellResult =
+        if (FirewallVpnService.apply(context, keep, transform)) OK else FAILED
 
     private companion object {
         val OK = ShellResult(0, "", "")

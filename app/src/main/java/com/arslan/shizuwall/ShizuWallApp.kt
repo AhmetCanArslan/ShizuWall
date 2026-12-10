@@ -33,7 +33,7 @@ class ShizuWallApp : Application() {
         if (WorkingMode.of(this) == WorkingMode.VPN) {
             val prefs = getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             if (FirewallUtils.loadFirewallEnabled(prefs) && SystemClock.elapsedRealtime() < prefs.getLong(MainActivity.KEY_FIREWALL_SAVED_ELAPSED, 0L)) VpnService.prepare(this)
-            FirewallVpnService.apply(this) {}
+            FirewallVpnService.apply(this, FirewallUtils.loadFirewallEnabled(prefs)) {}
         }
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) { startedActivities++ }

@@ -70,7 +70,7 @@ class FirewallVpnService : VpnService() {
             blocked, PerUidFirewall.mobileOnlyKeys(this), PerUidFirewall.wifiOnlyKeys(this), mobile, wifi
         )
         if (targets.isNotEmpty()) builder.addRoute("0.0.0.0", 0).addRoute("::", 0)
-        val added = targets.ifEmpty { blocked.take(1).map { packageName } }
+        val added = targets.ifEmpty { listOfNotNull(packageName.takeIf { blocked.isNotEmpty() || hold }) }
             .count { runCatching { builder.addAllowedApplication(it) }.isSuccess }
         val next = if (added == 0) null else runCatching { builder.establish() }.getOrNull() ?: return false
         runCatching { tun?.close() }
@@ -99,16 +99,19 @@ class FirewallVpnService : VpnService() {
         @Volatile
         private var instance: FirewallVpnService? = null
         private var keys: MutableSet<String>? = null
+        @Volatile
+        private var hold = false
 
         private val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) = Unit
             override fun onServiceDisconnected(name: ComponentName?) = Unit
         }
 
-        fun apply(context: Context, transform: (MutableSet<String>) -> Unit): Boolean {
+        fun apply(context: Context, keep: Boolean? = null, transform: (MutableSet<String>) -> Unit): Boolean {
+            keep?.let { hold = it }
             val empty = synchronized(this) { state(context).apply(transform).isEmpty() }
             instance?.let { return it.rebuild() }
-            if (empty) return true
+            if (empty && !hold) return true
             return context.applicationContext
                 .bindService(Intent(context, FirewallVpnService::class.java), connection, Context.BIND_AUTO_CREATE)
         }
