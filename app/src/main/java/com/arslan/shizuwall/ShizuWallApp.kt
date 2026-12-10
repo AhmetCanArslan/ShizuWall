@@ -14,6 +14,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import com.arslan.shizuwall.receivers.FirewallControlReceiver
+import com.arslan.shizuwall.receivers.HelperReceiver
 import com.arslan.shizuwall.shizuku.ShizukuShellExecutor
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.utils.FirewallUtils
@@ -21,6 +22,7 @@ import com.arslan.shizuwall.vpn.FirewallVpnService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import rikka.shizuku.Shizuku
 
 class ShizuWallApp : Application() {
@@ -57,6 +59,12 @@ class ShizuWallApp : Application() {
             addAction(Intent.ACTION_PACKAGE_CHANGED)
             addDataScheme("package")
         })
+        registerReceiver(object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                if (WorkingMode.of(context) != WorkingMode.VPN) return
+                CoroutineScope(Dispatchers.IO).launch { FirewallUtils.stateLock.withLock { HelperReceiver.resendAll(context) } }
+            }
+        }, IntentFilter(Intent.ACTION_PROFILE_ACCESSIBLE))
         try {
             Shizuku.addBinderReceivedListenerSticky {
                 CoroutineScope(Dispatchers.IO).launch {

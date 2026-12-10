@@ -151,6 +151,11 @@ class HelperReceiver : BroadcastReceiver() {
             edit.commit()
         }
 
+        suspend fun resendAll(context: Context) {
+            val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+            if (FirewallUtils.loadFirewallEnabled(prefs)) users(prefs).forEach { update(context, it.toInt()) {} }
+        }
+
         suspend fun clearAll(context: Context) {
             val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             users(prefs).forEach { update(context, it.toInt()) { keys -> keys.clear() } }
