@@ -237,7 +237,7 @@ class BackendSettingsActivity : BaseActivity() {
     }
 
     private fun commitWorkingMode(mode: WorkingMode) {
-        FirewallUtils.setWorkingMode(sharedPreferences, mode)
+        FirewallUtils.setWorkingMode(this, sharedPreferences, mode)
         if (mode != WorkingMode.ROOT) RootShellExecutor.shutdown()
         if (mode == WorkingMode.VPN && !sharedPreferences.getBoolean(MainActivity.KEY_SKIP_VPN_INFO, false)) {
             val view = layoutInflater.inflate(R.layout.dialog_shizuku_prompt, null)

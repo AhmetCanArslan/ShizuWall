@@ -335,17 +335,19 @@ object FirewallUtils {
         }
     }
 
-    fun setWorkingMode(prefs: SharedPreferences, mode: WorkingMode) {
+    fun setWorkingMode(context: Context, prefs: SharedPreferences, mode: WorkingMode) {
         val vpn = mode == WorkingMode.VPN
-        val selected = prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty()
-        val parked = prefs.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty()
-        val secondary = selected.filterTo(mutableSetOf()) { AppKey.isSecondary(it) && !HelperReceiver.covers(prefs, it) }
-        val next = if (vpn) selected - secondary else selected + parked
+        val all = prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty() +
+            prefs.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty()
+        val parked = all.filterTo(mutableSetOf()) {
+            if (vpn) AppKey.isSecondary(it) && !HelperReceiver.covers(prefs, it) else PerUidFirewall.requiresUidPath(context, it)
+        }
+        val next = all - parked
         val edit = prefs.edit()
             .putString(MainActivity.KEY_WORKING_MODE, mode.name)
             .putStringSet(MainActivity.KEY_SELECTED_APPS, next)
             .putInt(MainActivity.KEY_SELECTED_COUNT, next.size)
-            .putStringSet(MainActivity.KEY_VPN_PARKED_APPS, if (vpn) parked + secondary else emptySet())
+            .putStringSet(MainActivity.KEY_VPN_PARKED_APPS, parked)
         if (vpn && !loadFirewallEnabled(prefs)) edit.remove(MainActivity.KEY_FIREWALL_ENABLED)
         if (vpn && firewallMode(prefs).unavailableInVpn()) {
             edit.putString(MainActivity.KEY_FIREWALL_MODE, FirewallMode.ADAPTIVE.name)

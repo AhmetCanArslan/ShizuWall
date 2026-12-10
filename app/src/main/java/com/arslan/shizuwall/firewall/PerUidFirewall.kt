@@ -101,6 +101,7 @@ object PerUidFirewall {
     }
 
     fun isBlockableKey(context: Context, key: String): Boolean {
+        if (WorkingMode.of(context) == WorkingMode.VPN) return true
         val uid = resolveUid(context, key) ?: return true
         return AppIds.isBlockable(uid)
     }

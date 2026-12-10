@@ -14,10 +14,13 @@ data class AppInfo(
     val userId: Int = 0,
     val uid: Int = -1,
     val hasInternet: Boolean = true,
-    val vpnLocked: Boolean = false
+    val vpnLocked: Boolean = false,
+    val anyUid: Boolean = false
 ) {
 
-    val isSelectable: Boolean get() = hasInternet && AppIds.isBlockable(uid) && !vpnLocked
+    val isBlockable: Boolean get() = anyUid || AppIds.isBlockable(uid)
+
+    val isSelectable: Boolean get() = hasInternet && isBlockable && !vpnLocked
 
     val key: String get() = AppKey.of(userId, packageName)
 }

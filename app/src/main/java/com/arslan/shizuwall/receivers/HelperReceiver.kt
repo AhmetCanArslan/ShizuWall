@@ -51,7 +51,7 @@ class HelperReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 FirewallUtils.stateLock.withLock {
-                    FirewallUtils.setWorkingMode(prefs, WorkingMode.VPN)
+                    FirewallUtils.setWorkingMode(context, prefs, WorkingMode.VPN)
                     prefs.edit()
                         .putBoolean(MainActivity.KEY_HELPER, true)
                         .putStringSet(MainActivity.KEY_SELECTED_APPS, keys)
@@ -125,7 +125,7 @@ class HelperReceiver : BroadcastReceiver() {
             synchronized(sent) { sent.remove(userId) }
             prefs.edit().putStringSet(MainActivity.KEY_HELPER_USERS, users(prefs) - userId.toString()).commit()
             dropKeys(prefs, userId, MainActivity.KEY_ACTIVE_PACKAGES)
-            FirewallUtils.setWorkingMode(prefs, WorkingMode.of(context))
+            FirewallUtils.setWorkingMode(context, prefs, WorkingMode.of(context))
         }
 
         private fun dropKeys(prefs: SharedPreferences, userId: Int, vararg names: String) {

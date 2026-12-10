@@ -1163,7 +1163,7 @@ class MainActivity : BaseActivity() {
             Category.PROFILE -> appList.filter { it.userId == currentProfileUserId }
         }.filter { app ->
             (currentCategory == Category.SYSTEM || showSystemApps || !app.isSystem) &&
-                !(hideUnblockableApps && !AppIds.isBlockable(app.uid)) &&
+                !(hideUnblockableApps && !app.isBlockable) &&
                 !(hideNoInternetApps && !app.hasInternet)
         }
 
@@ -1798,6 +1798,7 @@ class MainActivity : BaseActivity() {
                 
                 val selectedAtStart = loadSelectedApps()
                 val selfPkg = this@MainActivity.packageName
+                val vpn = currentWorkingMode() == WorkingMode.VPN
                 val chunkSize = 50
                 val chunks = packages.chunked(chunkSize)
                 val results = chunks.map { chunk ->
@@ -1821,7 +1822,7 @@ class MainActivity : BaseActivity() {
                             val appMode = modesJson.optInt(packageName, 0)
 
                             val hasInternet = packageInfo.requestedPermissions?.contains(Manifest.permission.INTERNET) == true
-                            chunkResult.add(AppInfo(appName, packageName, isSelected, isSystemApp, isFavorite, installTime, appMode, uid = appInfo.uid, hasInternet = hasInternet))
+                            chunkResult.add(AppInfo(appName, packageName, isSelected, isSystemApp, isFavorite, installTime, appMode, uid = appInfo.uid, hasInternet = hasInternet, anyUid = vpn))
                         }
                         chunkResult
                     }
@@ -1947,7 +1948,8 @@ class MainActivity : BaseActivity() {
                 userId = app.userId,
                 uid = app.uid,
                 hasInternet = app.packageName in internetPackages || app.packageName !in primaryPackageNames,
-                vpnLocked = currentWorkingMode() == WorkingMode.VPN && !HelperReceiver.covers(sharedPreferences, key)
+                vpnLocked = currentWorkingMode() == WorkingMode.VPN && !HelperReceiver.covers(sharedPreferences, key),
+                anyUid = currentWorkingMode() == WorkingMode.VPN
             )
         }
     }
@@ -1981,7 +1983,8 @@ class MainActivity : BaseActivity() {
                         userId = userId,
                         uid = obj.optInt("uid", -1),
                         hasInternet = obj.optBoolean("hasInternet", true),
-                        vpnLocked = userId != 0 && currentWorkingMode() == WorkingMode.VPN && !HelperReceiver.covers(sharedPreferences, key)
+                        vpnLocked = userId != 0 && currentWorkingMode() == WorkingMode.VPN && !HelperReceiver.covers(sharedPreferences, key),
+                        anyUid = currentWorkingMode() == WorkingMode.VPN
                     )
                 )
             }
@@ -2568,7 +2571,7 @@ class MainActivity : BaseActivity() {
                     val isSelected = loadSelectedApps().contains(pkg)
                     val isFavorite = loadFavoriteApps().contains(pkg)
                     val installTime = pi.firstInstallTime
-                    AppInfo(appName, pkg, isSelected, isSystemApp, isFavorite, installTime, uid = ai.uid, hasInternet = hasInternet)
+                    AppInfo(appName, pkg, isSelected, isSystemApp, isFavorite, installTime, uid = ai.uid, hasInternet = hasInternet, anyUid = currentWorkingMode() == WorkingMode.VPN)
                 } catch (e: Exception) {
                     null
                 }

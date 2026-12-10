@@ -5,7 +5,6 @@ import android.content.SharedPreferences
 import com.arslan.shizuwall.FirewallMode
 import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.firewall.FirewallTargets
-import com.arslan.shizuwall.firewall.PerUidFirewall
 import com.arslan.shizuwall.model.Profile
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.utils.FirewallUtils
@@ -132,8 +131,7 @@ object ProfilesStore {
         val p = prefs(context)
         return CapturedConfig(
             packages = (p.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty() +
-                p.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty())
-                .filterTo(mutableSetOf()) { PerUidFirewall.isBlockableKey(context, it) },
+                p.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty()),
             firewallMode = p.getString(MainActivity.KEY_FIREWALL_MODE, "DEFAULT") ?: "DEFAULT",
             appModesJson = p.getString(MainActivity.KEY_APP_MODES, "{}") ?: "{}",
             showSystemApps = p.getBoolean(MainActivity.KEY_SHOW_SYSTEM_APPS, false)
@@ -142,13 +140,9 @@ object ProfilesStore {
 
 
     fun writeSelectionFromProfile(context: Context, profile: Profile) {
-        val packages = profile.packages.filterTo(mutableSetOf()) {
-            PerUidFirewall.isBlockableKey(context, it)
-        }
-        if (packages != profile.packages) update(context, profile.copy(packages = packages))
         prefs(context).edit().apply {
-            putStringSet(MainActivity.KEY_SELECTED_APPS, packages)
-            putInt(MainActivity.KEY_SELECTED_COUNT, packages.size)
+            putStringSet(MainActivity.KEY_SELECTED_APPS, profile.packages)
+            putInt(MainActivity.KEY_SELECTED_COUNT, profile.packages.size)
             putString(MainActivity.KEY_FIREWALL_MODE, profile.firewallMode)
             putString(MainActivity.KEY_APP_MODES, profile.appModesJson)
             putBoolean(MainActivity.KEY_SHOW_SYSTEM_APPS, profile.showSystemApps)
@@ -157,7 +151,7 @@ object ProfilesStore {
             remove(MainActivity.KEY_VPN_PARKED_APPS)
             apply()
         }
-        FirewallUtils.setWorkingMode(prefs(context), WorkingMode.of(context))
+        FirewallUtils.setWorkingMode(context, prefs(context), WorkingMode.of(context))
     }
 
     data class CapturedConfig(
