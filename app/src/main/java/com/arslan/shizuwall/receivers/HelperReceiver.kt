@@ -5,10 +5,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
 import com.arslan.shizuwall.ui.HelperActivity
 import android.net.VpnService
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
@@ -20,6 +22,7 @@ import com.arslan.shizuwall.shell.RootShellExecutor
 import com.arslan.shizuwall.shell.ShellExecutor
 import com.arslan.shizuwall.shizuku.ShizukuShellExecutor
 import com.arslan.shizuwall.utils.AppKey
+import com.arslan.shizuwall.utils.MultiUserApps
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -43,6 +46,12 @@ class HelperReceiver : BroadcastReceiver() {
         val keys = intent.getStringArrayExtra(MainActivity.EXTRA_PACKAGES_CSV)?.filterTo(mutableSetOf()) { it.isNotBlank() }
         if (keys == null) {
             resultCode = if (FirewallUtils.loadFirewallEnabled(prefs)) Activity.RESULT_OK else Activity.RESULT_FIRST_USER
+            if (intent.getBooleanExtra(EXTRA_APPS, false)) setResultExtras(Bundle().apply {
+                putStringArray(EXTRA_APPS, context.packageManager.getInstalledApplications(0)
+                    .filter { it.enabled && it.packageName != context.packageName }
+                    .map { "${it.uid}:${if (it.flags and ApplicationInfo.FLAG_SYSTEM != 0) 1 else 0}:${it.packageName}:${it.sourceDir}" }
+                    .toTypedArray())
+            })
             return
         }
         listOf(MainActivity::class.java to PackageManager.COMPONENT_ENABLED_STATE_DISABLED, HelperActivity::class.java to PackageManager.COMPONENT_ENABLED_STATE_ENABLED)
@@ -70,6 +79,7 @@ class HelperReceiver : BroadcastReceiver() {
     }
 
     companion object {
+        private const val EXTRA_APPS = "apps"
         private val sent = HashMap<Int, Set<String>>()
 
         private fun users(prefs: SharedPreferences): Set<String> =
@@ -84,7 +94,7 @@ class HelperReceiver : BroadcastReceiver() {
                     .filter { AppKey.userIdOf(it) == userId }.mapTo(mutableSetOf()) { AppKey.packageOf(it) }
             }
             val next = current.toMutableSet().apply(transform)
-            val ok = send(context, userId, next) == Activity.RESULT_OK
+            val ok = send(context, userId, next).first == Activity.RESULT_OK
             if (ok) synchronized(sent) { sent[userId] = next } else if (!installed(context, userId)) forget(context, prefs, userId)
             return ok
         }
@@ -94,7 +104,9 @@ class HelperReceiver : BroadcastReceiver() {
             var stopped = false
             users(prefs).map { it.toInt() }.forEach { userId ->
                 val expected = synchronized(sent) { sent[userId] } ?: FirewallUtils.loadActivePackages(prefs).filter { AppKey.userIdOf(it) == userId }
-                when (send(context, userId, null)) {
+                val (code, extras) = send(context, userId, null, apps = true)
+                extras?.getStringArray(EXTRA_APPS)?.let { MultiUserApps.replaceUser(context, userId, it) }
+                when (code) {
                     Activity.RESULT_FIRST_USER -> if (expected.isNotEmpty()) {
                         synchronized(sent) { sent[userId] = emptySet() }
                         dropKeys(prefs, userId, MainActivity.KEY_ACTIVE_PACKAGES, MainActivity.KEY_SELECTED_APPS)
@@ -109,7 +121,7 @@ class HelperReceiver : BroadcastReceiver() {
         suspend fun status(context: Context, userId: Int): Int {
             val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             if (userId.toString() !in users(prefs)) return R.string.helper_status_missing
-            return when (send(context, userId, null)) {
+            return when (send(context, userId, null).first) {
                 Activity.RESULT_OK -> R.string.helper_status_running
                 Activity.RESULT_FIRST_USER -> R.string.helper_status_idle
                 else -> if (installed(context, userId)) R.string.helper_status_unreachable else R.string.helper_status_missing
@@ -147,16 +159,17 @@ class HelperReceiver : BroadcastReceiver() {
             val pkg = context.packageName
             val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             val setup = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
-                " && appops write-settings && pm grant $pkg android.permission.INTERACT_ACROSS_USERS"
-            suspend fun run(shell: ShellExecutor) = runCatching { shell.exec(setup).success }.getOrDefault(false)
-            val installed = run(ShizukuShellExecutor()) ||
-                (PersistentDaemonManager(context).isDaemonRunning() && run(DaemonShellExecutor(context))) ||
-                (RootShellExecutor.hasRootAccess() && run(RootShellExecutor()))
-            if (!installed) return@withContext false
+                " && appops write-settings && pm grant $pkg android.permission.INTERACT_ACROSS_USERS && pm list users"
+            suspend fun run(shell: ShellExecutor) = runCatching { shell.exec(setup) }.getOrNull()?.takeIf { it.success }
+            val result = run(ShizukuShellExecutor())
+                ?: (if (PersistentDaemonManager(context).isDaemonRunning()) run(DaemonShellExecutor(context)) else null)
+                ?: (if (RootShellExecutor.hasRootAccess()) run(RootShellExecutor()) else null)
+                ?: return@withContext false
+            MultiUserApps.saveUserNames(context, result.stdout)
             val parked = prefs.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty().filterTo(mutableSetOf()) { AppKey.userIdOf(it) == userId }
             val keys = if (FirewallUtils.loadFirewallEnabled(prefs)) parked else emptySet()
             val packages = keys.mapTo(mutableSetOf()) { AppKey.packageOf(it) }
-            if (send(context, userId, packages) != Activity.RESULT_OK) return@withContext false
+            if (send(context, userId, packages).first != Activity.RESULT_OK) return@withContext false
             synchronized(sent) { sent[userId] = packages }
             val selected = prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty() + parked
             prefs.edit()
@@ -168,15 +181,16 @@ class HelperReceiver : BroadcastReceiver() {
                 .commit()
         }
 
-        private suspend fun send(context: Context, userId: Int, keys: Set<String>?): Int {
+        private suspend fun send(context: Context, userId: Int, keys: Set<String>?, apps: Boolean = false): Pair<Int, Bundle?> {
             val intent = Intent(context, HelperReceiver::class.java)
                 .addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES or Intent.FLAG_RECEIVER_FOREGROUND)
             keys?.let { intent.putExtra(MainActivity.EXTRA_PACKAGES_CSV, it.toTypedArray()) }
+            if (apps) intent.putExtra(EXTRA_APPS, true)
             return withTimeoutOrNull(10_000) {
                 suspendCancellableCoroutine { cont ->
                     val reply = object : BroadcastReceiver() {
                         override fun onReceive(context: Context, intent: Intent) {
-                            if (cont.isActive) cont.resume(resultCode)
+                            if (cont.isActive) cont.resume(resultCode to getResultExtras(false))
                         }
                     }
                     runCatching {
@@ -184,9 +198,9 @@ class HelperReceiver : BroadcastReceiver() {
                             intent, UserHandle.getUserHandleForUid(userId * AppIds.PER_USER_RANGE), null,
                             reply, Handler(Looper.getMainLooper()), Activity.RESULT_CANCELED, null, null
                         )
-                    }.onFailure { if (cont.isActive) cont.resume(Activity.RESULT_CANCELED) }
+                    }.onFailure { if (cont.isActive) cont.resume(Activity.RESULT_CANCELED to null) }
                 }
-            } ?: Activity.RESULT_CANCELED
+            } ?: (Activity.RESULT_CANCELED to null)
         }
     }
 }

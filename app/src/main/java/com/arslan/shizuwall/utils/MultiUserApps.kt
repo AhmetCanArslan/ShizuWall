@@ -97,6 +97,22 @@ object MultiUserApps {
 
     fun cachedSnapshot(context: Context): Snapshot = readCache(context) ?: Snapshot.EMPTY
 
+    fun replaceUser(context: Context, userId: Int, entries: Array<String>) {
+        val old = readCache(context) ?: Snapshot.EMPTY
+        val apps = entries.mapNotNull { entry ->
+            val parts = entry.split(":", limit = 4).takeIf { it.size == 4 } ?: return@mapNotNull null
+            val uid = parts[0].toIntOrNull() ?: return@mapNotNull null
+            SecondaryApp(userId, parts[2], uid, parts[1] == "1", parts[3].ifEmpty { null })
+        }.filterNot { ShizukuPackageResolver.isShizukuPackage(context, it.packageName) }
+        writeCache(context, Snapshot(old.apps.filter { it.userId != userId } + apps, old.userNames))
+    }
+
+    fun saveUserNames(context: Context, pmListUsers: String) {
+        val old = readCache(context) ?: Snapshot.EMPTY
+        val names = USER_LINE.findAll(pmListUsers).mapNotNull { m -> m.groupValues[1].toIntOrNull()?.takeIf { it != 0 }?.to(m.groupValues[2].trim()) }
+        writeCache(context, old.copy(userNames = old.userNames + names))
+    }
+
     fun userLabel(context: Context, userId: Int): String {
         if (userId == 0) return context.getString(R.string.main_profile)
         val name = readCache(context)?.userNames?.get(userId)?.takeIf { it.isNotBlank() }
