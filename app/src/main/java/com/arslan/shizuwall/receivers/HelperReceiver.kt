@@ -25,6 +25,7 @@ import com.arslan.shizuwall.shizuku.ShizukuShellExecutor
 import com.arslan.shizuwall.utils.AppKey
 import com.arslan.shizuwall.utils.MultiUserApps
 import kotlinx.coroutines.suspendCancellableCoroutine
+import rikka.shizuku.Shizuku
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
@@ -169,6 +170,10 @@ class HelperReceiver : BroadcastReceiver() {
             if (unlocked(context, userId)) R.string.helper_install_failed else R.string.helper_install_locked
 
         suspend fun install(context: Context, userId: Int): Boolean = withContext(Dispatchers.IO) {
+            if (runCatching { Shizuku.pingBinder() && Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED }.getOrDefault(false)) {
+                runCatching { Shizuku.requestPermission(0) }
+                return@withContext false
+            }
             val pkg = context.packageName
             val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             val setup = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
