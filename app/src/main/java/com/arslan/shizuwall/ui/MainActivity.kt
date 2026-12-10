@@ -591,7 +591,7 @@ class MainActivity : BaseActivity() {
             val stopped = HelperReceiver.sync(this@MainActivity)
             if (stopped) Toast.makeText(this@MainActivity, R.string.helper_stopped, Toast.LENGTH_LONG).show()
             loadInstalledApps()
-        }
+        } else if (appList.any { it.anyUid }) loadInstalledApps()
 
         firewallMode = FirewallMode.fromName(sharedPreferences.getString(KEY_FIREWALL_MODE, FirewallMode.DEFAULT.name))
         updateFirewallToggleThumbIcon()
