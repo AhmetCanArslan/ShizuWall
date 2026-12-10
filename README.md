@@ -52,10 +52,11 @@ Android 11+ and one of these backends:
 - **Shizuku** (forks are supported)
 - **Wireless debugging**: pairs on the device, no computer needed
 - **Root**
+- **VPN**: no Shizuku or root needed, see [Working modes](#working-modes)
 
 ## Why ShizuWall
 
-- **No VPN**: no packet interception, no persistent tunnel.
+- **No VPN needed**: Shizuku, Wireless debugging and Root modes use no packet interception and no tunnel.
 - **Per-app control**: blocks networking per app, including work-profile and clone copies.
 - **Private**: offline-first, no analytics, no telemetry.
 - **Quick access**: Quick Settings tile, widget and floating button.
@@ -79,6 +80,23 @@ cmd connectivity set-chain3-enabled false                               # firewa
 ```
 
 Android clears these rules on reboot.
+
+## Working modes
+
+| | Shizuku | Wireless debugging | Root | VPN |
+|---|:---:|:---:|:---:|:---:|
+| Needs Shizuku, adb or root | Shizuku | Wireless debugging | Root | No |
+| Rules after a reboot | Start Shizuku, then re-enable | Start the helper again | Re-applied automatically (optional) | Re-applied automatically; use Always-on VPN for full boot coverage |
+| System apps (UID below 10000) | No | No | No | Yes, all apps sharing that UID together |
+| Work profile and clone apps | Yes | Yes | Yes | Through a helper installed in that profile (needs Shizuku, Wireless debugging or root once) |
+| Samsung Secure Folder | Yes | Yes | Yes | No, install ShizuWall there separately |
+| Smart Foreground, Focus Tracker, Hybrid | Yes | Yes | Yes | No |
+| Screen Lock Mode | Yes | Yes | Yes | Yes |
+| Block on mobile data only | Android 13+ | Android 13+ | Android 13+ | Yes |
+| Block on Wi-Fi only | No | No | No | Yes |
+| Works next to another VPN app | Yes | Yes | Yes | No, Android allows one VPN per profile |
+
+In VPN mode, a profile's app list is sent by its helper while that profile is running; profile names are saved when the helper is installed.
 
 ## Automation
 

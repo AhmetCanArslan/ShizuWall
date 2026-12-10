@@ -451,7 +451,7 @@
     <string name="uad_unsafe">Debloat (UAD): غير آمن، قد يعطل النظام</string>
     <string name="show_other_profiles">إظهار التطبيقات في الملفات الشخصية الأخرى</string>
     <string name="main_profile">الملف الشخصي الرئيسي</string>
-    <string name="show_other_profiles_description">ملف العمل والمساحة الخاصة و Secure Folder والتطبيقات المستنسخة. عند إيقافه، يؤدي حظر تطبيق إلى حظر جميع نسخه أيضًا؛ فعّل هذا الخيار للتحكم في كل نسخة على حدة. يتطلب خدمة خلفية قيد التشغيل (Root أو Shizuku أو تصحيح الأخطاء اللاسلكي) مع منح الأذونات.</string>
+    <string name="show_other_profiles_description">ملف العمل والمساحة الخاصة و Secure Folder والتطبيقات المستنسخة. عند إيقافه، يؤدي حظر تطبيق إلى حظر جميع نسخه أيضًا؛ فعّل هذا الخيار للتحكم في كل نسخة على حدة. يتطلب خدمة خلفية قيد التشغيل (Root أو Shizuku أو تصحيح الأخطاء اللاسلكي) مع منح الأذونات. في وضع VPN يكفي وجود مساعد في الملف الشخصي.</string>
     <string name="show_other_profiles_uncheck_confirm">سيتم إلغاء تحديد أي تطبيق محدد من ملف شخصي آخر وإعادته إلى حالته الافتراضية. ومن الآن فصاعدًا، سيؤدي حظر تطبيق إلى حظر جميع نسخه في الملفات الشخصية الأخرى. هل تريد إلغاء التحديد؟</string>
 
     <string name="app_info_button_title">زر معلومات التطبيق</string>

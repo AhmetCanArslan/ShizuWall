@@ -447,7 +447,7 @@
     <string name="uad_unsafe">Debloat (UAD): Nebezpečné, může poškodit systém</string>
     <string name="show_other_profiles">Zobrazit aplikace z jiných profilů</string>
     <string name="main_profile">Hlavní profil</string>
-    <string name="show_other_profiles_description">Pracovní profil, soukromý prostor, Secure Folder a klonované aplikace. Když je vypnuto, zablokování aplikace zablokuje i všechny její kopie; zaškrtnutím budete každou kopii ovládat zvlášť. Vyžaduje běžící backendovou službu (Root, Shizuku nebo Bezdrátové ladění) s udělenými oprávněními.</string>
+    <string name="show_other_profiles_description">Pracovní profil, soukromý prostor, Secure Folder a klonované aplikace. Když je vypnuto, zablokování aplikace zablokuje i všechny její kopie; zaškrtnutím budete každou kopii ovládat zvlášť. Vyžaduje běžící backendovou službu (Root, Shizuku nebo Bezdrátové ladění) s udělenými oprávněními. V režimu VPN stačí pomocník v profilu.</string>
     <string name="show_other_profiles_uncheck_confirm">Všechny vybrané aplikace z jiných profilů budou odznačeny a vráceny do výchozího stavu. Od této chvíle zablokování aplikace zablokuje i všechny její kopie v jiných profilech. Chcete zrušit zaškrtnutí?</string>
 
     <string name="app_info_button_title">Tlačítko informací o aplikaci</string>

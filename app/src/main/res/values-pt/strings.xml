@@ -445,7 +445,7 @@
     <string name="uad_unsafe">Debloat (UAD): Inseguro, pode quebrar o sistema</string>
     <string name="show_other_profiles">Mostrar apps de outros perfis</string>
     <string name="main_profile">Perfil principal</string>
-    <string name="show_other_profiles_description">Perfil de trabalho, espaço privado, Secure Folder e apps clonados. Quando desativado, bloquear um app também bloqueia todas as suas cópias; marque para controlar cada cópia separadamente. Requer um serviço de backend em execução (Root, Shizuku ou Depuração por Wi-Fi) com as permissões concedidas.</string>
+    <string name="show_other_profiles_description">Perfil de trabalho, espaço privado, Secure Folder e apps clonados. Quando desativado, bloquear um app também bloqueia todas as suas cópias; marque para controlar cada cópia separadamente. Requer um serviço de backend em execução (Root, Shizuku ou Depuração por Wi-Fi) com as permissões concedidas. No modo VPN, basta um auxiliar no perfil.</string>
     <string name="show_other_profiles_uncheck_confirm">Todos os apps selecionados de outros perfis serão desmarcados e voltarão ao estado padrão. A partir de agora, bloquear um app também bloqueará todas as suas cópias em outros perfis. Deseja desmarcar?</string>
 
     <string name="app_info_button_title">Botão de informações do app</string>
