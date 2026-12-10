@@ -169,7 +169,7 @@ class FirewallTargetsTest {
     @Test
     fun vpnKeepsOnlyStaticModes() {
         assertEquals(
-            setOf(FirewallMode.DEFAULT, FirewallMode.ADAPTIVE, FirewallMode.WHITELIST),
+            setOf(FirewallMode.DEFAULT, FirewallMode.ADAPTIVE, FirewallMode.SCREEN_LOCK_MODE, FirewallMode.WHITELIST),
             FirewallMode.values().filterNot { it.unavailableInVpn() }.toSet()
         )
     }

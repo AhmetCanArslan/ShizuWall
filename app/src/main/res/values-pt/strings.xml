@@ -486,7 +486,7 @@
     <string name="backend_banner_message_root">O ShizuWall precisa de acesso root antes de bloquear qualquer app.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">O ShizuWall precisa da permissão de VPN antes de bloquear qualquer app. Se outra VPN estiver definida como \"VPN sempre ativa\", desative-a primeiro.</string>
-    <string name="vpn_mode_info">O modo VPN bloqueia apps de outros perfis somente depois que o auxiliar é instalado neles. Modo de bloqueio de tela, Primeiro Plano Inteligente, Rastreador de Foco e Modo Híbrido ficam indisponíveis. Apps selecionados de perfis sem o auxiliar são desmarcados e selecionados novamente quando você instala o auxiliar ou muda para outro modo de funcionamento.</string>
+    <string name="vpn_mode_info">O modo VPN bloqueia apps de outros perfis somente após instalar o auxiliar neles, o que exige Shizuku, LADB ou root uma vez. Primeiro plano inteligente, Focus Tracker e Híbrido não estão disponíveis. A Pasta Segura não é suportada: instale o ShizuWall nela separadamente e use o modo Shizuku.</string>
     <string name="vpn_other_profiles_unsupported">Apps de outros perfis não podem ser bloqueados no modo VPN.</string>
     <string name="vpn_mode_unavailable">Indisponível no modo VPN</string>
     <string name="backend_banner_action">Configurar</string>

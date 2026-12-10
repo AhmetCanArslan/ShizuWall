@@ -490,7 +490,7 @@
     <string name="backend_banner_message_root">Чтобы блокировать приложения, ShizuWall нужен root-доступ.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">Чтобы блокировать приложения, ShizuWall нужно разрешение VPN. Если для другого VPN включён режим «Постоянная VPN», сначала отключите его.</string>
-    <string name="vpn_mode_info">Режим VPN блокирует приложения других профилей только после установки туда помощника. Режим блокировки экрана, Умный передний план, Отслеживание фокуса и Гибридный режим недоступны. Выбранные приложения из профилей без помощника снимаются с выбора и снова выбираются, когда вы устанавливаете помощника или переходите на другой режим работы.</string>
+    <string name="vpn_mode_info">Режим VPN блокирует приложения в других профилях только после установки туда помощника, для чего один раз нужен Shizuku, LADB или root. Умный передний план, Focus Tracker и Гибридный недоступны. Защищённая папка не поддерживается: установите ShizuWall туда отдельно и используйте режим Shizuku.</string>
     <string name="vpn_other_profiles_unsupported">В режиме VPN нельзя блокировать приложения из других профилей.</string>
     <string name="vpn_mode_unavailable">Недоступно в режиме VPN</string>
     <string name="backend_banner_action">Настроить</string>

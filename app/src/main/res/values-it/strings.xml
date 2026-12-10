@@ -487,7 +487,7 @@
     <string name="backend_banner_message_root">ShizuWall richiede l\'accesso root prima di poter bloccare le app.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall richiede l\'autorizzazione VPN prima di poter bloccare le app. Se un\'altra VPN è impostata come «VPN sempre attiva», disattivala prima.</string>
-    <string name="vpn_mode_info">La modalità VPN blocca le app di altri profili solo dopo aver installato lì l\'helper. Modalità blocco schermo, Primo piano intelligente, Rilevatore di focus e Modalità ibrida non sono disponibili. Le app selezionate di profili senza helper vengono deselezionate e selezionate di nuovo quando installi l\'helper o passi a un\'altra modalità di funzionamento.</string>
+    <string name="vpn_mode_info">La modalità VPN blocca le app di altri profili solo dopo l\'installazione dell\'helper, che richiede Shizuku, LADB o root una volta. Primo piano intelligente, Focus Tracker e Ibrida non sono disponibili. La Cartella sicura non è supportata: installa ShizuWall lì separatamente e usa la modalità Shizuku.</string>
     <string name="vpn_other_profiles_unsupported">Le app di altri profili non possono essere bloccate in modalità VPN.</string>
     <string name="vpn_mode_unavailable">Non disponibile in modalità VPN</string>
     <string name="backend_banner_action">Configura</string>

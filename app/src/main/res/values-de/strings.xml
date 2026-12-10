@@ -486,7 +486,7 @@
     <string name="backend_banner_message_root">ShizuWall benötigt Root-Zugriff, bevor Apps blockiert werden können.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall benötigt die VPN-Berechtigung, bevor Apps blockiert werden können. Wenn ein anderes VPN als „Durchgehend aktives VPN“ eingerichtet ist, deaktiviere das zuerst.</string>
-    <string name="vpn_mode_info">Der VPN-Modus blockiert Apps anderer Profile erst, wenn dort der Helfer installiert ist. Bildschirmsperre-Modus, Smart Vordergrund, Fokus-Tracker und Hybrid-Modus sind nicht verfügbar. Ausgewählte Apps aus Profilen ohne Helfer werden abgewählt und wieder ausgewählt, wenn du den Helfer installierst oder zu einem anderen Arbeitsmodus wechselst.</string>
+    <string name="vpn_mode_info">Der VPN-Modus blockiert Apps in anderen Profilen erst, wenn dort der Helfer installiert ist; dafür ist einmalig Shizuku, LADB oder Root nötig. Smart Foreground, Focus Tracker und Hybrid sind nicht verfügbar. Der Sichere Ordner wird nicht unterstützt: Installiere ShizuWall dort separat und nutze den Shizuku-Modus.</string>
     <string name="vpn_other_profiles_unsupported">Apps in anderen Profilen können im VPN-Modus nicht blockiert werden.</string>
     <string name="vpn_mode_unavailable">Im VPN-Modus nicht verfügbar</string>
     <string name="backend_banner_action">Einrichten</string>

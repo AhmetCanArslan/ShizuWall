@@ -488,7 +488,7 @@
     <string name="backend_banner_message_root">ShizuWall potřebuje root přístup, než bude moci blokovat aplikace.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall potřebuje oprávnění VPN, než bude moci blokovat aplikace. Pokud je jiná VPN nastavena jako trvalá, nejprve to vypněte.</string>
-    <string name="vpn_mode_info">Režim VPN blokuje aplikace jiných profilů až po instalaci pomocníka do nich. Režim zamknutí obrazovky, Inteligentní popředí, Focus Tracker a Hybridní režim nejsou k dispozici. Vybrané aplikace z profilů bez pomocníka se odznačí a znovu se vyberou po instalaci pomocníka nebo po přepnutí na jiný pracovní režim.</string>
+    <string name="vpn_mode_info">Režim VPN blokuje aplikace v jiných profilech až po instalaci pomocníka, k čemuž je jednou potřeba Shizuku, LADB nebo root. Chytré popředí, Focus Tracker a Hybridní nejsou k dispozici. Zabezpečená složka není podporována: nainstalujte tam ShizuWall samostatně a použijte režim Shizuku.</string>
     <string name="vpn_other_profiles_unsupported">Aplikace v jiných profilech nelze v režimu VPN blokovat.</string>
     <string name="vpn_mode_unavailable">V režimu VPN nedostupné</string>
     <string name="backend_banner_action">Nastavit</string>

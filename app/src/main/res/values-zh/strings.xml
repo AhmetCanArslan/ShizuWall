@@ -485,7 +485,7 @@
     <string name="backend_banner_message_root">ShizuWall 需要 root 权限才能拦截应用。</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall 需要 VPN 权限才能拦截应用。如果其他 VPN 已设为\"始终开启\"，请先将其关闭。</string>
-    <string name="vpn_mode_info">VPN 模式仅在其他配置文件中安装助手后才会拦截其应用。锁屏模式、智能前台、焦点追踪器 和 混合模式 不可用。未安装助手的配置文件中已选的应用会被取消选择，安装助手或切换到其他工作模式时会重新选中。</string>
+    <string name="vpn_mode_info">VPN 模式仅在其他配置文件中安装助手后才会阻止其中的应用,安装需要一次 Shizuku、LADB 或 root。智能前台、专注追踪和混合模式不可用。不支持安全文件夹:请在其中单独安装 ShizuWall 并使用 Shizuku 模式。</string>
     <string name="vpn_other_profiles_unsupported">VPN 模式下无法拦截其他配置文件中的应用。</string>
     <string name="vpn_mode_unavailable">VPN 模式下不可用</string>
     <string name="backend_banner_action">去设置</string>
