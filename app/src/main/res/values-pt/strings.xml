@@ -117,7 +117,7 @@
     <string name="move_selected_top">Mover apps selecionados para o topo</string>
     <string name="move_selected_top_description">Mostrar apps selecionados no início</string>
     <string name="hide_unblockable_apps">Ocultar apps com UID do sistema compartilhado</string>
-    <string name="hide_unblockable_apps_description">O Android não permite regras por app para esses apps</string>
+    <string name="hide_unblockable_apps_description">Nos modos Shizuku, Depuração por Wi-Fi e Root, o Android não permite regras por app para esses apps</string>
     <string name="hide_no_internet_apps">Ocultar apps sem permissão de internet</string>
     <string name="hide_no_internet_apps_description">Esses apps não conseguem acessar a rede de qualquer forma</string>
     <string name="use_dynamic_color">Usar cor dinâmica</string>

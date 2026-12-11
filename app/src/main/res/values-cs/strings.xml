@@ -119,7 +119,7 @@
     <string name="move_selected_top">Přesunout vybrané aplikace nahoru</string>
     <string name="move_selected_top_description">Zobrazit vybrané aplikace na začátku</string>
     <string name="hide_unblockable_apps">Skrýt aplikace se sdíleným systémovým UID</string>
-    <string name="hide_unblockable_apps_description">Android pro tyto aplikace nepovoluje pravidla jednotlivých aplikací</string>
+    <string name="hide_unblockable_apps_description">V režimech Shizuku, Bezdrátové ladění a Root Android pro tyto aplikace nepovoluje pravidla jednotlivých aplikací</string>
     <string name="hide_no_internet_apps">Skrýt aplikace bez oprávnění k internetu</string>
     <string name="hide_no_internet_apps_description">Tyto aplikace se k síti stejně nemohou připojit</string>
     <string name="use_dynamic_color">Použít dynamické barvy</string>
