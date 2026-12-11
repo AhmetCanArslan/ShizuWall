@@ -555,4 +555,5 @@
     <string name="ladb_waiting_wifi_title">LADB waiting for Wi-Fi</string>
     <string name="ladb_waiting_wifi_message">Wireless debugging needs Wi-Fi. ShizuWall will start the LADB daemon when Wi-Fi connects.</string>
     <string name="hide_from_recents">Hide ShizuWall from recent apps</string>
+    <string name="profile_duplicate">Duplicate</string>
 </resources>

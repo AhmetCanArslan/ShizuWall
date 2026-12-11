@@ -550,4 +550,5 @@
     <string name="ladb_waiting_wifi_title">LADB 正在等待 Wi-Fi</string>
     <string name="ladb_waiting_wifi_message">无线调试需要 Wi-Fi。连接 Wi-Fi 后，ShizuWall 会启动 LADB 守护进程。</string>
     <string name="hide_from_recents">在最近任务中隐藏 ShizuWall</string>
+    <string name="profile_duplicate">复制</string>
 </resources>

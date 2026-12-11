@@ -21,6 +21,10 @@
         android:icon="@drawable/content_copy_24px"
         android:title="@string/profile_update_to_current" />
     <item
+        android:id="@+id/action_profile_duplicate"
+        android:icon="@drawable/ic_picon_add"
+        android:title="@string/profile_duplicate" />
+    <item
         android:id="@+id/action_profile_automation"
         android:icon="@drawable/adb_24px"
         android:title="@string/profile_automation" />

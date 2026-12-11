@@ -551,4 +551,5 @@
     <string name="ladb_waiting_wifi_title">LADB Wi-Fi bekliyor</string>
     <string name="ladb_waiting_wifi_message">Kablosuz hata ayıklama için Wi-Fi gerekli. Wi-Fi bağlanınca ShizuWall LADB daemon\'unu başlatacak.</string>
     <string name="hide_from_recents">ShizuWall\'ı son uygulamalarda gizle</string>
+    <string name="profile_duplicate">Çoğalt</string>
 </resources>

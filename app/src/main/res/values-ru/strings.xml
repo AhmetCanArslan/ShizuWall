@@ -555,4 +555,5 @@
     <string name="ladb_waiting_wifi_title">LADB ждёт Wi-Fi</string>
     <string name="ladb_waiting_wifi_message">Для отладки по Wi-Fi нужен Wi-Fi. ShizuWall запустит демон LADB, когда Wi-Fi подключится.</string>
     <string name="hide_from_recents">Скрыть ShizuWall из недавних приложений</string>
+    <string name="profile_duplicate">Дублировать</string>
 </resources>

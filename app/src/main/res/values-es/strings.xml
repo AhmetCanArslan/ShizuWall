@@ -553,4 +553,5 @@
     <string name="ladb_waiting_wifi_title">LADB esperando Wi-Fi</string>
     <string name="ladb_waiting_wifi_message">La depuración inalámbrica necesita Wi-Fi. ShizuWall iniciará el servicio LADB al conectarse a una Wi-Fi.</string>
     <string name="hide_from_recents">Ocultar ShizuWall de las apps recientes</string>
+    <string name="profile_duplicate">Duplicar</string>
 </resources>

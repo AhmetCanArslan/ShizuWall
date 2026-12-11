@@ -557,4 +557,5 @@
     <string name="ladb_waiting_wifi_title">LADB في انتظار Wi-Fi</string>
     <string name="ladb_waiting_wifi_message">يحتاج تصحيح الأخطاء اللاسلكي إلى Wi-Fi. سيشغّل ShizuWall خدمة LADB عند الاتصال بشبكة Wi-Fi.</string>
     <string name="hide_from_recents">إخفاء ShizuWall من التطبيقات الأخيرة</string>
+    <string name="profile_duplicate">تكرار</string>
 </resources>

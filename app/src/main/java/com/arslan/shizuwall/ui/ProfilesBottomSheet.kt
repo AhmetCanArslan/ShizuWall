@@ -147,6 +147,7 @@ class ProfilesBottomSheet(
                 R.id.action_profile_tile -> { addQuickTile(profile); true }
                 R.id.action_profile_tile_remove -> { removeQuickTile(profile); true }
                 R.id.action_profile_update -> { updateToCurrent(profile); true }
+                R.id.action_profile_duplicate -> { promptDuplicate(profile); true }
                 R.id.action_profile_automation -> { showAutomationDialog(profile); true }
                 R.id.action_profile_delete -> { confirmDelete(profile); true }
                 else -> false
@@ -172,6 +173,20 @@ class ProfilesBottomSheet(
             )
             ProfilesStore.setActiveProfileId(context, profile.id)
             refresh(playLayoutAnim = true)
+            listener.onProfilesChanged()
+            Toast.makeText(context, context.getString(R.string.profile_saved, name), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun promptDuplicate(profile: Profile) {
+        showNameDialog(
+            title = context.getString(R.string.profile_duplicate),
+            initialName = "${profile.name} 2",
+            positiveText = context.getString(R.string.profile_save)
+        ) { name ->
+            val copy = ProfilesStore.create(context, name, profile.packages, profile.firewallMode, profile.appModesJson, profile.showSystemApps)
+            ProfilesStore.setIcon(context, copy.id, profile.icon)
+            refresh(playLayoutAnim = false)
             listener.onProfilesChanged()
             Toast.makeText(context, context.getString(R.string.profile_saved, name), Toast.LENGTH_SHORT).show()
         }
