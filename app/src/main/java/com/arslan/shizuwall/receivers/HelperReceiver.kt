@@ -115,7 +115,7 @@ class HelperReceiver : BroadcastReceiver() {
                         dropKeys(prefs, userId, MainActivity.KEY_ACTIVE_PACKAGES, MainActivity.KEY_SELECTED_APPS)
                         stopped = true
                     }
-                    Activity.RESULT_CANCELED -> if (!installed(context, userId)) forget(context, prefs, userId)
+                    Activity.RESULT_CANCELED -> if (!installed(context, userId) && !restore(context, userId)) forget(context, prefs, userId)
                 }
             }
             return stopped
@@ -196,6 +196,9 @@ class HelperReceiver : BroadcastReceiver() {
 
         private fun setup(userId: Int, pkg: String) = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
             " && appops write-settings && pm grant $pkg android.permission.INTERACT_ACROSS_USERS"
+
+        private suspend fun restore(context: Context, userId: Int): Boolean =
+            privileged(context, setup(userId, context.packageName)) != null && update(context, userId) {}
 
         private suspend fun privileged(context: Context, command: String): ShellResult? {
             suspend fun run(shell: ShellExecutor) = runCatching { shell.exec(command) }.getOrNull()?.takeIf { it.success }
