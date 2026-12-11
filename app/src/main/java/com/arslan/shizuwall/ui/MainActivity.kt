@@ -936,6 +936,9 @@ class MainActivity : BaseActivity() {
                 updateSelectedCount()
                 saveSelectedApps()
                 sortAndFilterApps(preserveScrollPosition = true)
+                if (group.size > 1 && !AppIds.isBlockable(appInfo.uid)) {
+                    Snackbar.make(recyclerView, getString(R.string.app_vpn_system_uid, group.size), Snackbar.LENGTH_LONG).setTextMaxLines(4).show()
+                }
 
                 if (isFirewallEnabled && firewallMode.allowsDynamicSelection()) {
                     val isSelected = appInfo.isSelected

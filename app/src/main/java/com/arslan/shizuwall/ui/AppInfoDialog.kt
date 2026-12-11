@@ -198,11 +198,8 @@ object AppInfoDialog {
         )
 
         val uid = packageInfo.applicationInfo?.uid
-        if (hasInternet && uid != null && !AppIds.isBlockable(uid)) {
-            lines.add(
-                if (WorkingMode.of(context) != WorkingMode.VPN) context.getString(R.string.app_unsupported_system_uid)
-                else context.getString(R.string.app_vpn_system_uid, context.packageManager.getPackagesForUid(uid)?.size ?: 1)
-            )
+        if (hasInternet && uid != null && !AppIds.isBlockable(uid) && WorkingMode.of(context) != WorkingMode.VPN) {
+            lines.add(context.getString(R.string.app_unsupported_system_uid))
         }
 
         return lines.joinToString("\n")
