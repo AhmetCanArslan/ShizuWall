@@ -71,7 +71,7 @@ class HelperReceiver : BroadcastReceiver() {
                         .commit()
                     FirewallUtils.saveActivePackages(prefs, keys)
                     if (keys.isNotEmpty()) VpnService.prepare(context)
-                    val ok = FirewallVpnService.apply(context) { it.clear(); it.addAll(keys) }
+                    val ok = FirewallVpnService.apply(context, keys.isNotEmpty()) { it.clear(); it.addAll(keys) }
                     FirewallUtils.saveFirewallEnabled(context, prefs, ok && keys.isNotEmpty())
                     pending.resultCode = if (ok) Activity.RESULT_OK else Activity.RESULT_CANCELED
                 }
