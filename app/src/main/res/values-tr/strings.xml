@@ -545,6 +545,7 @@
     <string name="helper_status_idle">Engellenecek uygulama yok</string>
     <string name="helper_status_unreachable">Yanıt vermiyor. Profil duraklatılmış olabilir.</string>
     <string name="helper_status_missing">Kurulu değil. Kurmak için dokunun.</string>
+    <string name="helper_remove_confirm">Yardımcı \"%1$s\" profilinden kaldırılsın mı? Oradaki uygulamalar artık engellenmeyecek.</string>
     <string name="ladb_start_on_boot_description">Yeniden başlatma firewall kurallarını siler. Bu açıkken ShizuWall, Wi-Fi bağlanınca LADB daemon\'unu kendisi başlatır ve uygulamalarınızı yeniden engeller.</string>
     <string name="ladb_start_on_boot_needs_daemon">Önce kablosuz hata ayıklamayı kurun, sonra bunu açın.</string>
     <string name="ladb_waiting_wifi_title">LADB Wi-Fi bekliyor</string>

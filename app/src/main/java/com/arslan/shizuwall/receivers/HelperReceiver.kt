@@ -207,6 +207,12 @@ class HelperReceiver : BroadcastReceiver() {
                 ?: (if (RootShellExecutor.hasRootAccess()) run(RootShellExecutor()) else null)
         }
 
+        suspend fun uninstall(context: Context, userId: Int): Boolean = withContext(Dispatchers.IO) {
+            privileged(context, "pm uninstall --user $userId ${context.packageName}") ?: return@withContext false
+            forget(context, context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE), userId)
+            true
+        }
+
         private suspend fun send(context: Context, userId: Int, keys: Set<String>?, apps: Boolean = false): Pair<Int, Bundle?> {
             val intent = Intent(context, HelperReceiver::class.java)
                 .addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES or Intent.FLAG_RECEIVER_FOREGROUND)

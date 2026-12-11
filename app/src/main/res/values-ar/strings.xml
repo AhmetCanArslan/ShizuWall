@@ -551,6 +551,7 @@
     <string name="helper_status_idle">لا شيء للحظر</string>
     <string name="helper_status_unreachable">لا يستجيب. قد يكون الملف الشخصي متوقفًا مؤقتًا.</string>
     <string name="helper_status_missing">غير مثبّت. انقر للتثبيت.</string>
+    <string name="helper_remove_confirm">إزالة المساعد من \"%1$s\"؟ لن يتم حظر التطبيقات هناك بعد الآن.</string>
     <string name="ladb_start_on_boot_description">إعادة التشغيل تمسح قواعد جدار الحماية. عند تفعيل هذا الخيار، يشغّل ShizuWall خدمة LADB تلقائيًا عند الاتصال بشبكة Wi-Fi ويحظر تطبيقاتك مجددًا.</string>
     <string name="ladb_start_on_boot_needs_daemon">أعدّ تصحيح الأخطاء اللاسلكي أولًا، ثم فعّل هذا الخيار.</string>
     <string name="ladb_waiting_wifi_title">LADB في انتظار Wi-Fi</string>

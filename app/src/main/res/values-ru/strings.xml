@@ -549,6 +549,7 @@
     <string name="helper_status_idle">Нечего блокировать</string>
     <string name="helper_status_unreachable">Не отвечает. Возможно, профиль приостановлен.</string>
     <string name="helper_status_missing">Не установлен. Нажмите, чтобы установить.</string>
+    <string name="helper_remove_confirm">Удалить помощника из \"%1$s\"? Приложения там больше не будут блокироваться.</string>
     <string name="ladb_start_on_boot_description">Перезагрузка сбрасывает правила брандмауэра. Если включено, ShizuWall сам запустит демон LADB при подключении к Wi-Fi и снова заблокирует ваши приложения.</string>
     <string name="ladb_start_on_boot_needs_daemon">Сначала настройте отладку по Wi-Fi, затем включите этот параметр.</string>
     <string name="ladb_waiting_wifi_title">LADB ждёт Wi-Fi</string>

@@ -546,6 +546,7 @@
     <string name="helper_status_idle">Niente da bloccare</string>
     <string name="helper_status_unreachable">Non risponde. Il profilo potrebbe essere in pausa.</string>
     <string name="helper_status_missing">Non installato. Tocca per installare.</string>
+    <string name="helper_remove_confirm">Rimuovere l\'helper da \"%1$s\"? Le app lì non saranno più bloccate.</string>
     <string name="ladb_start_on_boot_description">Il riavvio cancella le regole firewall. Con questa opzione attiva, ShizuWall avvia da solo il servizio LADB quando il Wi-Fi si connette e blocca di nuovo le tue app.</string>
     <string name="ladb_start_on_boot_needs_daemon">Configura prima il debug wireless, poi attiva questa opzione.</string>
     <string name="ladb_waiting_wifi_title">LADB in attesa del Wi-Fi</string>

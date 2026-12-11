@@ -196,7 +196,35 @@ class BackendSettingsActivity : BaseActivity() {
                 }
             }
         }
-        return row
+        if (status == R.string.helper_status_missing) return row
+        row.setPadding(pad, pad / 2, 0, pad / 2)
+        return LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(row, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            addView(android.widget.ImageButton(this@BackendSettingsActivity).apply {
+                setImageResource(R.drawable.ic_delete_24px)
+                contentDescription = getString(R.string.profile_delete)
+                setBackgroundResource(TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, it, true) }.resourceId)
+                setPadding(pad, pad, pad, pad)
+                setOnClickListener {
+                    MaterialAlertDialogBuilder(this@BackendSettingsActivity)
+                        .setMessage(getString(R.string.helper_remove_confirm, MultiUserApps.userLabel(this@BackendSettingsActivity, userId)))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(R.string.profile_delete) { _, _ -> removeHelper(this, userId) }
+                        .show()
+                }
+            })
+        }
+    }
+
+    private fun removeHelper(button: View, userId: Int) {
+        button.isEnabled = false
+        lifecycleScope.launch {
+            if (!HelperReceiver.uninstall(this@BackendSettingsActivity, userId)) {
+                Toast.makeText(this@BackendSettingsActivity, HelperReceiver.installError(this@BackendSettingsActivity, userId), Toast.LENGTH_LONG).show()
+            }
+            showHelpers()
+        }
     }
 
     private fun setupModeIcons() {

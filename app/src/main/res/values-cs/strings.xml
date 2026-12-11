@@ -547,6 +547,7 @@
     <string name="helper_status_idle">Není co blokovat</string>
     <string name="helper_status_unreachable">Neodpovídá. Profil může být pozastaven.</string>
     <string name="helper_status_missing">Nenainstalováno. Klepnutím nainstalujete.</string>
+    <string name="helper_remove_confirm">Odebrat pomocníka z \"%1$s\"? Aplikace tam již nebudou blokovány.</string>
     <string name="ladb_start_on_boot_description">Restart smaže pravidla firewallu. Když je tato volba zapnutá, ShizuWall po připojení k Wi-Fi sám spustí démona LADB a znovu zablokuje vaše aplikace.</string>
     <string name="ladb_start_on_boot_needs_daemon">Nejprve nastavte bezdrátové ladění a pak tuto volbu zapněte.</string>
     <string name="ladb_waiting_wifi_title">LADB čeká na Wi-Fi</string>

@@ -549,6 +549,7 @@
     <string name="helper_status_idle">Nothing to block</string>
     <string name="helper_status_unreachable">Not responding. The profile may be paused.</string>
     <string name="helper_status_missing">Not installed. Tap to install.</string>
+    <string name="helper_remove_confirm">Remove the helper from \"%1$s\"? Apps there will no longer be blocked.</string>
     <string name="ladb_start_on_boot_description">A reboot clears firewall rules. With this on, ShizuWall starts the LADB daemon by itself when Wi-Fi connects and blocks your apps again.</string>
     <string name="ladb_start_on_boot_needs_daemon">Set up wireless debugging first, then turn this on.</string>
     <string name="ladb_waiting_wifi_title">LADB waiting for Wi-Fi</string>

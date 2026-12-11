@@ -546,6 +546,7 @@
     <string name="helper_status_idle">ब्लॉक करने को कुछ नहीं</string>
     <string name="helper_status_unreachable">जवाब नहीं दे रहा। प्रोफ़ाइल रुकी हो सकती है।</string>
     <string name="helper_status_missing">इंस्टॉल नहीं है। इंस्टॉल करने के लिए टैप करें।</string>
+    <string name="helper_remove_confirm">\"%1$s\" से हेल्पर हटाएँ? वहाँ के ऐप अब ब्लॉक नहीं होंगे।</string>
     <string name="ladb_start_on_boot_description">रीबूट करने पर फ़ायरवॉल नियम मिट जाते हैं। इसे चालू रखने पर Wi-Fi से जुड़ते ही ShizuWall खुद LADB डेमन शुरू करेगा और आपके ऐप्स फिर से ब्लॉक कर देगा।</string>
     <string name="ladb_start_on_boot_needs_daemon">पहले वायरलेस डीबगिंग सेट करें, फिर इसे चालू करें।</string>
     <string name="ladb_waiting_wifi_title">LADB Wi-Fi का इंतज़ार कर रहा है</string>

@@ -547,6 +547,7 @@
     <string name="helper_status_idle">ブロック対象なし</string>
     <string name="helper_status_unreachable">応答がありません。プロファイルが一時停止している可能性があります。</string>
     <string name="helper_status_missing">未インストール。タップしてインストール。</string>
+    <string name="helper_remove_confirm">\"%1$s\" からヘルパーを削除しますか？そこにあるアプリはブロックされなくなります。</string>
     <string name="ladb_start_on_boot_description">再起動するとファイアウォールルールは消えます。オンにすると、Wi-Fiに接続した時点でShizuWallがLADBデーモンを自動で起動し、アプリを再びブロックします。</string>
     <string name="ladb_start_on_boot_needs_daemon">先にワイヤレスデバッグを設定してから、これをオンにしてください。</string>
     <string name="ladb_waiting_wifi_title">LADBはWi-Fiを待機中</string>

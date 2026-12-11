@@ -547,6 +547,7 @@
     <string name="helper_status_idle">Nada que bloquear</string>
     <string name="helper_status_unreachable">No responde. Puede que el perfil esté en pausa.</string>
     <string name="helper_status_missing">No instalado. Toca para instalar.</string>
+    <string name="helper_remove_confirm">¿Quitar el asistente de \"%1$s\"? Las apps de allí dejarán de bloquearse.</string>
     <string name="ladb_start_on_boot_description">Al reiniciar se borran las reglas del firewall. Con esto activado, ShizuWall inicia solo el servicio LADB al conectarse a una Wi-Fi y vuelve a bloquear tus apps.</string>
     <string name="ladb_start_on_boot_needs_daemon">Configura primero la depuración inalámbrica y luego activa esta opción.</string>
     <string name="ladb_waiting_wifi_title">LADB esperando Wi-Fi</string>

@@ -544,6 +544,7 @@
     <string name="helper_status_idle">无需阻止</string>
     <string name="helper_status_unreachable">无响应。该配置文件可能已暂停。</string>
     <string name="helper_status_missing">未安装。点按即可安装。</string>
+    <string name="helper_remove_confirm">从 \"%1$s\" 移除助手？那里的应用将不再被阻止。</string>
     <string name="ladb_start_on_boot_description">重启会清除防火墙规则。开启后，连接 Wi-Fi 时 ShizuWall 会自动启动 LADB 守护进程并重新拦截你的应用。</string>
     <string name="ladb_start_on_boot_needs_daemon">请先设置无线调试，然后再开启此选项。</string>
     <string name="ladb_waiting_wifi_title">LADB 正在等待 Wi-Fi</string>
