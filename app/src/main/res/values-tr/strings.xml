@@ -552,4 +552,6 @@
     <string name="ladb_waiting_wifi_message">Kablosuz hata ayıklama için Wi-Fi gerekli. Wi-Fi bağlanınca ShizuWall LADB daemon\'unu başlatacak.</string>
     <string name="hide_from_recents">ShizuWall\'ı son uygulamalarda gizle</string>
     <string name="profile_duplicate">Çoğalt</string>
+    <string name="backend_matrix_title">VPN modunun farkı</string>
+    <string name="backend_matrix_vpn">VPN modu yapabilir, diğerleri yapamaz:\n• Sistem uygulamalarını engellemek\n• Yalnızca Wi‑Fi\'da engellemek\n• Her zaman açık VPN ile açılıştan itibaren engellemek\n\nVPN modu yapamaz:\n• Akıllı Ön Plan, Hibrit veya Odak Takibi kullanmak\n• Başka bir VPN açıkken çalışmak\n• Yardımcı olmadan diğer profilleri engellemek</string>
 </resources>

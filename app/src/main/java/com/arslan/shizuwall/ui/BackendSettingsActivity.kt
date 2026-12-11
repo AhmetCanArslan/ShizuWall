@@ -158,6 +158,7 @@ class BackendSettingsActivity : BaseActivity() {
             }
         }
 
+        findViewById<View>(R.id.btnBackendMatrix).setOnClickListener { showBackendMatrix() }
         makeCardClickableForSwitch(switchAutoEnableOnShizukuStart)
         makeCardClickableForSwitch(switchApplyRootRulesAfterReboot)
     }
@@ -283,6 +284,14 @@ class BackendSettingsActivity : BaseActivity() {
 
         TransitionManager.beginDelayedTransition(rootView, AutoTransition())
         updateWorkingModeDependentUi(mode, restoreAutoEnable = true)
+    }
+
+    private fun showBackendMatrix() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.backend_matrix_title)
+            .setMessage(R.string.backend_matrix_vpn)
+            .setPositiveButton(R.string.ok, null)
+            .show()
     }
 
     private fun showRootNotFoundDialog() {

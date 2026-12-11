@@ -553,4 +553,6 @@
     <string name="ladb_waiting_wifi_message">वायरलेस डीबगिंग के लिए Wi-Fi चाहिए। Wi-Fi से जुड़ते ही ShizuWall LADB डेमन शुरू करेगा।</string>
     <string name="hide_from_recents">ShizuWall को हाल के ऐप्स से छिपाएँ</string>
     <string name="profile_duplicate">डुप्लिकेट करें</string>
+    <string name="backend_matrix_title">VPN मोड कैसे अलग है</string>
+    <string name="backend_matrix_vpn">सिर्फ़ VPN मोड कर सकता है:\n• सिस्टम ऐप्स ब्लॉक करना\n• सिर्फ़ Wi‑Fi पर ब्लॉक करना\n• Always-on VPN के साथ बूट से ब्लॉक करना\n\nVPN मोड नहीं कर सकता:\n• स्मार्ट फ़ोरग्राउंड, हाइब्रिड या फ़ोकस ट्रैकर इस्तेमाल करना\n• दूसरा VPN चालू होने पर चलना\n• हेल्पर के बिना दूसरी प्रोफ़ाइल ब्लॉक करना</string>
 </resources>

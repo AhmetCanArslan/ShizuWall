@@ -554,4 +554,6 @@
     <string name="ladb_waiting_wifi_message">ワイヤレスデバッグにはWi-Fiが必要です。Wi-Fiに接続するとShizuWallがLADBデーモンを起動します。</string>
     <string name="hide_from_recents">最近のアプリに ShizuWall を表示しない</string>
     <string name="profile_duplicate">複製</string>
+    <string name="backend_matrix_title">VPN モードの違い</string>
+    <string name="backend_matrix_vpn">VPN モードだけができること:\n• システムアプリのブロック\n• Wi‑Fi のみでのブロック\n• 常時接続 VPN による起動直後からのブロック\n\nVPN モードでできないこと:\n• スマートフォアグラウンド、ハイブリッド、フォーカストラッカーの使用\n• 他の VPN との同時使用\n• ヘルパーなしでの他プロファイルのブロック</string>
 </resources>

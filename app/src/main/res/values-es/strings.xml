@@ -554,4 +554,6 @@
     <string name="ladb_waiting_wifi_message">La depuración inalámbrica necesita Wi-Fi. ShizuWall iniciará el servicio LADB al conectarse a una Wi-Fi.</string>
     <string name="hide_from_recents">Ocultar ShizuWall de las apps recientes</string>
     <string name="profile_duplicate">Duplicar</string>
+    <string name="backend_matrix_title">En qué se diferencia el modo VPN</string>
+    <string name="backend_matrix_vpn">Solo el modo VPN puede:\n• Bloquear apps del sistema\n• Bloquear solo en Wi‑Fi\n• Bloquear desde el arranque, con VPN siempre activa\n\nEl modo VPN no puede:\n• Usar Smart Foreground, Híbrido o Focus Tracker\n• Funcionar con otra VPN activa\n• Bloquear otros perfiles sin un asistente</string>
 </resources>

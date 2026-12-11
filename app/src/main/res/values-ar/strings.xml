@@ -558,4 +558,6 @@
     <string name="ladb_waiting_wifi_message">يحتاج تصحيح الأخطاء اللاسلكي إلى Wi-Fi. سيشغّل ShizuWall خدمة LADB عند الاتصال بشبكة Wi-Fi.</string>
     <string name="hide_from_recents">إخفاء ShizuWall من التطبيقات الأخيرة</string>
     <string name="profile_duplicate">تكرار</string>
+    <string name="backend_matrix_title">كيف يختلف وضع VPN</string>
+    <string name="backend_matrix_vpn">يستطيع وضع VPN فقط:\n• حظر تطبيقات النظام\n• الحظر على Wi‑Fi فقط\n• الحظر منذ الإقلاع مع VPN الدائم\n\nلا يستطيع وضع VPN:\n• استخدام المقدمة الذكية أو الهجين أو تتبع التركيز\n• العمل أثناء تشغيل VPN آخر\n• حظر الملفات الشخصية الأخرى بدون مساعد</string>
 </resources>

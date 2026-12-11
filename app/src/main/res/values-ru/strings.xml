@@ -556,4 +556,6 @@
     <string name="ladb_waiting_wifi_message">Для отладки по Wi-Fi нужен Wi-Fi. ShizuWall запустит демон LADB, когда Wi-Fi подключится.</string>
     <string name="hide_from_recents">Скрыть ShizuWall из недавних приложений</string>
     <string name="profile_duplicate">Дублировать</string>
+    <string name="backend_matrix_title">Чем отличается режим VPN</string>
+    <string name="backend_matrix_vpn">Только режим VPN может:\n• Блокировать системные приложения\n• Блокировать только в Wi‑Fi\n• Блокировать с загрузки, с постоянным VPN\n\nРежим VPN не может:\n• Использовать Smart Foreground, Гибридный или Focus Tracker\n• Работать при включённом другом VPN\n• Блокировать другие профили без помощника</string>
 </resources>

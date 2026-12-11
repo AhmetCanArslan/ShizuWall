@@ -556,4 +556,6 @@
     <string name="ladb_waiting_wifi_message">Wireless debugging needs Wi-Fi. ShizuWall will start the LADB daemon when Wi-Fi connects.</string>
     <string name="hide_from_recents">Hide ShizuWall from recent apps</string>
     <string name="profile_duplicate">Duplicate</string>
+    <string name="backend_matrix_title">How VPN mode differs</string>
+    <string name="backend_matrix_vpn">VPN mode can, the others can\'t:\n• Block system apps\n• Block only on Wi‑Fi\n• Block from boot, with Always-on VPN\n\nVPN mode can\'t:\n• Use Smart Foreground, Hybrid or Focus Tracker\n• Run while another VPN is on\n• Block other profiles without a helper</string>
 </resources>

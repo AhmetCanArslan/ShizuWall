@@ -551,4 +551,6 @@
     <string name="ladb_waiting_wifi_message">无线调试需要 Wi-Fi。连接 Wi-Fi 后，ShizuWall 会启动 LADB 守护进程。</string>
     <string name="hide_from_recents">在最近任务中隐藏 ShizuWall</string>
     <string name="profile_duplicate">复制</string>
+    <string name="backend_matrix_title">VPN 模式有何不同</string>
+    <string name="backend_matrix_vpn">只有 VPN 模式可以:\n• 阻止系统应用\n• 仅在 Wi‑Fi 下阻止\n• 配合始终开启的 VPN 开机即阻止\n\nVPN 模式不能:\n• 使用智能前台、混合或专注追踪\n• 在其他 VPN 开启时运行\n• 没有助手时阻止其他用户资料</string>
 </resources>

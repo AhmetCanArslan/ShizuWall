@@ -553,4 +553,6 @@
     <string name="ladb_waiting_wifi_message">Il debug wireless richiede il Wi-Fi. ShizuWall avvierà il servizio LADB quando il Wi-Fi si connette.</string>
     <string name="hide_from_recents">Nascondi ShizuWall dalle app recenti</string>
     <string name="profile_duplicate">Duplica</string>
+    <string name="backend_matrix_title">In cosa differisce la modalità VPN</string>
+    <string name="backend_matrix_vpn">Solo la modalità VPN può:\n• Bloccare le app di sistema\n• Bloccare solo su Wi‑Fi\n• Bloccare dall\'avvio, con la VPN sempre attiva\n\nLa modalità VPN non può:\n• Usare Smart Foreground, Ibrida o Focus Tracker\n• Funzionare con un\'altra VPN attiva\n• Bloccare altri profili senza un helper</string>
 </resources>

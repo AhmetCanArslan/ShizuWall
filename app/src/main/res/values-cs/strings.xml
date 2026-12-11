@@ -554,4 +554,6 @@
     <string name="ladb_waiting_wifi_message">Bezdrátové ladění potřebuje Wi-Fi. Po připojení k Wi-Fi ShizuWall spustí démona LADB.</string>
     <string name="hide_from_recents">Skrýt ShizuWall z nedávných aplikací</string>
     <string name="profile_duplicate">Duplikovat</string>
+    <string name="backend_matrix_title">Čím se liší režim VPN</string>
+    <string name="backend_matrix_vpn">Jen režim VPN umí:\n• Blokovat systémové aplikace\n• Blokovat jen na Wi‑Fi\n• Blokovat od spuštění, s trvalou VPN\n\nRežim VPN neumí:\n• Používat Smart Foreground, Hybrid ani Focus Tracker\n• Běžet při zapnuté jiné VPN\n• Blokovat jiné profily bez pomocníka</string>
 </resources>

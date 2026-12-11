@@ -552,4 +552,6 @@
     <string name="ladb_waiting_wifi_message">Kabelloses Debugging braucht WLAN. ShizuWall startet den LADB-Dienst, sobald WLAN verbunden ist.</string>
     <string name="hide_from_recents">ShizuWall in „Zuletzt verwendet“ ausblenden</string>
     <string name="profile_duplicate">Duplizieren</string>
+    <string name="backend_matrix_title">So unterscheidet sich der VPN-Modus</string>
+    <string name="backend_matrix_vpn">Nur der VPN-Modus kann:\n• Systemapps blockieren\n• Nur im WLAN blockieren\n• Ab dem Start blockieren, mit durchgehend aktivem VPN\n\nDer VPN-Modus kann nicht:\n• Smart Foreground, Hybrid oder Focus Tracker nutzen\n• Laufen, während ein anderes VPN aktiv ist\n• Andere Profile ohne Helfer blockieren</string>
 </resources>
