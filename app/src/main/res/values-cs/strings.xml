@@ -552,4 +552,5 @@
     <string name="ladb_start_on_boot_needs_daemon">Nejprve nastavte bezdrátové ladění a pak tuto volbu zapněte.</string>
     <string name="ladb_waiting_wifi_title">LADB čeká na Wi-Fi</string>
     <string name="ladb_waiting_wifi_message">Bezdrátové ladění potřebuje Wi-Fi. Po připojení k Wi-Fi ShizuWall spustí démona LADB.</string>
+    <string name="hide_from_recents">Skrýt ShizuWall z nedávných aplikací</string>
 </resources>

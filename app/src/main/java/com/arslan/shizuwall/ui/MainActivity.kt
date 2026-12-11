@@ -109,6 +109,7 @@ class MainActivity : BaseActivity() {
         const val KEY_SELECTED_COUNT = "selected_count"
         const val KEY_VPN_PARKED_APPS = "vpn_parked_apps"
         const val KEY_HELPER = "helper"
+        const val KEY_HIDE_FROM_RECENTS = "hide_from_recents"
         const val KEY_HELPER_USERS = "helper_users"
         const val KEY_FAVORITE_APPS = "favorite_apps"
         const val KEY_FIREWALL_ENABLED = "firewall_enabled"

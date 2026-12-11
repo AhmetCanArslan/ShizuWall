@@ -551,4 +551,5 @@
     <string name="ladb_start_on_boot_needs_daemon">पहले वायरलेस डीबगिंग सेट करें, फिर इसे चालू करें।</string>
     <string name="ladb_waiting_wifi_title">LADB Wi-Fi का इंतज़ार कर रहा है</string>
     <string name="ladb_waiting_wifi_message">वायरलेस डीबगिंग के लिए Wi-Fi चाहिए। Wi-Fi से जुड़ते ही ShizuWall LADB डेमन शुरू करेगा।</string>
+    <string name="hide_from_recents">ShizuWall को हाल के ऐप्स से छिपाएँ</string>
 </resources>

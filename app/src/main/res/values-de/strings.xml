@@ -550,4 +550,5 @@
     <string name="ladb_start_on_boot_needs_daemon">Richte zuerst kabelloses Debugging ein und schalte dies dann ein.</string>
     <string name="ladb_waiting_wifi_title">LADB wartet auf WLAN</string>
     <string name="ladb_waiting_wifi_message">Kabelloses Debugging braucht WLAN. ShizuWall startet den LADB-Dienst, sobald WLAN verbunden ist.</string>
+    <string name="hide_from_recents">ShizuWall in „Zuletzt verwendet“ ausblenden</string>
 </resources>

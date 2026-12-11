@@ -106,6 +106,15 @@ class AppearanceSettingsActivity : BaseActivity() {
             recreateWithAnimation()
         }
 
+        findViewById<SwitchCompat>(R.id.switchHideFromRecents).apply {
+            isChecked = sharedPreferences.getBoolean(MainActivity.KEY_HIDE_FROM_RECENTS, false)
+            setOnCheckedChangeListener { _, isChecked ->
+                sharedPreferences.edit().putBoolean(MainActivity.KEY_HIDE_FROM_RECENTS, isChecked).apply()
+                getSystemService(android.app.ActivityManager::class.java).appTasks.forEach { it.setExcludeFromRecents(isChecked) }
+            }
+            makeCardClickableForSwitch(this)
+        }
+
         layoutChangeFont.setOnClickListener { showFontSelectorDialog() }
         findViewById<View>(R.id.layoutChangeTheme).setOnClickListener { showThemeSelectorDialog() }
         layoutChangeLanguage.setOnClickListener { showLanguageSelectorDialog() }

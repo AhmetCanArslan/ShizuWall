@@ -552,4 +552,5 @@
     <string name="ladb_start_on_boot_needs_daemon">先にワイヤレスデバッグを設定してから、これをオンにしてください。</string>
     <string name="ladb_waiting_wifi_title">LADBはWi-Fiを待機中</string>
     <string name="ladb_waiting_wifi_message">ワイヤレスデバッグにはWi-Fiが必要です。Wi-Fiに接続するとShizuWallがLADBデーモンを起動します。</string>
+    <string name="hide_from_recents">最近のアプリに ShizuWall を表示しない</string>
 </resources>

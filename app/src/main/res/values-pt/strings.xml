@@ -550,4 +550,5 @@
     <string name="ladb_start_on_boot_needs_daemon">Configure a depuração sem fio primeiro e depois ative esta opção.</string>
     <string name="ladb_waiting_wifi_title">LADB aguardando Wi-Fi</string>
     <string name="ladb_waiting_wifi_message">A depuração sem fio precisa de Wi-Fi. O ShizuWall iniciará o serviço LADB quando o Wi-Fi conectar.</string>
+    <string name="hide_from_recents">Ocultar o ShizuWall dos apps recentes</string>
 </resources>

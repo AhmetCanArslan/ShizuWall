@@ -551,4 +551,5 @@
     <string name="ladb_start_on_boot_needs_daemon">Configura prima il debug wireless, poi attiva questa opzione.</string>
     <string name="ladb_waiting_wifi_title">LADB in attesa del Wi-Fi</string>
     <string name="ladb_waiting_wifi_message">Il debug wireless richiede il Wi-Fi. ShizuWall avvierà il servizio LADB quando il Wi-Fi si connette.</string>
+    <string name="hide_from_recents">Nascondi ShizuWall dalle app recenti</string>
 </resources>

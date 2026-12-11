@@ -550,4 +550,5 @@
     <string name="ladb_start_on_boot_needs_daemon">Önce kablosuz hata ayıklamayı kurun, sonra bunu açın.</string>
     <string name="ladb_waiting_wifi_title">LADB Wi-Fi bekliyor</string>
     <string name="ladb_waiting_wifi_message">Kablosuz hata ayıklama için Wi-Fi gerekli. Wi-Fi bağlanınca ShizuWall LADB daemon\'unu başlatacak.</string>
+    <string name="hide_from_recents">ShizuWall\'ı son uygulamalarda gizle</string>
 </resources>

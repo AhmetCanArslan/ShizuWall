@@ -158,6 +158,7 @@ open class BaseActivity : AppCompatActivity() {
         val savedDynamicColor = prefs.getBoolean(MainActivity.KEY_USE_DYNAMIC_COLOR, true)
         val savedAmoledBlack = isAmoledActive(prefs)
         val savedMonochrome = prefs.getBoolean(MainActivity.KEY_USE_MONOCHROME, false)
+        getSystemService(android.app.ActivityManager::class.java).appTasks.forEach { it.setExcludeFromRecents(prefs.getBoolean(MainActivity.KEY_HIDE_FROM_RECENTS, false)) }
 
         if (savedFont != currentFont || savedDynamicColor != currentDynamicColor || savedAmoledBlack != currentAmoledBlack || savedMonochrome != currentMonochrome) {
             recreateWithAnimation()
