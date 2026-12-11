@@ -21,6 +21,7 @@ import com.arslan.shizuwall.daemon.DaemonShellExecutor
 import com.arslan.shizuwall.daemon.PersistentDaemonManager
 import com.arslan.shizuwall.shell.RootShellExecutor
 import com.arslan.shizuwall.shell.ShellExecutor
+import com.arslan.shizuwall.shell.ShellResult
 import com.arslan.shizuwall.shizuku.ShizukuShellExecutor
 import com.arslan.shizuwall.utils.AppKey
 import com.arslan.shizuwall.utils.MultiUserApps
@@ -176,13 +177,7 @@ class HelperReceiver : BroadcastReceiver() {
             }
             val pkg = context.packageName
             val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
-            val setup = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
-                " && appops write-settings && pm grant $pkg android.permission.INTERACT_ACROSS_USERS && pm list users"
-            suspend fun run(shell: ShellExecutor) = runCatching { shell.exec(setup) }.getOrNull()?.takeIf { it.success }
-            val result = run(ShizukuShellExecutor())
-                ?: (if (PersistentDaemonManager(context).isDaemonRunning()) run(DaemonShellExecutor(context)) else null)
-                ?: (if (RootShellExecutor.hasRootAccess()) run(RootShellExecutor()) else null)
-                ?: return@withContext false
+            val result = privileged(context, setup(userId, pkg) + " && pm list users") ?: return@withContext false
             MultiUserApps.saveUserNames(context, result.stdout)
             val parked = prefs.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty().filterTo(mutableSetOf()) { AppKey.userIdOf(it) == userId }
             val keys = if (FirewallUtils.loadFirewallEnabled(prefs)) parked else emptySet()
@@ -197,6 +192,16 @@ class HelperReceiver : BroadcastReceiver() {
                 .putInt(MainActivity.KEY_SELECTED_COUNT, selected.size)
                 .putStringSet(MainActivity.KEY_ACTIVE_PACKAGES, FirewallUtils.loadActivePackages(prefs) + keys)
                 .commit()
+        }
+
+        private fun setup(userId: Int, pkg: String) = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
+            " && appops write-settings && pm grant $pkg android.permission.INTERACT_ACROSS_USERS"
+
+        private suspend fun privileged(context: Context, command: String): ShellResult? {
+            suspend fun run(shell: ShellExecutor) = runCatching { shell.exec(command) }.getOrNull()?.takeIf { it.success }
+            return run(ShizukuShellExecutor())
+                ?: (if (PersistentDaemonManager(context).isDaemonRunning()) run(DaemonShellExecutor(context)) else null)
+                ?: (if (RootShellExecutor.hasRootAccess()) run(RootShellExecutor()) else null)
         }
 
         private suspend fun send(context: Context, userId: Int, keys: Set<String>?, apps: Boolean = false): Pair<Int, Bundle?> {
