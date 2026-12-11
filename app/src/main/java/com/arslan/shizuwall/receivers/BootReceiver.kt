@@ -26,6 +26,7 @@ import com.arslan.shizuwall.utils.ShizukuPackageResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import com.arslan.shizuwall.firewall.FirewallCommands
 
 class BootReceiver : BroadcastReceiver() {
@@ -41,6 +42,14 @@ class BootReceiver : BroadcastReceiver() {
         val action = intent?.action
         Log.d(TAG, "onReceive action=$action")
 
+        val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+        if (action == Intent.ACTION_MY_PACKAGE_REPLACED && WorkingMode.of(context) == WorkingMode.VPN && !prefs.getBoolean(MainActivity.KEY_HELPER, false)) {
+            val pending = goAsync()
+            CoroutineScope(Dispatchers.IO).launch {
+                try { FirewallUtils.stateLock.withLock { HelperReceiver.sync(context) } } finally { pending.finish() }
+            }
+            return
+        }
         if (action != Intent.ACTION_BOOT_COMPLETED && action != Intent.ACTION_LOCKED_BOOT_COMPLETED) {
             Log.d(TAG, "Ignoring action: $action")
             return
