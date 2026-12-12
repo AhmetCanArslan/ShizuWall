@@ -379,6 +379,7 @@
     <string name="profile_save_current">वर्तमान को प्रोफ़ाइल के रूप में सहेजें</string>
     <string name="profile_name_hint">प्रोफ़ाइल नाम</string>
     <string name="profile_name_required">नाम दर्ज करें</string>
+    <string name="profile_name_taken">इस नाम की प्रोफ़ाइल पहले से मौजूद है</string>
     <string name="profile_subtitle_format">%1$s · %2$s</string>
     <plurals name="profile_app_count">
         <item quantity="one">%d ऐप</item>

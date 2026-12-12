@@ -378,6 +378,7 @@
     <string name="profile_save_current">将当前选择保存为配置文件</string>
     <string name="profile_name_hint">配置文件名称</string>
     <string name="profile_name_required">请输入名称</string>
+    <string name="profile_name_taken">已存在同名配置文件</string>
     <string name="profile_subtitle_format">%1$s · %2$s</string>
     <plurals name="profile_app_count">
         <item quantity="other">%d 个应用</item>

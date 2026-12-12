@@ -378,6 +378,7 @@
     <string name="profile_save_current">Aktuelle Auswahl als Profil speichern</string>
     <string name="profile_name_hint">Profilname</string>
     <string name="profile_name_required">Namen eingeben</string>
+    <string name="profile_name_taken">Ein Profil mit diesem Namen existiert bereits</string>
     <string name="profile_subtitle_format">%1$s · %2$s</string>
     <plurals name="profile_app_count">
         <item quantity="one">%d App</item>

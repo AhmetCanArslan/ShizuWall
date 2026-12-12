@@ -380,6 +380,7 @@
     <string name="profile_save_current">Save current as profile</string>
     <string name="profile_name_hint">Profile name</string>
     <string name="profile_name_required">Enter a name</string>
+    <string name="profile_name_taken">A profile with this name already exists</string>
     <string name="profile_subtitle_format">%1$s · %2$s</string>
     <plurals name="profile_app_count">
         <item quantity="one">%d app</item>

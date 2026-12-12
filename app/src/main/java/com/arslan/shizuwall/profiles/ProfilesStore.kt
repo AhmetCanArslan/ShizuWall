@@ -68,8 +68,8 @@ object ProfilesStore {
     fun getById(context: Context, id: String): Profile? =
         getProfiles(context).firstOrNull { it.id == id }
 
-    fun getByName(context: Context, name: String): Profile? =
-        getProfiles(context).firstOrNull { it.name.equals(name, ignoreCase = true) }
+    fun getByName(context: Context, name: String, exceptId: String? = null): Profile? =
+        getProfiles(context).firstOrNull { it.id != exceptId && it.name.equals(name, ignoreCase = true) }
 
     fun activeProfileId(context: Context): String? =
         prefs(context).getString(MainActivity.KEY_ACTIVE_PROFILE_ID, null)?.takeIf { it.isNotBlank() }

@@ -160,7 +160,8 @@ class ProfilesBottomSheet(
         showNameDialog(
             title = context.getString(R.string.profile_save_current),
             initialName = "",
-            positiveText = context.getString(R.string.profile_save)
+            positiveText = context.getString(R.string.profile_save),
+            onNameTaken = ::updateToCurrent
         ) { name ->
             val current = ProfilesStore.captureCurrent(context)
             val profile = ProfilesStore.create(
@@ -196,7 +197,8 @@ class ProfilesBottomSheet(
         showNameDialog(
             title = context.getString(R.string.profile_rename),
             initialName = profile.name,
-            positiveText = context.getString(R.string.profile_save)
+            positiveText = context.getString(R.string.profile_save),
+            exceptId = profile.id
         ) { name ->
             ProfilesStore.rename(context, profile.id, name)
             refresh(playLayoutAnim = false)
@@ -237,7 +239,7 @@ class ProfilesBottomSheet(
         ).show()
     }
 
-    private fun updateToCurrent(profile: Profile) {
+    private fun updateToCurrent(profile: Profile, onUpdated: () -> Unit = {}) {
         MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.profile_update_to_current))
             .setMessage(context.getString(R.string.profile_update_confirm, profile.name))
@@ -257,6 +259,7 @@ class ProfilesBottomSheet(
                 refresh(playLayoutAnim = false)
                 listener.onProfilesChanged()
                 Toast.makeText(context, context.getString(R.string.profile_updated, profile.name), Toast.LENGTH_SHORT).show()
+                onUpdated()
             }
             .show()
     }
@@ -347,6 +350,8 @@ class ProfilesBottomSheet(
         title: String,
         initialName: String,
         positiveText: String,
+        exceptId: String? = null,
+        onNameTaken: ((Profile, () -> Unit) -> Unit)? = null,
         onConfirm: (String) -> Unit
     ) {
         val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_profile_edit, null)
@@ -366,12 +371,17 @@ class ProfilesBottomSheet(
             input.requestFocus()
             alert.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
                 val name = input.text?.toString()?.trim().orEmpty()
-                if (name.isEmpty()) {
-                    inputLayout.error = context.getString(R.string.profile_name_required)
-                    return@setOnClickListener
+                val taken = ProfilesStore.getByName(context, name, exceptId)
+                inputLayout.error = null
+                when {
+                    name.isEmpty() -> inputLayout.error = context.getString(R.string.profile_name_required)
+                    taken == null -> {
+                        onConfirm(name)
+                        alert.dismiss()
+                    }
+                    onNameTaken != null -> onNameTaken(taken) { alert.dismiss() }
+                    else -> inputLayout.error = context.getString(R.string.profile_name_taken)
                 }
-                onConfirm(name)
-                alert.dismiss()
             }
         }
         alert.show()

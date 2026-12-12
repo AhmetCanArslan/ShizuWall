@@ -380,6 +380,7 @@
     <string name="profile_save_current">حفظ التحديد الحالي كملف تعريف</string>
     <string name="profile_name_hint">اسم الملف التعريفي</string>
     <string name="profile_name_required">أدخل اسمًا</string>
+    <string name="profile_name_taken">يوجد ملف تعريف بهذا الاسم بالفعل</string>
     <string name="profile_subtitle_format">%1$s · %2$s</string>
     <plurals name="profile_app_count">
         <item quantity="zero">%d تطبيق</item>

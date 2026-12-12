@@ -378,6 +378,7 @@
     <string name="profile_save_current">Uložit aktuální výběr jako profil</string>
     <string name="profile_name_hint">Název profilu</string>
     <string name="profile_name_required">Zadejte název</string>
+    <string name="profile_name_taken">Profil s tímto názvem již existuje</string>
     <string name="profile_subtitle_format">%1$s · %2$s</string>
     <plurals name="profile_app_count">
         <item quantity="one">%d aplikace</item>

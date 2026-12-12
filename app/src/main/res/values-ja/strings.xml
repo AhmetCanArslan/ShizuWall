@@ -380,6 +380,7 @@
     <string name="profile_save_current">現在の選択をプロファイルとして保存</string>
     <string name="profile_name_hint">プロファイル名</string>
     <string name="profile_name_required">名前を入力してください</string>
+    <string name="profile_name_taken">この名前のプロファイルは既に存在します</string>
     <string name="profile_subtitle_format">%1$s · %2$s</string>
     <plurals name="profile_app_count">
         <item quantity="other">%d 個のアプリ</item>

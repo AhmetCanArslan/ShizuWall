@@ -380,6 +380,7 @@
     <string name="profile_save_current">Сохранить текущий выбор как профиль</string>
     <string name="profile_name_hint">Название профиля</string>
     <string name="profile_name_required">Введите название</string>
+    <string name="profile_name_taken">Профиль с таким названием уже существует</string>
     <string name="profile_subtitle_format">%1$s · %2$s</string>
     <plurals name="profile_app_count">
         <item quantity="one">%d приложение</item>
