@@ -1,6 +1,7 @@
 package com.arslan.shizuwall.daemon
 
 import android.content.Context
+import android.util.Base64
 import android.util.Log
 import com.arslan.shizuwall.ladb.LadbManager
 import kotlinx.coroutines.Dispatchers
@@ -8,8 +9,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.io.FileOutputStream
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.util.UUID
@@ -52,10 +51,6 @@ class PersistentDaemonManager(private val context: Context) {
             val assets = context.assets.list("") ?: emptyArray()
             Log.d(TAG, "Available assets: ${assets.joinToString()}")
             
-            onProgress("Copying assets...")
-            val scriptPath = copyAssetToCache("daemon.sh")
-            val dexPath = copyAssetToCache("daemon.bin", "daemon.dex")
-
             onProgress("Connecting to LADB...")
             val ladb = LadbManager.getInstance(context)
             if (!ladb.connect()) {
@@ -63,23 +58,21 @@ class PersistentDaemonManager(private val context: Context) {
                 return@withContext false
             }
 
-            val tokenFile = File(context.externalCacheDir ?: context.cacheDir, "token")
-            FileOutputStream(tokenFile).use { it.write(regenerateToken().toByteArray()) }
-
             onProgress("Stopping existing daemon...")
             ladb.execShell("pkill -9 -f 'com.arslan.shizuwall.daemon.[S]ystemDaemon' 2>/dev/null || true")
             delay(500)
 
             onProgress("Moving files to /data/local/tmp/...")
-            val steps = listOf(
-                "cat $dexPath > /data/local/tmp/daemon.dex",
-                "cat $scriptPath > /data/local/tmp/daemon.sh",
-                "cat ${tokenFile.absolutePath} > /data/local/tmp/shizuwall.token",
-                "chmod 700 /data/local/tmp/daemon.sh /data/local/tmp/daemon.dex",
-                "chmod 600 /data/local/tmp/shizuwall.token"
+            val files = mapOf(
+                "daemon.dex" to context.assets.open("daemon.bin").use { it.readBytes() },
+                "daemon.sh" to context.assets.open("daemon.sh").use { it.readBytes() },
+                "shizuwall.token" to regenerateToken().toByteArray()
             )
-            val failed = steps.firstNotNullOfOrNull { cmd -> ladb.execShell(cmd).takeIf { it.exitCode != 0 }?.let { "$cmd: ${it.stderr}" } }
-            tokenFile.delete()
+            val failed = files.entries.firstNotNullOfOrNull { (name, bytes) ->
+                val path = "/data/local/tmp/$name"
+                val result = ladb.execShell("umask 077; echo '${Base64.encodeToString(bytes, Base64.NO_WRAP)}' | base64 -d > $path && chmod 700 $path && echo OK")
+                if (result.stdout.trim() == "OK") null else "$name: ${result.stdout}${result.stderr}"
+            }
             if (failed != null) {
                 onProgress("Failed: $failed")
                 return@withContext false
@@ -201,18 +194,5 @@ class PersistentDaemonManager(private val context: Context) {
         val result = ladb.execShell("tail -$maxLines /data/local/tmp/daemon.log 2>/dev/null")
         val logs = result.stdout.ifBlank { result.stderr }.trim()
         return@withContext logs.ifBlank { null }
-    }
-
-    private fun copyAssetToCache(assetName: String, targetName: String = assetName): String {
-        val cacheDir = context.externalCacheDir ?: context.cacheDir
-        val outFile = File(cacheDir, targetName)
-        context.assets.open(assetName).use { input ->
-            FileOutputStream(outFile).use { output ->
-                input.copyTo(output)
-            }
-        }
-        outFile.setReadable(true, false)
-        outFile.setExecutable(true, false)
-        return outFile.absolutePath
     }
 }

@@ -38,6 +38,7 @@ private const val A_AUTH = 0x48545541
 private val AUTH_PADDING = byteArrayOf(0x00, 0x01) + ByteArray(218) { -1 } +
     byteArrayOf(0x00, 0x30, 0x21, 0x30, 0x09, 0x06, 0x05, 0x2b, 0x0e, 0x03, 0x02, 0x1a, 0x05, 0x00, 0x04, 0x14)
 private const val A_VERSION = 0x01000000
+private const val MAX_PAYLOAD = 1 shl 20
 private const val DEVICE_NAME = "ShizuWall"
 
 class AdbConnection(
@@ -54,7 +55,7 @@ class AdbConnection(
 
     fun connect(timeoutMs: Int) {
         socket.soTimeout = timeoutMs
-        write(A_CNXN, A_VERSION, 4096, "host::\u0000".toByteArray())
+        write(A_CNXN, A_VERSION, MAX_PAYLOAD, "host::\u0000".toByteArray())
         var signed = false
         var tls = false
         while (true) {
@@ -106,7 +107,7 @@ class AdbConnection(
     private fun read(): Msg {
         val input = DataInputStream(socket.getInputStream())
         val h = ByteBuffer.wrap(ByteArray(24).also(input::readFully)).order(ByteOrder.LITTLE_ENDIAN)
-        val msg = Msg(h.int, h.int, h.int, ByteArray(h.int.also { if (it !in 0..(1 shl 20)) throw IOException("Bad payload $it") }))
+        val msg = Msg(h.int, h.int, h.int, ByteArray(h.int.also { if (it !in 0..MAX_PAYLOAD) throw IOException("Bad payload $it") }))
         input.readFully(msg.data)
         return msg
     }
