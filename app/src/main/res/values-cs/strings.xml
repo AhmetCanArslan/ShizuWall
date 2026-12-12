@@ -148,7 +148,7 @@
     <string name="app_monitor_whitelist_dependency">V režimu whitelist je to právě tato služba, která blokuje i nově nainstalované aplikace. Pokud jsou oznámení o nových aplikacích, automatické blokování nových aplikací i oznámení o stavu firewallu vypnutá, služba se zastaví a nové aplikace zůstanou povolené, dokud firewall nevypnete a znovu nezapnete nebo dokud automatizační aplikace nenahlásí instalaci broadcastem shizuwall.APP_INSTALLED.</string>
     <string name="auto_firewall_new_apps">Automaticky blokovat nové aplikace</string>
     <string name="auto_firewall_new_apps_description">Automaticky blokovat nově nainstalované aplikace (kromě režimu whitelist)</string>
-    <string name="new_app_monitor_main_profile_only">Detekce nových aplikací pokrývá pouze hlavní profil a vyžaduje službu sledování na pozadí, která běží, dokud je tato volba zapnutá. Instalace v pracovním profilu, klonovaném nebo soukromém prostoru lze přesto nahlásit broadcastem shizuwall.APP_INSTALLED.</string>
+    <string name="new_app_monitor_main_profile_only">Detekce nových aplikací pokrývá hlavní profil, a pokud se zobrazují aplikace z jiných profilů, i pracovní profil, a vyžaduje službu sledování na pozadí, která běží, dokud je tato volba zapnutá. Instalace v klonovaném nebo soukromém prostoru lze přesto nahlásit broadcastem shizuwall.APP_INSTALLED.</string>
     <string name="firewall_status_notification">Oznámení o stavu firewallu</string>
     <string name="firewall_status_notification_description">Zobrazit trvalé oznámení s aktuálním stavem firewallu</string>
     <string name="firewall_status_notification_enabled_title">Firewall zapnut</string>

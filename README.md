@@ -121,7 +121,7 @@ With `apps`, the selection in the app follows: `state true` selects the apps and
 
 ### New app: `shizuwall.APP_INSTALLED`
 
-Reports a newly installed app, so the new-app policy and notification apply to it as if ShizuWall had detected the install itself. ShizuWall only sees installs in its own profile, so this is how to cover the others.
+Reports a newly installed app, so the new-app policy and notification apply to it as if ShizuWall had detected the install itself. With *Show apps in other profiles* on, ShizuWall also sees installs in profiles that Android exposes to it, such as a work profile (in VPN mode, only if the helper is installed there). Use this broadcast for the others.
 
 ```bash
 adb shell am broadcast -a shizuwall.APP_INSTALLED -n com.arslan.shizuwall/.receivers.AppInstalledReceiver --es apps "com.example.newapp"

@@ -3,20 +3,28 @@ package com.arslan.shizuwall.services
 import android.Manifest
 import android.app.*
 import android.content.*
+import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.Process
+import android.os.UserHandle
 import androidx.core.app.NotificationCompat
 import com.arslan.shizuwall.FirewallMode
 import com.arslan.shizuwall.R
+import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.profiles.ProfilesStore
+import com.arslan.shizuwall.receivers.HelperReceiver
 import com.arslan.shizuwall.receivers.NotificationActionReceiver
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.utils.AppKey
 import com.arslan.shizuwall.utils.FirewallUtils
 import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.utils.UiUtils
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class AppMonitorService : Service() {
 
@@ -141,6 +149,26 @@ class AppMonitorService : Service() {
         }
     }
 
+    private val profileCallback = object : LauncherApps.Callback() {
+        override fun onPackageAdded(packageName: String, user: UserHandle) {
+            val key = AppKey.of(user.hashCode(), packageName)
+            val context = applicationContext
+            val ignored = user == Process.myUserHandle() || packageName == context.packageName || !MultiUserApps.isEnabled(context) ||
+                (WorkingMode.of(context) == WorkingMode.VPN && !HelperReceiver.covers(prefs, key))
+            if (ignored) return
+            CoroutineScope(Dispatchers.IO).launch {
+                MultiUserApps.invalidate()
+                MultiUserApps.snapshot(context)
+                showNewAppNotification(context, key)
+            }
+        }
+
+        override fun onPackageRemoved(packageName: String, user: UserHandle) = Unit
+        override fun onPackageChanged(packageName: String, user: UserHandle) = Unit
+        override fun onPackagesAvailable(packageNames: Array<String>, user: UserHandle, replacing: Boolean) = Unit
+        override fun onPackagesUnavailable(packageNames: Array<String>, user: UserHandle, replacing: Boolean) = Unit
+    }
+
     override fun onCreate() {
         super.onCreate()
         prefs = getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
@@ -155,10 +183,12 @@ class AppMonitorService : Service() {
             addDataScheme("package")
         }
         registerReceiver(packageReceiver, filter)
+        getSystemService(LauncherApps::class.java).registerCallback(profileCallback)
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
     }
 
     override fun onDestroy() {
+        getSystemService(LauncherApps::class.java).unregisterCallback(profileCallback)
         try {
             unregisterReceiver(packageReceiver)
         } catch (_: Exception) {

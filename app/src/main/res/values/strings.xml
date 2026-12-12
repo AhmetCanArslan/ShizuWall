@@ -149,7 +149,7 @@
     <string name="app_monitor_whitelist_dependency">In Whitelist mode this service is also what blocks newly installed apps. If new-app notifications, auto-firewall for new apps and the firewall status notification are all off, the service stops and new apps stay allowed until the firewall is turned off and on again, or until an automation app reports the install with the shizuwall.APP_INSTALLED broadcast.</string>
     <string name="auto_firewall_new_apps">Auto-Firewall New Apps</string>
     <string name="auto_firewall_new_apps_description">Automatically block newly installed apps (except in Whitelist mode)</string>
-    <string name="new_app_monitor_main_profile_only">New app detection covers the main profile only and needs the background app monitor service, which stays running while this option is on. Installs in a work profile, clone space or private space can still be reported with the shizuwall.APP_INSTALLED broadcast.</string>
+    <string name="new_app_monitor_main_profile_only">New app detection covers the main profile, plus the work profile if apps in other profiles are shown, and needs the background app monitor service, which stays running while this option is on. Installs in a clone space or private space can still be reported with the shizuwall.APP_INSTALLED broadcast.</string>
     <string name="firewall_status_notification">Firewall Status Notification</string>
     <string name="firewall_status_notification_description">Show a permanent notification with the current firewall status</string>
     <string name="firewall_status_notification_enabled_title">Firewall enabled</string>
