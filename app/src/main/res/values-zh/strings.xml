@@ -486,7 +486,7 @@
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall 需要 VPN 权限才能拦截应用。如果其他 VPN 已设为\"始终开启\"，请先将其关闭。</string>
     <string name="vpn_mode_info">VPN 模式仅在其他配置文件中安装助手后才会阻止其中的应用,安装需要一次 Shizuku、LADB 或 root。智能前台、专注追踪和混合模式不可用。不支持安全文件夹:请在其中单独安装 ShizuWall 并使用 Shizuku 模式。</string>
-    <string name="vpn_other_profiles_unsupported">VPN 模式下无法拦截其他配置文件中的应用。</string>
+    <string name="vpn_other_profiles_unsupported">VPN 模式下，没有助手就无法拦截其他配置文件中的应用。</string>
     <string name="vpn_mode_unavailable">VPN 模式下不可用</string>
     <string name="backend_banner_action">去设置</string>
     <string name="app_unsupported_system_uid">此应用使用系统 UID(小于 10000)运行。Android 会让系统 UID 不受按应用防火墙规则约束,因此无法阻止它。</string>

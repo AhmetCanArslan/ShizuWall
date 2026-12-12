@@ -487,7 +487,7 @@
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">O ShizuWall precisa da permissão de VPN antes de bloquear qualquer app. Se outra VPN estiver definida como \"VPN sempre ativa\", desative-a primeiro.</string>
     <string name="vpn_mode_info">O modo VPN bloqueia apps de outros perfis somente após instalar o auxiliar neles, o que exige Shizuku, LADB ou root uma vez. Primeiro plano inteligente, Focus Tracker e Híbrido não estão disponíveis. A Pasta Segura não é suportada: instale o ShizuWall nela separadamente e use o modo Shizuku.</string>
-    <string name="vpn_other_profiles_unsupported">Apps de outros perfis não podem ser bloqueados no modo VPN.</string>
+    <string name="vpn_other_profiles_unsupported">Apps de outros perfis não podem ser bloqueados no modo VPN sem o auxiliar.</string>
     <string name="vpn_mode_unavailable">Indisponível no modo VPN</string>
     <string name="backend_banner_action">Configurar</string>
     <string name="app_unsupported_system_uid">Este app roda com um UID de sistema (abaixo de 10000). O Android isenta UIDs de sistema das regras de firewall por app, então ele não pode ser bloqueado.</string>

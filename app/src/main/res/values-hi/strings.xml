@@ -488,7 +488,7 @@
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">किसी भी ऐप को ब्लॉक करने से पहले ShizuWall को VPN अनुमति चाहिए। अगर कोई दूसरा VPN \"हमेशा चालू\" पर सेट है, तो पहले उसे बंद करें।</string>
     <string name="vpn_mode_info">VPN मोड दूसरी प्रोफ़ाइलों के ऐप्स को तभी ब्लॉक करता है जब वहाँ हेल्पर इंस्टॉल हो, जिसके लिए एक बार Shizuku, LADB या root चाहिए। स्मार्ट फ़ोरग्राउंड, फ़ोकस ट्रैकर और हाइब्रिड उपलब्ध नहीं हैं। Secure Folder समर्थित नहीं है: वहाँ ShizuWall अलग से इंस्टॉल करें और Shizuku मोड का उपयोग करें।</string>
-    <string name="vpn_other_profiles_unsupported">VPN मोड में दूसरी प्रोफ़ाइल के ऐप्स ब्लॉक नहीं किए जा सकते।</string>
+    <string name="vpn_other_profiles_unsupported">VPN मोड में हेल्पर के बिना दूसरी प्रोफ़ाइल के ऐप्स ब्लॉक नहीं किए जा सकते।</string>
     <string name="vpn_mode_unavailable">VPN मोड में उपलब्ध नहीं</string>
     <string name="backend_banner_action">सेटअप करें</string>
     <string name="app_unsupported_system_uid">यह ऐप सिस्टम UID (10000 से कम) पर चलता है। Android सिस्टम UID को प्रति-ऐप फ़ायरवॉल नियमों से छूट देता है, इसलिए इसे ब्लॉक नहीं किया जा सकता।</string>

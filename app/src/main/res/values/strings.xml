@@ -489,7 +489,7 @@
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall needs VPN permission before it can block any app. If another VPN is set to Always-on, turn that off first.</string>
     <string name="vpn_mode_info">VPN mode blocks apps in other profiles only after the helper is installed there, which needs Shizuku, LADB or root once. Smart Foreground, Focus Tracker and Hybrid are unavailable. Secure Folder is not supported: install ShizuWall there separately and use Shizuku mode.</string>
-    <string name="vpn_other_profiles_unsupported">Apps in other profiles can\'t be blocked in VPN mode.</string>
+    <string name="vpn_other_profiles_unsupported">Apps in other profiles can\'t be blocked in VPN mode without the helper.</string>
     <string name="vpn_mode_unavailable">Not available in VPN mode</string>
     <string name="backend_banner_action">Set up</string>
     <string name="app_unsupported_system_uid">This app runs under a system UID (below 10000). Android exempts system UIDs from per-app firewall rules, so it cannot be blocked.</string>

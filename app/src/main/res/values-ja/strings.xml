@@ -489,7 +489,7 @@
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">アプリをブロックするには VPN の許可が必要です。別の VPN が「常時接続」に設定されている場合は、先にオフにしてください。</string>
     <string name="vpn_mode_info">VPN モードは、ヘルパーをインストールした後にのみ他のプロファイルのアプリをブロックします。インストールには一度だけ Shizuku、LADB または root が必要です。スマートフォアグラウンド、フォーカストラッカー、ハイブリッドは使用できません。セキュリティフォルダには対応していません。そこに ShizuWall を個別にインストールして Shizuku モードを使用してください。</string>
-    <string name="vpn_other_profiles_unsupported">VPN モードでは他のプロファイルのアプリをブロックできません。</string>
+    <string name="vpn_other_profiles_unsupported">VPN モードでは、ヘルパーなしで他のプロファイルのアプリをブロックできません。</string>
     <string name="vpn_mode_unavailable">VPN モードでは使用できません</string>
     <string name="backend_banner_action">設定する</string>
     <string name="app_unsupported_system_uid">このアプリはシステム UID(10000 未満)で動作しています。Android はシステム UID をアプリ単位のファイアウォールルールの対象外としているため、ブロックできません。</string>

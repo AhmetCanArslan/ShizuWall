@@ -493,7 +493,7 @@
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">يحتاج ShizuWall إلى إذن VPN قبل أن يتمكن من حظر أي تطبيق. إذا كان هناك VPN آخر مضبوطًا على «دائم التشغيل»، أوقف ذلك أولًا.</string>
     <string name="vpn_mode_info">يحظر وضع VPN تطبيقات الملفات الشخصية الأخرى فقط بعد تثبيت المساعد فيها، وهذا يتطلب Shizuku أو LADB أو root مرة واحدة. المقدمة الذكية ومتتبع التركيز والهجين غير متاحة. المجلد الآمن غير مدعوم: ثبّت ShizuWall فيه بشكل منفصل واستخدم وضع Shizuku.</string>
-    <string name="vpn_other_profiles_unsupported">لا يمكن حظر تطبيقات الملفات الشخصية الأخرى في وضع VPN.</string>
+    <string name="vpn_other_profiles_unsupported">لا يمكن حظر تطبيقات الملفات الشخصية الأخرى في وضع VPN بدون المساعد.</string>
     <string name="vpn_mode_unavailable">غير متاح في وضع VPN</string>
     <string name="backend_banner_action">إعداد</string>
     <string name="app_unsupported_system_uid">يعمل هذا التطبيق بمعرّف UID للنظام (أقل من 10000). يستثني Android معرّفات UID للنظام من قواعد جدار الحماية لكل تطبيق، لذلك لا يمكن حظره.</string>

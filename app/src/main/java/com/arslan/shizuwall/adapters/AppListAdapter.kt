@@ -328,13 +328,14 @@ class AppListAdapter(
                 return
             }
 
-            appSwitch.isEnabled = false
             appSwitch.setOnLongClickListener(null)
             appSwitch.alpha = 0.4f
             modeDropdownText.setOnClickListener(null)
 
             val explainUnsupported = selectionEnabled && !blockable
             itemView.isClickable = explainUnsupported
+            appSwitch.isEnabled = explainUnsupported
+            appSwitch.setOnClickListener { itemView.performClick() }
             if (explainUnsupported) {
                 itemView.setOnClickListener {
                     val message = when {
