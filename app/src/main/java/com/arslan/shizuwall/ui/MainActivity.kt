@@ -2218,23 +2218,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun reconcileActiveProfile() {
-        val activeId = com.arslan.shizuwall.profiles.ProfilesStore.activeProfileId(this) ?: return
-        val profile = com.arslan.shizuwall.profiles.ProfilesStore.getById(this, activeId)
-        if (profile == null) {
-            com.arslan.shizuwall.profiles.ProfilesStore.setActiveProfileId(this, null)
-            updateProfileButtonIcon()
-            com.arslan.shizuwall.utils.FirewallUtils.notifyProfileSurfaces(this)
-            return
-        }
-        val matches = com.arslan.shizuwall.profiles.ProfilesStore.matches(
-            profile,
-            com.arslan.shizuwall.profiles.ProfilesStore.captureCurrent(this)
-        )
-        if (!matches) {
-            com.arslan.shizuwall.profiles.ProfilesStore.setActiveProfileId(this, null)
-            updateProfileButtonIcon()
-            com.arslan.shizuwall.utils.FirewallUtils.notifyProfileSurfaces(this)
-        }
+        if (com.arslan.shizuwall.profiles.ProfilesStore.reconcileActive(this)) updateProfileButtonIcon()
     }
 
     private fun loadSelectedApps(): Set<String> {

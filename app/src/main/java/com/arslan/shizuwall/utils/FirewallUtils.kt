@@ -15,6 +15,7 @@ import com.arslan.shizuwall.firewall.FirewallTargets
 import com.arslan.shizuwall.firewall.PerUidFirewall
 import com.arslan.shizuwall.ladb.LadbLogStore
 import com.arslan.shizuwall.profiles.ProfileTileSlots
+import com.arslan.shizuwall.profiles.ProfilesStore
 import com.arslan.shizuwall.receivers.FirewallControlReceiver
 import com.arslan.shizuwall.receivers.HelperReceiver
 import com.arslan.shizuwall.receivers.ScreenLockModeReceiver
@@ -173,10 +174,7 @@ object FirewallUtils {
         block: Boolean,
         syncSelection: Boolean = false
     ): Boolean = withContext(Dispatchers.IO) {
-        val vpn = WorkingMode.of(context) == WorkingMode.VPN
-        val candidates = keys.map { AppKey.normalize(it) }.flatMap { sharedUidKeys(context, it) }.distinct()
-            .filterNot { isSelfOrBackend(context, it) || (vpn && AppKey.isSecondary(it) && !HelperReceiver.covers(prefs, it)) }
-        val targets = if (block) candidates.filter { PerUidFirewall.isBlockableKey(context, it) } else candidates
+        val targets = deltaTargets(context, prefs, keys, block)
         if (targets.isEmpty()) return@withContext false
         val toApply = if (block && syncSelection) modeAdapted(context, prefs, targets) else targets
         stateLock.withLock {
@@ -188,6 +186,7 @@ object FirewallUtils {
             logFailures(context, toApply, results)
             val applied = toApply.filterIndexed { index, _ -> results[index].isEffectivelySuccess }
             writeSets(prefs, applied, targets - (toApply - applied.toSet()).toSet(), block, syncSelection)
+            if (syncSelection) ProfilesStore.reconcileActive(context)
             if (block && syncSelection && !loadFirewallEnabled(prefs)) {
                 saveFirewallEnabled(context, prefs, true)
             }
@@ -196,6 +195,34 @@ object FirewallUtils {
             }
             applied.size == toApply.size
         }
+    }
+
+    private fun deltaTargets(context: Context, prefs: SharedPreferences, keys: List<String>, block: Boolean): List<String> {
+        val vpn = WorkingMode.of(context) == WorkingMode.VPN
+        val candidates = keys.map { AppKey.normalize(it) }.flatMap { sharedUidKeys(context, it) }.distinct()
+            .filterNot { isSelfOrBackend(context, it) || (vpn && AppKey.isSecondary(it) && !HelperReceiver.covers(prefs, it)) }
+        return if (block) candidates.filter { PerUidFirewall.isBlockableKey(context, it) } else candidates
+    }
+
+    fun isBlockListed(prefs: SharedPreferences, key: String): Boolean =
+        (key in prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty()) != (firewallMode(prefs) == FirewallMode.WHITELIST)
+
+    suspend fun toggleApp(context: Context, prefs: SharedPreferences, key: String) {
+        val block = !isBlockListed(prefs, key)
+        val enabled = stateLock.withLock {
+            loadFirewallEnabled(prefs).also { on ->
+                if (!on) prefs.edit().putSelection(prefs, deltaTargets(context, prefs, listOf(key), block), block).apply()
+            }
+        }
+        if (!enabled) {
+            ProfilesStore.reconcileActive(context)
+            return
+        }
+        context.sendBroadcast(Intent(context, FirewallControlReceiver::class.java).apply {
+            action = MainActivity.ACTION_FIREWALL_CONTROL
+            putExtra(MainActivity.EXTRA_FIREWALL_ENABLED, block)
+            putExtra(MainActivity.EXTRA_PACKAGES_CSV, key)
+        })
     }
 
     suspend fun setBlockScope(context: Context, prefs: SharedPreferences, key: String, scope: String?): Boolean = withContext(Dispatchers.IO) {
@@ -234,17 +261,14 @@ object FirewallUtils {
             .putStringSet(MainActivity.KEY_ACTIVE_PACKAGES, active)
             .putLong(MainActivity.KEY_FIREWALL_SAVED_ELAPSED, SystemClock.elapsedRealtime())
             .putLong(MainActivity.KEY_FIREWALL_UPDATE_TS, System.currentTimeMillis())
-        if (syncSelection) {
-            val selected = (prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()) ?: emptySet()).toMutableSet()
-            if (block != (firewallMode(prefs) == FirewallMode.WHITELIST)) {
-                selected.addAll(selection)
-            } else {
-                selected.removeAll(selection.toSet())
-            }
-            edit.putStringSet(MainActivity.KEY_SELECTED_APPS, selected)
-                .putInt(MainActivity.KEY_SELECTED_COUNT, selected.size)
-        }
+        if (syncSelection) edit.putSelection(prefs, selection, block)
         edit.apply()
+    }
+
+    private fun SharedPreferences.Editor.putSelection(prefs: SharedPreferences, keys: List<String>, block: Boolean): SharedPreferences.Editor {
+        val selected = prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty()
+        val next = if (block != (firewallMode(prefs) == FirewallMode.WHITELIST)) selected + keys else selected - keys.toSet()
+        return putStringSet(MainActivity.KEY_SELECTED_APPS, next).putInt(MainActivity.KEY_SELECTED_COUNT, next.size)
     }
 
     private suspend fun enable(context: Context, prefs: SharedPreferences, targets: EnableTargets): Boolean = withContext(Dispatchers.IO) {

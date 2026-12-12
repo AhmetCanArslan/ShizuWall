@@ -455,6 +455,8 @@
     <string name="widget_firewall_description">Tocca per attivare o disattivare il firewall.</string>
     <string name="widget_profile_label">Profili</string>
     <string name="widget_profile_description">Tocca per attivare un profilo salvato.</string>
+    <string name="widget_app_label">Singola app</string>
+    <string name="widget_app_description">Tocca per bloccare o consentire una singola app.</string>
     <string name="widget_config_profile">Profilo</string>
     <string name="widget_config_appearance">Aspetto</string>
     <string name="widget_config_add">Aggiungi widget</string>

@@ -113,6 +113,14 @@ object ProfilesStore {
     fun activeProfile(context: Context): Profile? =
         activeProfileId(context)?.let { getById(context, it) }
 
+    fun reconcileActive(context: Context): Boolean {
+        val id = activeProfileId(context) ?: return false
+        if (getById(context, id)?.let { matches(it, captureCurrent(context)) } == true) return false
+        setActiveProfileId(context, null)
+        FirewallUtils.notifyProfileSurfaces(context)
+        return true
+    }
+
     fun setIcon(context: Context, id: String, iconKey: String) {
         getById(context, id)?.let { update(context, it.copy(icon = iconKey)) }
     }

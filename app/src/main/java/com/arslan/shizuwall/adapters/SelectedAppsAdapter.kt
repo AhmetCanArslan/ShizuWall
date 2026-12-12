@@ -12,7 +12,8 @@ import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.utils.UiUtils
 
 class SelectedAppsAdapter(
-    private val appList: List<AppInfo>
+    private val appList: List<AppInfo>,
+    private val onClick: ((AppInfo) -> Unit)? = null
 ) : RecyclerView.Adapter<SelectedAppsAdapter.ViewHolder>() {
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -23,6 +24,7 @@ class SelectedAppsAdapter(
         fun bind(appInfo: AppInfo) {
             UiUtils.loadAppIcon(appIcon, appInfo.packageName, appInfo.userId)
             appName.text = appInfo.appName
+            onClick?.let { click -> itemView.setOnClickListener { click(appInfo) } }
 
             if (appInfo.userId != 0) {
                 profileBadge.visibility = View.VISIBLE

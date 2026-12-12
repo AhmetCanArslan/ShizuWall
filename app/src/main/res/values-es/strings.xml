@@ -456,6 +456,8 @@
     <string name="widget_firewall_description">Toca para activar o desactivar el cortafuegos.</string>
     <string name="widget_profile_label">Perfiles</string>
     <string name="widget_profile_description">Toca para activar un perfil guardado.</string>
+    <string name="widget_app_label">Una aplicación</string>
+    <string name="widget_app_description">Toca para bloquear o permitir una aplicación.</string>
     <string name="widget_config_profile">Perfil</string>
     <string name="widget_config_appearance">Apariencia</string>
     <string name="widget_config_add">Añadir widget</string>

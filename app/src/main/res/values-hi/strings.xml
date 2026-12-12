@@ -455,6 +455,8 @@
     <string name="widget_firewall_description">फ़ायरवॉल चालू या बंद करने के लिए टैप करें।</string>
     <string name="widget_profile_label">प्रोफ़ाइल</string>
     <string name="widget_profile_description">सहेजी गई प्रोफ़ाइल सक्रिय करने के लिए टैप करें।</string>
+    <string name="widget_app_label">एक ऐप</string>
+    <string name="widget_app_description">किसी एक ऐप को ब्लॉक करने या अनुमति देने के लिए टैप करें।</string>
     <string name="widget_config_profile">प्रोफ़ाइल</string>
     <string name="widget_config_appearance">दिखावट</string>
     <string name="widget_config_add">विजेट जोड़ें</string>

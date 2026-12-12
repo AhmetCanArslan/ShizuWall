@@ -454,6 +454,8 @@
     <string name="widget_firewall_description">Tippe, um die Firewall ein- oder auszuschalten.</string>
     <string name="widget_profile_label">Profile</string>
     <string name="widget_profile_description">Tippe, um ein gespeichertes Profil zu aktivieren.</string>
+    <string name="widget_app_label">Einzelne App</string>
+    <string name="widget_app_description">Tippe, um eine App zu blockieren oder zuzulassen.</string>
     <string name="widget_config_profile">Profil</string>
     <string name="widget_config_appearance">Darstellung</string>
     <string name="widget_config_add">Widget hinzufügen</string>

@@ -460,6 +460,8 @@
     <string name="widget_firewall_description">اضغط لتشغيل الجدار الناري أو إيقافه.</string>
     <string name="widget_profile_label">الملفات الشخصية</string>
     <string name="widget_profile_description">اضغط لتفعيل ملف شخصي محفوظ.</string>
+    <string name="widget_app_label">تطبيق واحد</string>
+    <string name="widget_app_description">اضغط لحظر تطبيق واحد أو السماح به.</string>
     <string name="widget_config_profile">الملف الشخصي</string>
     <string name="widget_config_appearance">المظهر</string>
     <string name="widget_config_add">إضافة أداة</string>

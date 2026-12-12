@@ -6,6 +6,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.Settings
@@ -19,6 +20,7 @@ import com.arslan.shizuwall.shizuku.ShizukuShellExecutor
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.utils.FirewallUtils
 import com.arslan.shizuwall.vpn.FirewallVpnService
+import com.arslan.shizuwall.widgets.AppToggleWidgetProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,6 +31,12 @@ class ShizuWallApp : Application() {
 
     @Volatile private var startedActivities = 0
 
+    private val appWidgetListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        when (key) {
+            MainActivity.KEY_SELECTED_APPS, MainActivity.KEY_FIREWALL_ENABLED, MainActivity.KEY_FIREWALL_MODE -> AppToggleWidgetProvider.refreshAll(this)
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         AppCompatDelegate.setDefaultNightMode(getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE).getInt(MainActivity.KEY_NIGHT_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM))
@@ -37,6 +45,7 @@ class ShizuWallApp : Application() {
             if (FirewallUtils.loadFirewallEnabled(prefs) && SystemClock.elapsedRealtime() < prefs.getLong(MainActivity.KEY_FIREWALL_SAVED_ELAPSED, 0L)) VpnService.prepare(this)
             FirewallVpnService.apply(this, FirewallUtils.loadFirewallEnabled(prefs)) {}
         }
+        getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(appWidgetListener)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) { startedActivities++ }
             override fun onActivityStopped(activity: Activity) { startedActivities-- }

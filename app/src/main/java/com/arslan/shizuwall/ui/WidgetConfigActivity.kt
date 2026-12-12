@@ -14,10 +14,22 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.arslan.shizuwall.R
+import com.arslan.shizuwall.adapters.SelectedAppsAdapter
+import com.arslan.shizuwall.model.AppInfo
 import com.arslan.shizuwall.model.Profile
 import com.arslan.shizuwall.profiles.ProfileIcons
 import com.arslan.shizuwall.profiles.ProfilesStore
+import com.arslan.shizuwall.utils.AppKey
+import com.arslan.shizuwall.utils.CrossUserAppInfo
+import com.arslan.shizuwall.utils.FirewallUtils
+import com.arslan.shizuwall.utils.MultiUserApps
+import com.arslan.shizuwall.utils.UiUtils
+import com.arslan.shizuwall.utils.WhitelistFilter
+import com.arslan.shizuwall.widgets.AppToggleWidgetProvider
 import com.arslan.shizuwall.widgets.FirewallWidgetProvider
 import com.arslan.shizuwall.widgets.ProfileWidgetProvider
 import com.arslan.shizuwall.widgets.WidgetTheme
@@ -27,7 +39,9 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.arslan.shizuwall.utils.FirewallUtils
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 abstract class WidgetConfigActivity : BaseActivity() {
 
@@ -39,7 +53,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
     protected var appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
         private set
 
-    private lateinit var previewContainer: FrameLayout
+    protected lateinit var previewContainer: FrameLayout
     private lateinit var themeChips: ChipGroup
     private lateinit var profileList: LinearLayout
 
@@ -164,7 +178,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
         }
     }
 
-    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+    protected fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     private fun buildThemeChips() {
         WidgetTheme.entries.forEach { theme ->
@@ -181,7 +195,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
         }
     }
 
-    private fun renderPreview() {
+    protected open fun renderPreview() {
         previewContainer.removeAllViews()
         val view = LayoutInflater.from(this).inflate(previewLayoutRes, previewContainer, false)
         view.layoutParams = FrameLayout.LayoutParams(
@@ -250,5 +264,73 @@ class FirewallWidgetConfigActivity : WidgetConfigActivity() {
 
     override fun onConfirm(profile: Profile?) {
         FirewallWidgetProvider.updateAppWidget(this, AppWidgetManager.getInstance(this), appWidgetId)
+    }
+}
+
+class AppWidgetConfigActivity : WidgetConfigActivity() {
+    override val titleRes = R.string.widget_app_label
+    override val subtitleRes = R.string.widget_app_description
+    override val previewLayoutRes = R.layout.widget_app
+
+    private var selectedApp: AppInfo? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (isFinishing) return
+        findViewById<MaterialButton>(R.id.widgetConfigConfirm).isEnabled = false
+        lifecycleScope.launch { showPicker(withContext(Dispatchers.IO) { loadApps() }) }
+    }
+
+    private fun loadApps(): List<AppInfo> {
+        val showSystem = getSharedPreferences(MainActivity.PREF_NAME, MODE_PRIVATE)
+            .getBoolean(MainActivity.KEY_SHOW_SYSTEM_APPS, false)
+        val showProfiles = MultiUserApps.isEnabled(this)
+        return WhitelistFilter.compute(this, emptyList(), showSystem).toBlock
+            .filter { showProfiles || !AppKey.isSecondary(it) }
+            .map {
+                val pkg = AppKey.packageOf(it)
+                val userId = AppKey.userIdOf(it)
+                AppInfo(CrossUserAppInfo.label(this, pkg, userId) ?: pkg, pkg, userId = userId)
+            }
+            .sortedBy { it.appName.lowercase() }
+    }
+
+    private fun showPicker(apps: List<AppInfo>) {
+        val list = RecyclerView(this).apply {
+            layoutManager = LinearLayoutManager(context)
+            setPadding(dp(16), 0, dp(16), 0)
+        }
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(titleRes)
+            .setView(list)
+            .setNegativeButton(R.string.cancel) { _, _ -> finish() }
+            .setOnCancelListener { finish() }
+            .show()
+        list.adapter = SelectedAppsAdapter(apps) {
+            selectedApp = it
+            findViewById<MaterialButton>(R.id.widgetConfigConfirm).isEnabled = true
+            renderPreview()
+            dialog.dismiss()
+        }
+    }
+
+    override fun renderPreview() {
+        super.renderPreview()
+        val app = selectedApp ?: return
+        previewContainer.findViewById<ImageView>(R.id.widget_profile_icon).apply {
+            clearColorFilter()
+            UiUtils.loadAppIcon(this, app.packageName, app.userId)
+        }
+        previewContainer.findViewById<ImageView>(R.id.widget_icon).setImageResource(
+            AppToggleWidgetProvider.stateIcon(
+                FirewallUtils.isBlockListed(getSharedPreferences(MainActivity.PREF_NAME, MODE_PRIVATE), app.key)
+            )
+        )
+    }
+
+    override fun onConfirm(profile: Profile?) {
+        val app = selectedApp ?: return
+        AppToggleWidgetProvider.setApp(this, appWidgetId, app.key)
+        AppToggleWidgetProvider.updateWidget(this, AppWidgetManager.getInstance(this), appWidgetId)
     }
 }
