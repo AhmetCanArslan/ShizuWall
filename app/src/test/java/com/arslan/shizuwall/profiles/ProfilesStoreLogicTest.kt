@@ -99,6 +99,22 @@ class ProfilesStoreLogicTest {
     }
 
     @Test
+    fun nextProfileAdvancesAndWraps() {
+        val profiles = listOf(home, office)
+        assertEquals(office, ProfilesStore.nextProfile(profiles, home.id))
+        assertEquals(home, ProfilesStore.nextProfile(profiles, office.id))
+        assertEquals(home, ProfilesStore.nextProfile(profiles, null))
+        assertEquals(home, ProfilesStore.nextProfile(profiles, "id-absent"))
+        assertEquals(home, ProfilesStore.nextProfile(listOf(home), home.id))
+    }
+
+    @Test
+    fun nextProfileIsNullWithoutProfiles() {
+        assertEquals(null, ProfilesStore.nextProfile(emptyList(), home.id))
+        assertEquals(null, ProfilesStore.nextProfile(emptyList(), null))
+    }
+
+    @Test
     fun scrubbedProfileStillMatchesTheScrubbedSelection() {
         val scrubbed = ProfilesStore.withoutPackages(listOf(home), setOf("com.a")).first()
         assertTrue(ProfilesStore.matches(scrubbed, config.copy(packages = setOf("10:com.b"))))

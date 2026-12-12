@@ -394,6 +394,7 @@
     <string name="profile_tile_label_3">プロファイルタイル 3</string>
     <string name="profile_tile_label_4">プロファイルタイル 4</string>
     <string name="profile_tile_label_5">プロファイルタイル 5</string>
+    <string name="profile_tile_cycle_label">プロファイルを切り替え</string>
     <string name="profile_tile_collapse_shade">タイル操作時にクイック設定を閉じる</string>
     <string name="profile_tile_unassigned">プロファイル未割当</string>
     <string name="profile_tile_no_slot">%1$d 個のプロファイル タイルはすべて使用中です</string>

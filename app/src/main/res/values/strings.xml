@@ -395,6 +395,7 @@
     <string name="profile_tile_label_3">Profile tile 3</string>
     <string name="profile_tile_label_4">Profile tile 4</string>
     <string name="profile_tile_label_5">Profile tile 5</string>
+    <string name="profile_tile_cycle_label">Cycle profile</string>
     <string name="profile_tile_collapse_shade">Close quick settings on tile press</string>
     <string name="profile_tile_unassigned">No profile assigned</string>
     <string name="profile_tile_no_slot">All %1$d profile tiles are in use</string>

@@ -392,6 +392,7 @@
     <string name="profile_tile_label_3">配置文件磁贴 3</string>
     <string name="profile_tile_label_4">配置文件磁贴 4</string>
     <string name="profile_tile_label_5">配置文件磁贴 5</string>
+    <string name="profile_tile_cycle_label">循环切换配置文件</string>
     <string name="profile_tile_collapse_shade">点按磁贴时关闭快捷设置</string>
     <string name="profile_tile_unassigned">未分配配置文件</string>
     <string name="profile_tile_no_slot">%1$d 个配置文块均已使用</string>

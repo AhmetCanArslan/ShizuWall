@@ -113,6 +113,10 @@ object ProfilesStore {
     fun activeProfile(context: Context): Profile? =
         activeProfileId(context)?.let { getById(context, it) }
 
+    internal fun nextProfile(profiles: List<Profile>, activeId: String?): Profile? =
+        if (profiles.isEmpty()) null
+        else profiles[(profiles.indexOfFirst { it.id == activeId } + 1) % profiles.size]
+
     fun reconcileActive(context: Context): Boolean {
         val id = activeProfileId(context) ?: return false
         if (getById(context, id)?.let { matches(it, captureCurrent(context)) } == true) return false

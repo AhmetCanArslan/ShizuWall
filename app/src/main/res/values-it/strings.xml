@@ -394,6 +394,7 @@
     <string name="profile_tile_label_3">Riquadro profilo 3</string>
     <string name="profile_tile_label_4">Riquadro profilo 4</string>
     <string name="profile_tile_label_5">Riquadro profilo 5</string>
+    <string name="profile_tile_cycle_label">Cambia profilo</string>
     <string name="profile_tile_collapse_shade">Chiudi le impostazioni rapide alla pressione del riquadro</string>
     <string name="profile_tile_unassigned">Nessun profilo assegnato</string>
     <string name="profile_tile_no_slot">Tutti i %1$d riquadri profilo sono in uso</string>

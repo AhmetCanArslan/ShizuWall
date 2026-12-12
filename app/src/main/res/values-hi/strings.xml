@@ -394,6 +394,7 @@
     <string name="profile_tile_label_3">प्रोफ़ाइल टाइल 3</string>
     <string name="profile_tile_label_4">प्रोफ़ाइल टाइल 4</string>
     <string name="profile_tile_label_5">प्रोफ़ाइल टाइल 5</string>
+    <string name="profile_tile_cycle_label">प्रोफ़ाइल बदलें</string>
     <string name="profile_tile_collapse_shade">टाइल दबाने पर क्विक सेटिंग्स बंद करें</string>
     <string name="profile_tile_unassigned">कोई प्रोफ़ाइल असाइन नहीं है</string>
     <string name="profile_tile_no_slot">सभी %1$d प्रोफ़ाइल टाइल उपयोग में हैं</string>

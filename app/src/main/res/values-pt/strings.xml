@@ -393,6 +393,7 @@
     <string name="profile_tile_label_3">Bloco de perfil 3</string>
     <string name="profile_tile_label_4">Bloco de perfil 4</string>
     <string name="profile_tile_label_5">Bloco de perfil 5</string>
+    <string name="profile_tile_cycle_label">Alternar perfil</string>
     <string name="profile_tile_collapse_shade">Fechar as configurações rápidas ao tocar no bloco</string>
     <string name="profile_tile_unassigned">Nenhum perfil atribuído</string>
     <string name="profile_tile_no_slot">Todos os %1$d blocos de perfil estão em uso</string>

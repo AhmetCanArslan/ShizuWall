@@ -393,6 +393,7 @@
     <string name="profile_tile_label_3">Profil-Kachel 3</string>
     <string name="profile_tile_label_4">Profil-Kachel 4</string>
     <string name="profile_tile_label_5">Profil-Kachel 5</string>
+    <string name="profile_tile_cycle_label">Profil wechseln</string>
     <string name="profile_tile_collapse_shade">Schnelleinstellungen beim Kachel-Tippen schließen</string>
     <string name="profile_tile_unassigned">Kein Profil zugewiesen</string>
     <string name="profile_tile_no_slot">Alle %1$d Profil-Kacheln sind belegt</string>

@@ -395,6 +395,7 @@
     <string name="profile_tile_label_3">Mosaico de perfil 3</string>
     <string name="profile_tile_label_4">Mosaico de perfil 4</string>
     <string name="profile_tile_label_5">Mosaico de perfil 5</string>
+    <string name="profile_tile_cycle_label">Cambiar perfil</string>
     <string name="profile_tile_collapse_shade">Cerrar los ajustes rápidos al pulsar el mosaico</string>
     <string name="profile_tile_unassigned">Sin perfil asignado</string>
     <string name="profile_tile_no_slot">Los %1$d mosaicos de perfil están en uso</string>

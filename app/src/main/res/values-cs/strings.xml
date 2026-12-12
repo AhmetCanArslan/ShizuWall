@@ -395,6 +395,7 @@
     <string name="profile_tile_label_3">Dlaždice profilu 3</string>
     <string name="profile_tile_label_4">Dlaždice profilu 4</string>
     <string name="profile_tile_label_5">Dlaždice profilu 5</string>
+    <string name="profile_tile_cycle_label">Přepnout profil</string>
     <string name="profile_tile_collapse_shade">Zavřít rychlá nastavení po klepnutí na dlaždici</string>
     <string name="profile_tile_unassigned">Žádný profil</string>
     <string name="profile_tile_no_slot">Všech %1$d dlaždic profilů je obsazeno</string>

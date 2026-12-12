@@ -397,6 +397,7 @@
     <string name="profile_tile_label_3">Плитка профиля 3</string>
     <string name="profile_tile_label_4">Плитка профиля 4</string>
     <string name="profile_tile_label_5">Плитка профиля 5</string>
+    <string name="profile_tile_cycle_label">Сменить профиль</string>
     <string name="profile_tile_collapse_shade">Закрывать быстрые настройки при нажатии плитки</string>
     <string name="profile_tile_unassigned">Профиль не назначен</string>
     <string name="profile_tile_no_slot">Все %1$d плиток профилей заняты</string>
