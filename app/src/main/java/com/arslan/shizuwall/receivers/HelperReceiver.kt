@@ -48,7 +48,11 @@ class HelperReceiver : BroadcastReceiver() {
         val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
         val keys = intent.getStringArrayExtra(MainActivity.EXTRA_PACKAGES_CSV)?.filterTo(mutableSetOf()) { it.isNotBlank() }
         if (keys == null) {
-            resultCode = if (FirewallUtils.loadFirewallEnabled(prefs)) Activity.RESULT_OK else Activity.RESULT_FIRST_USER
+            resultCode = when {
+                !prefs.getBoolean(MainActivity.KEY_HELPER, false) -> RESULT_NOT_HELPER
+                FirewallUtils.loadFirewallEnabled(prefs) -> Activity.RESULT_OK
+                else -> Activity.RESULT_FIRST_USER
+            }
             if (intent.getBooleanExtra(EXTRA_APPS, false)) setResultExtras(Bundle().apply {
                 putStringArray(EXTRA_APPS, context.packageManager.getInstalledApplications(0)
                     .filter { it.enabled && it.packageName != context.packageName }
@@ -83,6 +87,7 @@ class HelperReceiver : BroadcastReceiver() {
 
     companion object {
         private const val EXTRA_APPS = "apps"
+        private const val RESULT_NOT_HELPER = Activity.RESULT_FIRST_USER + 1
         private val sent = HashMap<Int, Set<String>>()
 
         private fun users(prefs: SharedPreferences): Set<String> =
@@ -115,6 +120,7 @@ class HelperReceiver : BroadcastReceiver() {
                         dropKeys(prefs, userId, MainActivity.KEY_ACTIVE_PACKAGES, MainActivity.KEY_SELECTED_APPS)
                         stopped = true
                     }
+                    RESULT_NOT_HELPER -> if (!restore(context, userId)) update(context, userId) {}
                     Activity.RESULT_CANCELED -> if (!installed(context, userId) && !restore(context, userId)) forget(context, prefs, userId)
                 }
             }
@@ -127,6 +133,7 @@ class HelperReceiver : BroadcastReceiver() {
             return when (send(context, userId, null).first) {
                 Activity.RESULT_OK -> R.string.helper_status_running
                 Activity.RESULT_FIRST_USER -> R.string.helper_status_idle
+                RESULT_NOT_HELPER -> R.string.helper_status_missing
                 else -> if (installed(context, userId)) R.string.helper_status_unreachable else R.string.helper_status_missing
             }
         }
@@ -197,8 +204,9 @@ class HelperReceiver : BroadcastReceiver() {
         private fun setup(userId: Int, pkg: String) = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
             " && appops write-settings && pm grant $pkg android.permission.INTERACT_ACROSS_USERS"
 
-        private suspend fun restore(context: Context, userId: Int): Boolean =
+        private suspend fun restore(context: Context, userId: Int): Boolean = withContext(Dispatchers.IO) {
             privileged(context, setup(userId, context.packageName)) != null && update(context, userId) {}
+        }
 
         private suspend fun privileged(context: Context, command: String): ShellResult? {
             suspend fun run(shell: ShellExecutor) = runCatching { shell.exec(command) }.getOrNull()?.takeIf { it.success }
