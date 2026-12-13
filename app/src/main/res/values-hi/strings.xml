@@ -143,6 +143,8 @@
     <string name="working_mode_shizuku">Shizuku</string>
     <string name="working_mode_ladb">वायरलेस डीबगिंग</string>
     <string name="working_mode_root">रूट (su)</string>
+    <string name="working_mode_locked_to_vpn">फ़ायरवॉल चालू रहते हुए VPN पर स्विच नहीं किया जा सकता। पहले फ़ायरवॉल बंद करें।</string>
+    <string name="working_mode_locked_from_vpn">VPN मोड में फ़ायरवॉल चालू रहते हुए दूसरे मोड पर स्विच नहीं किया जा सकता। पहले फ़ायरवॉल बंद करें।</string>
     <string name="root_not_found_message">रूट नहीं मिला, कृपया ShizuWall को रूट अनुमतियाँ प्रदान करें।</string>
     <string name="app_monitor_service">नए ऐप की सूचनाएँ</string>
     <string name="app_monitor_service_description">नया ऐप इंस्टॉल होने पर सूचना दिखाएँ</string>

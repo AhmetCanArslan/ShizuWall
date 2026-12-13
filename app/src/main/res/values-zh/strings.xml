@@ -328,6 +328,8 @@
     <string name="apply_root_rules_after_reboot">重启后应用防火墙规则</string>
     <string name="apply_root_rules_after_reboot_description">设备启动完成后，通过 root 重新应用上一次生效的防火墙规则</string>
     <string name="working_mode_root">Root (su)</string>
+    <string name="working_mode_locked_to_vpn">防火墙启用时无法切换到 VPN。请先关闭防火墙。</string>
+    <string name="working_mode_locked_from_vpn">VPN 模式下防火墙启用时无法切换到其他模式。请先关闭防火墙。</string>
     <string name="root_not_found_message">未找到 Root，请允许 ShizuWall 获取 Root 权限。</string>
     <string name="double_tap_or_long_press">双击可选择多个应用，长按可取消选择多个应用</string>
     <string name="ladb_daemon_restart_required_title">重启辅助服务</string>

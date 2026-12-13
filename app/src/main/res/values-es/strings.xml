@@ -330,6 +330,8 @@
     <string name="apply_root_rules_after_reboot">Aplicar reglas del firewall después del reinicio</string>
     <string name="apply_root_rules_after_reboot_description">Volver a aplicar las últimas reglas activas del firewall con root cuando termine el arranque</string>
     <string name="working_mode_root">Root (su)</string>
+    <string name="working_mode_locked_to_vpn">No se puede cambiar a VPN mientras el firewall está activado. Desactiva primero el firewall.</string>
+    <string name="working_mode_locked_from_vpn">No se puede cambiar a otro modo mientras el firewall está activado en modo VPN. Desactiva primero el firewall.</string>
     <string name="root_not_found_message">No se encontró acceso root. Permite a ShizuWall acceder a los permisos root.</string>
     <string name="double_tap_or_long_press">Doble toque para seleccionar varias aplicaciones, pulsación larga para deseleccionar varias aplicaciones</string>
     <string name="ladb_daemon_restart_required_title">Reinicia el servicio auxiliar</string>

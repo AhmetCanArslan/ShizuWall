@@ -328,6 +328,8 @@
     <string name="apply_root_rules_after_reboot">Firewall-Regeln nach dem Neustart anwenden</string>
     <string name="apply_root_rules_after_reboot_description">Die zuletzt aktiven Firewall-Regeln nach abgeschlossenem Start mit Root erneut anwenden</string>
     <string name="working_mode_root">Root (su)</string>
+    <string name="working_mode_locked_to_vpn">Bei aktivierter Firewall kann nicht zu VPN gewechselt werden. Deaktivieren Sie zuerst die Firewall.</string>
+    <string name="working_mode_locked_from_vpn">Solange die Firewall im VPN-Modus aktiv ist, kann der Modus nicht gewechselt werden. Deaktivieren Sie zuerst die Firewall.</string>
     <string name="root_not_found_message">Root wurde nicht gefunden. Bitte erlauben Sie ShizuWall den Zugriff auf Root-Berechtigungen.</string>
     <string name="double_tap_or_long_press">Doppeltippen, um mehrere Apps auszuwählen, lange drücken, um mehrere Apps abzuwählen</string>
     <string name="ladb_daemon_restart_required_title">Hilfsdienst neu starten</string>

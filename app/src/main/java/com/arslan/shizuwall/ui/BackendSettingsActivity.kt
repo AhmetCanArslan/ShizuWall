@@ -107,7 +107,10 @@ class BackendSettingsActivity : BaseActivity() {
         val locked = firewallOn && workingMode == WorkingMode.VPN
         modeRadios.forEach { (mode, id) -> findViewById<RadioButton>(id).isEnabled = !firewallOn || (!locked && mode != WorkingMode.VPN) }
         radioGroupWorkingMode.alpha = if (locked) 0.5f else 1f
-        findViewById<View>(R.id.tvWorkingModeLocked).isVisible = firewallOn
+        findViewById<TextView>(R.id.tvWorkingModeLocked).apply {
+            isVisible = firewallOn
+            setText(if (locked) R.string.working_mode_locked_from_vpn else R.string.working_mode_locked_to_vpn)
+        }
 
         updateWorkingModeDependentUi(workingMode, restoreAutoEnable = false)
     }

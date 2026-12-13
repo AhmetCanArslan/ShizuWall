@@ -330,6 +330,8 @@
     <string name="apply_root_rules_after_reboot">Применять правила брандмауэра после перезагрузки</string>
     <string name="apply_root_rules_after_reboot_description">Повторно применить последние активные правила брандмауэра с root после завершения загрузки</string>
     <string name="working_mode_root">Root (su)</string>
+    <string name="working_mode_locked_to_vpn">Нельзя переключиться на VPN, пока брандмауэр включён. Сначала отключите брандмауэр.</string>
+    <string name="working_mode_locked_from_vpn">Нельзя переключиться на другой режим, пока брандмауэр включён в режиме VPN. Сначала отключите брандмауэр.</string>
     <string name="root_not_found_message">Root не найден. Пожалуйста, разрешите ShizuWall доступ к root-правам.</string>
     <string name="double_tap_or_long_press">Дважды нажмите, чтобы выбрать несколько приложений, удерживайте, чтобы снять выделение с нескольких приложений</string>
     <string name="ladb_daemon_restart_required_title">Перезапустите вспомогательную службу</string>

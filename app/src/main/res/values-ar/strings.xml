@@ -330,6 +330,8 @@
     <string name="apply_root_rules_after_reboot">تطبيق قواعد الجدار الناري بعد إعادة التشغيل</string>
     <string name="apply_root_rules_after_reboot_description">إعادة تطبيق آخر قواعد جدار ناري كانت نشطة بعد اكتمال الإقلاع باستخدام root</string>
     <string name="working_mode_root">Root (su)</string>
+    <string name="working_mode_locked_to_vpn">لا يمكن التبديل إلى VPN أثناء تفعيل جدار الحماية. عطّل جدار الحماية أولاً.</string>
+    <string name="working_mode_locked_from_vpn">لا يمكن التبديل إلى وضع آخر أثناء تفعيل جدار الحماية في وضع VPN. عطّل جدار الحماية أولاً.</string>
     <string name="root_not_found_message">لم يتم العثور على root. يرجى السماح لتطبيق ShizuWall بالوصول إلى صلاحيات root.</string>
     <string name="double_tap_or_long_press">انقر نقراً مزدوجاً لتحديد عدة تطبيقات، واضغط مطولاً لإلغاء تحديد عدة تطبيقات</string>
     <string name="ladb_daemon_restart_required_title">أعد تشغيل الخدمة المساعدة</string>
