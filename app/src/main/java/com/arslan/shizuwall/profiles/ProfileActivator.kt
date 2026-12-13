@@ -6,6 +6,7 @@ import com.arslan.shizuwall.model.Profile
 import com.arslan.shizuwall.receivers.ProfileControlReceiver
 import com.arslan.shizuwall.shell.ShellExecutorProvider
 import com.arslan.shizuwall.ui.MainActivity
+import com.arslan.shizuwall.utils.FirewallUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -24,6 +25,16 @@ object ProfileActivator {
             addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES or Intent.FLAG_RECEIVER_FOREGROUND)
         }
         appContext.sendBroadcast(intent)
+    }
+
+    fun activateNext(context: Context) {
+        val next = ProfilesStore.nextProfile(
+            ProfilesStore.getProfiles(context),
+            ProfilesStore.activeProfileId(context)
+        ) ?: return
+        ProfilesStore.setActiveProfileId(context, next.id)
+        activateAndEnable(context, next)
+        FirewallUtils.notifyProfileSurfaces(context)
     }
 
     fun activateFromTile(context: Context, profile: Profile) {

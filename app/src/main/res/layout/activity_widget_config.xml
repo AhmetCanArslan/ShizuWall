@@ -83,6 +83,14 @@
                 app:singleSelection="true"
                 app:selectionRequired="true" />
 
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/widgetCycleCheck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/profile_tile_cycle_label"
+                android:visibility="gone" />
+
         </LinearLayout>
 
     </ScrollView>

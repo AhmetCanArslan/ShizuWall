@@ -34,6 +34,7 @@ class ProfileWidgetProvider : AppWidgetProvider() {
         when (intent.action) {
             ACTION_WIDGET_CLICK -> {
                 val appWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1)
+                if (isCycle(context, appWidgetId)) return ProfileActivator.activateNext(context)
                 val profile = profileFor(context, appWidgetId) ?: return
                 ProfileActivator.activateAndEnable(context, profile)
             }
@@ -44,6 +45,8 @@ class ProfileWidgetProvider : AppWidgetProvider() {
     companion object {
         const val ACTION_WIDGET_CLICK = "com.arslan.shizuwall.ACTION_PROFILE_WIDGET_CLICK"
 
+        const val CYCLE_ID = "cycle"
+
         private fun prefs(context: Context) =
             context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
 
@@ -53,8 +56,12 @@ class ProfileWidgetProvider : AppWidgetProvider() {
             prefs(context).edit().putString(keyFor(appWidgetId), profileId).apply()
         }
 
+        fun isCycle(context: Context, appWidgetId: Int) =
+            prefs(context).getString(keyFor(appWidgetId), null) == CYCLE_ID
+
         private fun profileFor(context: Context, appWidgetId: Int) =
-            prefs(context).getString(keyFor(appWidgetId), null)
+            if (isCycle(context, appWidgetId)) ProfilesStore.activeProfile(context)
+            else prefs(context).getString(keyFor(appWidgetId), null)
                 ?.let { ProfilesStore.getById(context, it) }
 
         fun refreshAll(context: Context) {
@@ -75,7 +82,10 @@ class ProfileWidgetProvider : AppWidgetProvider() {
             )
             views.setTextViewText(
                 R.id.widget_profile_name,
-                profile?.name ?: context.getString(R.string.profile_tile_unassigned)
+                profile?.name ?: context.getString(
+                    if (isCycle(context, appWidgetId)) R.string.profile_tile_cycle_label
+                    else R.string.profile_tile_unassigned
+                )
             )
             theme.applyContent(context, views, R.id.widget_profile_icon, R.id.widget_profile_name)
 

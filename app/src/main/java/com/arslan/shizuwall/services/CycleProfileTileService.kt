@@ -37,12 +37,7 @@ class CycleProfileTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        val next = ProfilesStore.nextProfile(
-            ProfilesStore.getProfiles(this),
-            ProfilesStore.activeProfileId(this)
-        ) ?: return refreshTile()
-        ProfilesStore.setActiveProfileId(this, next.id)
-        ProfileActivator.activateAndEnable(applicationContext, next)
+        ProfileActivator.activateNext(applicationContext)
         refreshTile()
     }
 

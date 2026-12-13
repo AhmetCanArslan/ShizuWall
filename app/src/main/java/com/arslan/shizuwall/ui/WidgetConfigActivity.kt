@@ -35,6 +35,7 @@ import com.arslan.shizuwall.widgets.ProfileWidgetProvider
 import com.arslan.shizuwall.widgets.WidgetTheme
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
@@ -51,6 +52,9 @@ abstract class WidgetConfigActivity : BaseActivity() {
     protected open val picksProfile: Boolean = false
 
     protected var appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
+        private set
+
+    protected var cycle = false
         private set
 
     protected lateinit var previewContainer: FrameLayout
@@ -103,6 +107,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
 
         buildProfileList()
         buildThemeChips()
+        buildCycleCheck()
         renderPreview()
 
         findViewById<MaterialButton>(R.id.widgetConfigCancel).setOnClickListener { finish() }
@@ -117,6 +122,21 @@ abstract class WidgetConfigActivity : BaseActivity() {
             )
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
+        }
+    }
+
+    private fun buildCycleCheck() {
+        if (!picksProfile) return
+        findViewById<MaterialCheckBox>(R.id.widgetCycleCheck).apply {
+            visibility = View.VISIBLE
+            setOnCheckedChangeListener { _, checked ->
+                cycle = checked
+                val header = this@WidgetConfigActivity.findViewById<View>(R.id.widgetProfileHeader)
+                listOf(header, profileList).forEach { it.animate().alpha(if (checked) 0.38f else 1f) }
+                for (index in 0 until profileList.childCount) profileList.getChildAt(index).isEnabled = !checked
+                renderPreview()
+            }
+            isChecked = ProfileWidgetProvider.isCycle(context, appWidgetId)
         }
     }
 
@@ -196,8 +216,9 @@ abstract class WidgetConfigActivity : BaseActivity() {
     }
 
     protected open fun renderPreview() {
-        previewContainer.removeAllViews()
-        val view = LayoutInflater.from(this).inflate(previewLayoutRes, previewContainer, false)
+        val view = previewContainer.getChildAt(0) ?: LayoutInflater.from(this)
+            .inflate(previewLayoutRes, previewContainer, false)
+            .also { previewContainer.addView(it) }
         view.layoutParams = FrameLayout.LayoutParams(
             resources.getDimensionPixelSize(R.dimen.widget_preview_size),
             resources.getDimensionPixelSize(R.dimen.widget_preview_size),
@@ -206,7 +227,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
         view.setBackgroundResource(selectedTheme.backgroundRes)
 
         val contentColor = selectedTheme.contentColor(this)
-        val profile = selectedProfile
+        val profile = if (cycle) ProfilesStore.activeProfile(this) else selectedProfile
 
         view.findViewById<ImageView>(R.id.widget_profile_icon)?.let { icon ->
             icon.setImageResource(
@@ -215,7 +236,9 @@ abstract class WidgetConfigActivity : BaseActivity() {
             icon.setColorFilter(contentColor)
         }
         view.findViewById<TextView>(R.id.widget_profile_name)?.let { label ->
-            label.text = profile?.name ?: getString(R.string.profile_tile_unassigned)
+            label.text = profile?.name ?: getString(
+                if (cycle) R.string.profile_tile_cycle_label else R.string.profile_tile_unassigned
+            )
             label.setTextColor(contentColor)
         }
         view.findViewById<ImageView>(R.id.widget_icon)?.let { icon ->
@@ -227,8 +250,6 @@ abstract class WidgetConfigActivity : BaseActivity() {
             )
             icon.setColorFilter(contentColor)
         }
-
-        previewContainer.addView(view)
     }
 
     private fun confirm() {
@@ -251,8 +272,8 @@ class ProfileWidgetConfigActivity : WidgetConfigActivity() {
     override val picksProfile = true
 
     override fun onConfirm(profile: Profile?) {
-        val chosen = profile ?: return
-        ProfileWidgetProvider.setProfileId(this, appWidgetId, chosen.id)
+        val id = if (cycle) ProfileWidgetProvider.CYCLE_ID else profile?.id ?: return
+        ProfileWidgetProvider.setProfileId(this, appWidgetId, id)
         ProfileWidgetProvider.updateWidget(this, AppWidgetManager.getInstance(this), appWidgetId)
     }
 }
