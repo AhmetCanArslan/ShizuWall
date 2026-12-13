@@ -20,6 +20,7 @@ import com.arslan.shizuwall.receivers.ProfileControlReceiver
 import com.arslan.shizuwall.widgets.ProfileWidgetProvider
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import android.widget.PopupMenu
@@ -200,16 +201,20 @@ class ProfilesBottomSheet(
             positiveText = context.getString(R.string.profile_save),
             exceptId = profile.id
         ) { name ->
+            val activeId = ProfilesStore.activeProfileId(context)
             ProfilesStore.rename(context, profile.id, name)
             refresh(playLayoutAnim = false)
+            offerUndo(profile, activeId)
         }
     }
 
     private fun promptChangeIcon(profile: Profile) {
         ProfileIconPickerDialog.show(context, profile.icon) { iconKey ->
+            val activeId = ProfilesStore.activeProfileId(context)
             ProfilesStore.setIcon(context, profile.id, iconKey)
             refresh(playLayoutAnim = false)
             listener.onProfilesChanged()
+            offerUndo(profile, activeId)
         }
     }
 
@@ -246,6 +251,7 @@ class ProfilesBottomSheet(
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.profile_update_action) { _, _ ->
                 val current = ProfilesStore.captureCurrent(context)
+                val activeId = ProfilesStore.activeProfileId(context)
                 ProfilesStore.update(
                     context,
                     profile.copy(
@@ -258,8 +264,20 @@ class ProfilesBottomSheet(
                 ProfilesStore.setActiveProfileId(context, profile.id)
                 refresh(playLayoutAnim = false)
                 listener.onProfilesChanged()
-                Toast.makeText(context, context.getString(R.string.profile_updated, profile.name), Toast.LENGTH_SHORT).show()
+                offerUndo(profile, activeId)
                 onUpdated()
+            }
+            .show()
+    }
+
+    private fun offerUndo(previous: Profile, activeId: String?) {
+        val name = ProfilesStore.getById(context, previous.id)?.name ?: return
+        Snackbar.make(recyclerView, context.getString(R.string.profile_updated, name), Snackbar.LENGTH_LONG)
+            .setAction(R.string.undo) {
+                ProfilesStore.update(context, previous)
+                ProfilesStore.setActiveProfileId(context, activeId)
+                refresh(playLayoutAnim = false)
+                listener.onProfilesChanged()
             }
             .show()
     }

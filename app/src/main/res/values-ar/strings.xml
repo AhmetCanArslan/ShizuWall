@@ -411,6 +411,7 @@
     <string name="profile_switched_firewall_on">%1$s مُفعّل · الجدار الناري يعمل</string>
     <string name="profile_update_to_current">التحديث إلى التحديد الحالي</string>
     <string name="profile_update_action">تحديث</string>
+    <string name="undo">تراجع</string>
     <string name="profile_update_confirm">هل تريد استبدال \"%1$s\" بالتطبيقات والوضع المحددين حاليًا؟</string>
     <string name="profile_delete">حذف</string>
     <string name="profile_delete_confirm">هل تريد حذف الملف التعريفي \"%1$s\"؟ لا يمكن التراجع عن هذا.</string>

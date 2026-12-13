@@ -405,6 +405,7 @@
     <string name="profile_switched_firewall_on">%1$s etkin · Güvenlik duvarı açık</string>
     <string name="profile_update_to_current">Geçerli seçimle güncelle</string>
     <string name="profile_update_action">Güncelle</string>
+    <string name="undo">Geri al</string>
     <string name="profile_update_confirm">\"%1$s\" profili şu anda seçili uygulamalar ve modla değiştirilsin mi?</string>
     <string name="profile_delete">Sil</string>
     <string name="profile_delete_confirm">\"%1$s\" profili silinsin mi? Bu geri alınamaz.</string>

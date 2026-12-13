@@ -404,6 +404,7 @@
     <string name="profile_switched_firewall_on">%1$s 已启用 · 防火墙已开启</string>
     <string name="profile_update_to_current">更新为当前选择</string>
     <string name="profile_update_action">更新</string>
+    <string name="undo">撤销</string>
     <string name="profile_update_confirm">用当前所选的应用和模式覆盖“%1$s”？</string>
     <string name="profile_delete">删除</string>
     <string name="profile_delete_confirm">删除配置文件“%1$s”？此操作无法撤销。</string>

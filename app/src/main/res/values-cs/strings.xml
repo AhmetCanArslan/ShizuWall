@@ -407,6 +407,7 @@
     <string name="profile_switched_firewall_on">%1$s aktivován · Firewall zapnut</string>
     <string name="profile_update_to_current">Aktualizovat na aktuální výběr</string>
     <string name="profile_update_action">Aktualizovat</string>
+    <string name="undo">Zpět</string>
     <string name="profile_update_confirm">Přepsat \"%1$s\" aktuálně vybranými aplikacemi a režimem?</string>
     <string name="profile_delete">Smazat</string>
     <string name="profile_delete_confirm">Smazat profil \"%1$s\"? Tuto akci nelze vrátit zpět.</string>

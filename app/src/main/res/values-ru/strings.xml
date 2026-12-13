@@ -409,6 +409,7 @@
     <string name="profile_switched_firewall_on">%1$s активен · Брандмауэр включён</string>
     <string name="profile_update_to_current">Обновить по текущему выбору</string>
     <string name="profile_update_action">Обновить</string>
+    <string name="undo">Отменить</string>
     <string name="profile_update_confirm">Перезаписать \"%1$s\" текущими выбранными приложениями и режимом?</string>
     <string name="profile_delete">Удалить</string>
     <string name="profile_delete_confirm">Удалить профиль \"%1$s\"? Это действие необратимо.</string>

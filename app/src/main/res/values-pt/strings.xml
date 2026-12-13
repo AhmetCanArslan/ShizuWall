@@ -405,6 +405,7 @@
     <string name="profile_switched_firewall_on">%1$s ativado · Firewall ligado</string>
     <string name="profile_update_to_current">Atualizar para a seleção atual</string>
     <string name="profile_update_action">Atualizar</string>
+    <string name="undo">Desfazer</string>
     <string name="profile_update_confirm">Substituir \"%1$s\" pelos apps e modo selecionados atualmente?</string>
     <string name="profile_delete">Excluir</string>
     <string name="profile_delete_confirm">Excluir o perfil \"%1$s\"? Isso não pode ser desfeito.</string>

@@ -406,6 +406,7 @@
     <string name="profile_switched_firewall_on">%1$s を適用 · ファイアウォールオン</string>
     <string name="profile_update_to_current">現在の選択で更新</string>
     <string name="profile_update_action">更新</string>
+    <string name="undo">元に戻す</string>
     <string name="profile_update_confirm">「%1$s」を現在選択中のアプリとモードで上書きしますか？</string>
     <string name="profile_delete">削除</string>
     <string name="profile_delete_confirm">プロファイル「%1$s」を削除しますか？この操作は元に戻せません。</string>

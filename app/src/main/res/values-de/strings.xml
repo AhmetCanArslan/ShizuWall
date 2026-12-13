@@ -405,6 +405,7 @@
     <string name="profile_switched_firewall_on">%1$s aktiviert · Firewall an</string>
     <string name="profile_update_to_current">Auf aktuelle Auswahl aktualisieren</string>
     <string name="profile_update_action">Aktualisieren</string>
+    <string name="undo">Rückgängig</string>
     <string name="profile_update_confirm">\"%1$s\" mit den aktuell ausgewählten Apps und dem Modus überschreiben?</string>
     <string name="profile_delete">Löschen</string>
     <string name="profile_delete_confirm">Profil \"%1$s\" löschen? Dies kann nicht rückgängig gemacht werden.</string>

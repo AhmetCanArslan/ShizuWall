@@ -407,6 +407,7 @@
     <string name="profile_switched_firewall_on">%1$s activado · Cortafuegos activo</string>
     <string name="profile_update_to_current">Actualizar con la selección actual</string>
     <string name="profile_update_action">Actualizar</string>
+    <string name="undo">Deshacer</string>
     <string name="profile_update_confirm">¿Sobrescribir \"%1$s\" con las apps y el modo seleccionados actualmente?</string>
     <string name="profile_delete">Eliminar</string>
     <string name="profile_delete_confirm">¿Eliminar el perfil \"%1$s\"? Esta acción no se puede deshacer.</string>
