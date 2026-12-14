@@ -21,6 +21,6 @@
         android:layout_height="18dp"
         android:layout_marginTop="3dp"
         android:contentDescription="@string/firewall"
-        android:src="@drawable/ic_widget_network_blocked" />
+        android:src="@drawable/ic_firewall_on" />
 
 </LinearLayout>

@@ -12,7 +12,7 @@
         android:id="@+id/widget_icon"
         android:layout_width="32dp"
         android:layout_height="32dp"
-        android:src="@drawable/ic_widget_network_allowed"
+        android:src="@drawable/ic_firewall_off"
         android:contentDescription="@string/firewall" />
 
 </LinearLayout>

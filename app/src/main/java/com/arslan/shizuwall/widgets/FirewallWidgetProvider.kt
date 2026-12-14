@@ -80,7 +80,7 @@ class FirewallWidgetProvider : AppWidgetProvider() {
             views.setInt(R.id.widget_layout, "setBackgroundResource", theme.backgroundRes)
             views.setImageViewResource(
                 R.id.widget_icon,
-                if (isEnabled) R.drawable.ic_widget_network_blocked else R.drawable.ic_widget_network_allowed
+                if (isEnabled) R.drawable.ic_firewall_on else R.drawable.ic_firewall_off
             )
             theme.applyContent(context, views, R.id.widget_icon)
 

@@ -10,7 +10,7 @@
         android:layout_width="28dp"
         android:layout_height="28dp"
         android:layout_gravity="center"
-        android:src="@drawable/ic_quick_tile"
+        android:src="@drawable/ic_firewall_off"
         android:contentDescription="@string/floating_button_content_description" />
 
 </FrameLayout>

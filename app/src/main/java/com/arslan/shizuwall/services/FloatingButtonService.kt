@@ -337,7 +337,7 @@ class FloatingButtonService : Service() {
     private fun updateFabAppearance() {
         val enabled = loadFirewallEnabled()
         fabIcon?.setImageResource(
-            if (enabled) R.drawable.ic_quick_tile else R.drawable.ic_firewall_enabled 
+            if (enabled) R.drawable.ic_firewall_on else R.drawable.ic_firewall_off
         )
         val tint = if (enabled) {
             android.content.res.ColorStateList.valueOf(0xFF4CAF50.toInt())

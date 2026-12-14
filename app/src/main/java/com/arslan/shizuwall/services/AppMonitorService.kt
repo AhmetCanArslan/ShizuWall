@@ -245,7 +245,13 @@ class AppMonitorService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID_SILENT)
             .setContentTitle(title)
             .setContentText(body)
-            .setSmallIcon(R.drawable.ic_quick_tile)
+            .setSmallIcon(
+                when {
+                    !showFirewallStatus -> R.drawable.ic_quick_tile
+                    prefs.getBoolean(MainActivity.KEY_FIREWALL_ENABLED, false) -> R.drawable.ic_firewall_on
+                    else -> R.drawable.ic_firewall_off
+                }
+            )
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)

@@ -62,9 +62,10 @@ class FirewallTileService : TileService() {
 
     private fun updateTile() {
         val tile = qsTile ?: return
-        tile.state = if (FirewallUtils.loadFirewallEnabled(sharedPreferences)) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+        val enabled = FirewallUtils.loadFirewallEnabled(sharedPreferences)
+        tile.state = if (enabled) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = getString(R.string.firewall)
-        tile.icon = Icon.createWithResource(this, R.drawable.ic_quick_tile)
+        tile.icon = Icon.createWithResource(this, if (enabled) R.drawable.ic_firewall_on else R.drawable.ic_firewall_off)
         tile.updateTile()
     }
 }

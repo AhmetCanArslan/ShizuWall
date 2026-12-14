@@ -257,7 +257,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
                 getSharedPreferences(MainActivity.PREF_NAME, MODE_PRIVATE)
             )
             icon.setImageResource(
-                if (enabled) R.drawable.ic_widget_network_blocked else R.drawable.ic_widget_network_allowed
+                if (enabled) R.drawable.ic_firewall_on else R.drawable.ic_firewall_off
             )
             icon.setColorFilter(contentColor)
         }

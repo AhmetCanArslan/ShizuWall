@@ -64,7 +64,7 @@ class AppToggleWidgetProvider : AppWidgetProvider() {
         }
 
         fun stateIcon(blocked: Boolean): Int =
-            if (blocked) R.drawable.ic_widget_network_blocked else R.drawable.ic_widget_network_allowed
+            if (blocked) R.drawable.ic_firewall_on else R.drawable.ic_firewall_off
 
         fun updateWidget(context: Context, manager: AppWidgetManager, appWidgetId: Int) {
             val prefs = prefs(context)

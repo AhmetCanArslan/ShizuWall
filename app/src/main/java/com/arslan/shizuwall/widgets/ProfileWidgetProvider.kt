@@ -84,7 +84,7 @@ class ProfileWidgetProvider : AppWidgetProvider() {
             views.setImageViewResource(
                 R.id.widget_profile_icon,
                 when {
-                    off -> R.drawable.ic_widget_network_allowed
+                    off -> R.drawable.ic_firewall_off
                     profile == null -> R.drawable.ic_profiles_24px
                     else -> ProfileIcons.resFor(profile.icon)
                 }
