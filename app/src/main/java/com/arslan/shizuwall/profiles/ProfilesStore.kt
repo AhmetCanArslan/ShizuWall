@@ -77,7 +77,7 @@ object ProfilesStore {
     fun setActiveProfileId(context: Context, id: String?) {
         prefs(context).edit().apply {
             if (id.isNullOrBlank()) remove(MainActivity.KEY_ACTIVE_PROFILE_ID)
-            else putString(MainActivity.KEY_ACTIVE_PROFILE_ID, id)
+            else putString(MainActivity.KEY_ACTIVE_PROFILE_ID, id).putString(MainActivity.KEY_LAST_PROFILE_ID, id)
             apply()
         }
     }
@@ -118,11 +118,22 @@ object ProfilesStore {
         else profiles[(profiles.indexOfFirst { it.id == activeId } + 1) % profiles.size]
 
     fun reconcileActive(context: Context): Boolean {
-        val id = activeProfileId(context) ?: return false
-        if (getById(context, id)?.let { matches(it, captureCurrent(context)) } == true) return false
-        setActiveProfileId(context, null)
+        val active = activeProfileId(context)
+        val id = active ?: lastProfileId(context) ?: return false
+        val matched = getById(context, id)?.let { matches(it, captureCurrent(context)) } == true
+        if (matched == (active != null)) return false
+        setActiveProfileId(context, id.takeIf { matched })
         FirewallUtils.notifyProfileSurfaces(context)
         return true
+    }
+
+    private fun lastProfileId(context: Context): String? =
+        prefs(context).getString(MainActivity.KEY_LAST_PROFILE_ID, null)
+
+    fun editedProfileId(context: Context): String? {
+        if (activeProfileId(context) != null) return null
+        val profile = lastProfileId(context)?.let { getById(context, it) }
+        return profile?.takeUnless { matches(it, captureCurrent(context)) }?.id
     }
 
     fun setIcon(context: Context, id: String, iconKey: String) {
@@ -159,6 +170,7 @@ object ProfilesStore {
             putString(MainActivity.KEY_APP_MODES, profile.appModesJson)
             putBoolean(MainActivity.KEY_SHOW_SYSTEM_APPS, profile.showSystemApps)
             putString(MainActivity.KEY_ACTIVE_PROFILE_ID, profile.id)
+            putString(MainActivity.KEY_LAST_PROFILE_ID, profile.id)
             if (profile.firewallMode != FirewallMode.DEFAULT.name) putBoolean(MainActivity.KEY_SKIP_ENABLE_CONFIRM, true)
             remove(MainActivity.KEY_VPN_PARKED_APPS)
             apply()

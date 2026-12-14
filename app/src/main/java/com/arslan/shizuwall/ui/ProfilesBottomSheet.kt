@@ -88,7 +88,9 @@ class ProfilesBottomSheet(
     }
 
     fun notifyActivated(profileId: String?) {
-        if (::adapter.isInitialized) adapter.setActiveProfileId(profileId, animate = true)
+        if (!::adapter.isInitialized) return
+        adapter.setActiveProfileId(profileId, animate = true)
+        adapter.setEditedProfileId(ProfilesStore.editedProfileId(context))
     }
 
     private fun activate(profile: Profile) {
@@ -104,6 +106,7 @@ class ProfilesBottomSheet(
         val profiles = ProfilesStore.getProfiles(context)
         val activeId = ProfilesStore.activeProfileId(context)
         adapter.setActiveProfileId(activeId, animate = false)
+        adapter.setEditedProfileId(ProfilesStore.editedProfileId(context))
         adapter.submitList(profiles)
 
         ProfileTileSlots.refreshTiles(context)

@@ -162,6 +162,7 @@ class MainActivity : BaseActivity() {
         const val KEY_WIFI_ONLY_APPS = "wifi_only_apps"
         const val KEY_PROFILES = "profiles_json"
         const val KEY_ACTIVE_PROFILE_ID = "active_profile_id"
+        const val KEY_LAST_PROFILE_ID = "last_profile_id"
         const val KEY_AUTO_ENABLE_ON_PROFILE_ACTIVATE = "auto_enable_on_profile_activate"
         const val KEY_TILE_COLLAPSE_SHADE = "tile_collapse_shade"
         const val KEY_REMEMBER_DISABLED_APPS = "remember_disabled_apps"

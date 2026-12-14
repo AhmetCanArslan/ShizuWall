@@ -23,6 +23,7 @@ class ProfileAdapter(
 ) : ListAdapter<Profile, ProfileAdapter.ProfileViewHolder>(DiffCallback()) {
 
     private var activeProfileId: String? = null
+    private var editedProfileId: String? = null
     private var animateInId: String? = null
 
     fun setActiveProfileId(id: String?, animate: Boolean = false) {
@@ -30,6 +31,15 @@ class ProfileAdapter(
         val previous = activeProfileId
         activeProfileId = id
         animateInId = if (animate) id else null
+        currentList.forEachIndexed { index, profile ->
+            if (profile.id == id || profile.id == previous || profile.id == editedProfileId) notifyItemChanged(index)
+        }
+    }
+
+    fun setEditedProfileId(id: String?) {
+        if (editedProfileId == id) return
+        val previous = editedProfileId
+        editedProfileId = id
         currentList.forEachIndexed { index, profile ->
             if (profile.id == id || profile.id == previous) notifyItemChanged(index)
         }
@@ -49,7 +59,8 @@ class ProfileAdapter(
         val profile = getItem(position)
         val playAnim = profile.id == animateInId
         if (playAnim) animateInId = null
-        holder.bind(profile, profile.id == activeProfileId, playAnim, onProfileClick, onMenuClick)
+        val isEdited = activeProfileId == null && profile.id == editedProfileId
+        holder.bind(profile, profile.id == activeProfileId, isEdited, playAnim, onProfileClick, onMenuClick)
     }
 
     class ProfileViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -65,12 +76,13 @@ class ProfileAdapter(
         fun bind(
             profile: Profile,
             isActive: Boolean,
+            isEdited: Boolean,
             animate: Boolean,
             onProfileClick: (Profile) -> Unit,
             onMenuClick: (Profile, View) -> Unit
         ) {
             val ctx = itemView.context
-            name.text = profile.name
+            name.text = if (isEdited) "${profile.name}*" else profile.name
 
             val count = profile.packages.size
             val appsLabel = ctx.resources.getQuantityString(R.plurals.profile_app_count, count, count)
