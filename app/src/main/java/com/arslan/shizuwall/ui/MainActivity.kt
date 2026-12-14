@@ -2910,14 +2910,28 @@ class MainActivity : BaseActivity() {
     }
 
     private var profilesBottomSheet: ProfilesBottomSheet? = null
+    private var profileIconRes = 0
+    private var profileMorphAnimator: android.animation.ValueAnimator? = null
 
     private fun updateProfileButtonIcon() {
         val button = findViewById<com.google.android.material.button.MaterialButton>(R.id.profileButton) ?: return
         val active = com.arslan.shizuwall.profiles.ProfilesStore.activeProfile(this)
-        button.setIconResource(
-            if (active == null) R.drawable.ic_profiles_24px
+        val to = if (active == null) R.drawable.ic_profiles_24px
             else com.arslan.shizuwall.profiles.ProfileIcons.resFor(active.icon)
-        )
+        val from = profileIconRes
+        if (from == to) return
+        profileIconRes = to
+        profileMorphAnimator?.cancel()
+        if (from == 0) return button.setIconResource(to)
+        val morph = MorphIconDrawable(this, from, to)
+        button.icon = morph
+        profileMorphAnimator = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 300L
+            interpolator = androidx.interpolator.view.animation.FastOutSlowInInterpolator()
+            addUpdateListener { morph.progress = it.animatedValue as Float }
+            doOnEnd { button.setIconResource(to) }
+            start()
+        }
     }
 
     private fun showProfilesSheet() {

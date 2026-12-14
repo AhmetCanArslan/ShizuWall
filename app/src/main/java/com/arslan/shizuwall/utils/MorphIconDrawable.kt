@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Canvas
 import android.graphics.ColorFilter
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PathMeasure
@@ -95,12 +96,16 @@ class MorphIconDrawable(fromPath: Path, toPath: Path, private val viewport: Floa
         fun iconPath(context: Context, res: Int): Path {
             val parser = context.resources.getXml(res)
             var data = ""
+            var width = VIEWPORT
             while (parser.next() != XmlPullParser.END_DOCUMENT && data.isEmpty()) {
-                if (parser.eventType == XmlPullParser.START_TAG && parser.name == "path") {
+                if (parser.eventType == XmlPullParser.START_TAG && parser.name == "vector") {
+                    width = parser.getAttributeValue(ANDROID_NS, "viewportWidth").toFloat()
+                } else if (parser.eventType == XmlPullParser.START_TAG && parser.name == "path") {
                     data = parser.getAttributeValue(ANDROID_NS, "pathData").orEmpty()
                 }
             }
-            return PathParser.createPathFromPathData(data)
+            val scale = Matrix().apply { setScale(VIEWPORT / width, VIEWPORT / width) }
+            return PathParser.createPathFromPathData(data).apply { transform(scale) }
         }
 
         const val VIEWPORT = 960f
