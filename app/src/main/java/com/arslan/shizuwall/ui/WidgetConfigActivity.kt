@@ -57,6 +57,9 @@ abstract class WidgetConfigActivity : BaseActivity() {
     protected var cycle = false
         private set
 
+    protected var cycleOff = false
+        private set
+
     protected lateinit var previewContainer: FrameLayout
     private lateinit var themeChips: ChipGroup
     private lateinit var profileList: LinearLayout
@@ -127,10 +130,18 @@ abstract class WidgetConfigActivity : BaseActivity() {
 
     private fun buildCycleCheck() {
         if (!picksProfile) return
+        val offCheck = findViewById<MaterialCheckBox>(R.id.widgetCycleOffCheck).apply {
+            visibility = View.VISIBLE
+            isEnabled = false
+            isChecked = ProfileWidgetProvider.includesOff(context, appWidgetId)
+            setOnCheckedChangeListener { _, checked -> cycleOff = checked }
+            cycleOff = isChecked
+        }
         findViewById<MaterialCheckBox>(R.id.widgetCycleCheck).apply {
             visibility = View.VISIBLE
             setOnCheckedChangeListener { _, checked ->
                 cycle = checked
+                offCheck.isEnabled = checked
                 val header = this@WidgetConfigActivity.findViewById<View>(R.id.widgetProfileHeader)
                 listOf(header, profileList).forEach { it.animate().alpha(if (checked) 0.38f else 1f) }
                 for (index in 0 until profileList.childCount) profileList.getChildAt(index).isEnabled = !checked
@@ -272,7 +283,11 @@ class ProfileWidgetConfigActivity : WidgetConfigActivity() {
     override val picksProfile = true
 
     override fun onConfirm(profile: Profile?) {
-        val id = if (cycle) ProfileWidgetProvider.CYCLE_ID else profile?.id ?: return
+        val id = when {
+            !cycle -> profile?.id ?: return
+            cycleOff -> ProfileWidgetProvider.CYCLE_OFF_ID
+            else -> ProfileWidgetProvider.CYCLE_ID
+        }
         ProfileWidgetProvider.setProfileId(this, appWidgetId, id)
         ProfileWidgetProvider.updateWidget(this, AppWidgetManager.getInstance(this), appWidgetId)
     }

@@ -34,7 +34,7 @@ class ProfileWidgetProvider : AppWidgetProvider() {
         when (intent.action) {
             ACTION_WIDGET_CLICK -> {
                 val appWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1)
-                if (isCycle(context, appWidgetId)) return ProfileActivator.activateNext(context)
+                if (isCycle(context, appWidgetId)) return ProfileActivator.activateNext(context, includesOff(context, appWidgetId))
                 val profile = profileFor(context, appWidgetId) ?: return
                 ProfileActivator.activateAndEnable(context, profile)
             }
@@ -46,6 +46,7 @@ class ProfileWidgetProvider : AppWidgetProvider() {
         const val ACTION_WIDGET_CLICK = "com.arslan.shizuwall.ACTION_PROFILE_WIDGET_CLICK"
 
         const val CYCLE_ID = "cycle"
+        const val CYCLE_OFF_ID = "cycle_off"
 
         private fun prefs(context: Context) =
             context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
@@ -57,7 +58,10 @@ class ProfileWidgetProvider : AppWidgetProvider() {
         }
 
         fun isCycle(context: Context, appWidgetId: Int) =
-            prefs(context).getString(keyFor(appWidgetId), null) == CYCLE_ID
+            prefs(context).getString(keyFor(appWidgetId), null).let { it == CYCLE_ID || it == CYCLE_OFF_ID }
+
+        fun includesOff(context: Context, appWidgetId: Int) =
+            prefs(context).getString(keyFor(appWidgetId), null) == CYCLE_OFF_ID
 
         private fun profileFor(context: Context, appWidgetId: Int) =
             if (isCycle(context, appWidgetId)) ProfilesStore.activeProfile(context)
@@ -71,20 +75,28 @@ class ProfileWidgetProvider : AppWidgetProvider() {
         }
 
         fun updateWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
-            val profile = profileFor(context, appWidgetId)
+            val off = includesOff(context, appWidgetId) && ProfileActivator.isFirewallOff(context)
+            val profile = if (off) null else profileFor(context, appWidgetId)
             val views = RemoteViews(context.packageName, R.layout.widget_profile)
             val theme = WidgetTheme.of(context, appWidgetId)
 
             views.setInt(R.id.widget_profile_layout, "setBackgroundResource", theme.backgroundRes)
             views.setImageViewResource(
                 R.id.widget_profile_icon,
-                if (profile == null) R.drawable.ic_profiles_24px else ProfileIcons.resFor(profile.icon)
+                when {
+                    off -> R.drawable.ic_widget_network_allowed
+                    profile == null -> R.drawable.ic_profiles_24px
+                    else -> ProfileIcons.resFor(profile.icon)
+                }
             )
             views.setTextViewText(
                 R.id.widget_profile_name,
                 profile?.name ?: context.getString(
-                    if (isCycle(context, appWidgetId)) R.string.profile_tile_cycle_label
-                    else R.string.profile_tile_unassigned
+                    when {
+                        off -> R.string.firewall_status_notification_disabled_title
+                        isCycle(context, appWidgetId) -> R.string.profile_tile_cycle_label
+                        else -> R.string.profile_tile_unassigned
+                    }
                 )
             )
             theme.applyContent(context, views, R.id.widget_profile_icon, R.id.widget_profile_name)

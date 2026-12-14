@@ -91,6 +91,14 @@
                 android:text="@string/profile_tile_cycle_label"
                 android:visibility="gone" />
 
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/widgetCycleOffCheck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:text="@string/widget_config_cycle_off"
+                android:visibility="gone" />
+
         </LinearLayout>
 
     </ScrollView>
