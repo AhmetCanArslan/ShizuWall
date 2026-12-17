@@ -130,15 +130,25 @@ abstract class WidgetConfigActivity : BaseActivity() {
 
     private fun buildCycleCheck() {
         if (!picksProfile) return
+        val single = profiles.size < 2
         val offCheck = findViewById<MaterialCheckBox>(R.id.widgetCycleOffCheck).apply {
             visibility = View.VISIBLE
-            isEnabled = false
+            isEnabled = single
+            if (single) (layoutParams as LinearLayout.LayoutParams).marginStart = 0
             isChecked = ProfileWidgetProvider.includesOff(context, appWidgetId)
-            setOnCheckedChangeListener { _, checked -> cycleOff = checked }
+            setOnCheckedChangeListener { _, checked ->
+                cycleOff = checked
+                if (single) {
+                    cycle = checked
+                    renderPreview()
+                }
+            }
             cycleOff = isChecked
+            cycle = single && isChecked
         }
         findViewById<MaterialCheckBox>(R.id.widgetCycleCheck).apply {
             visibility = View.VISIBLE
+            isEnabled = !single
             setOnCheckedChangeListener { _, checked ->
                 cycle = checked
                 offCheck.isEnabled = checked
@@ -147,7 +157,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
                 for (index in 0 until profileList.childCount) profileList.getChildAt(index).isEnabled = !checked
                 renderPreview()
             }
-            isChecked = ProfileWidgetProvider.isCycle(context, appWidgetId)
+            isChecked = !single && ProfileWidgetProvider.isCycle(context, appWidgetId)
         }
     }
 

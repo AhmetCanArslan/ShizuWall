@@ -88,7 +88,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="@string/profile_tile_cycle_label"
+                android:text="@string/widget_config_cycle"
                 android:visibility="gone" />
 
             <com.google.android.material.checkbox.MaterialCheckBox
