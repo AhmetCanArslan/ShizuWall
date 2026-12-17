@@ -48,7 +48,8 @@
             android:layout_gravity="center"
             android:max="1"
             app:indicatorSize="42dp"
-            app:trackThickness="3dp" />
+            app:trackThickness="3dp"
+            app:waveAmplitude="0dp" />
 
         <TextView
             android:id="@+id/selectedCountText"
