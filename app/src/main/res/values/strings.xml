@@ -207,12 +207,13 @@
 
     <string name="ladb_pairing_channel_name">Wireless debugging pairing</string>
     <string name="ladb_pairing_notification_title">Enter pairing code</string>
-    <string name="ladb_pairing_notification_text">Enter the port and code from Wireless debugging → Pair device.</string>
-    <string name="ladb_pairing_notification_text_code_only">Enter the code from Wireless debugging → Pair device.</string>
+    <string name="ladb_pairing_notification_text">Enter the port and code.</string>
+    <string name="ladb_pairing_notification_text_code_only">Enter the code.</string>
 
     <string name="ladb_pairing_details_hint_port_code">Enter: PORT CODE (e.g. 37133 123456)</string>
     <string name="ladb_pairing_details_hint_code_only">Enter pairing code (e.g. 123456)</string>
-    <string name="ladb_enter_pairing_details_action">Send</string>
+    <string name="ladb_enter_pairing_details_action">Enter code</string>
+    <string name="ladb_key_rejected">Wireless debugging no longer recognizes ShizuWall. Pair again.</string>
 
     <string name="ladb_pairing_result_success_title">Paired</string>
     <string name="ladb_pairing_result_success_text">You can now connect.</string>

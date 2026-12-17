@@ -197,12 +197,13 @@
 
     <string name="ladb_pairing_channel_name">اقتران تصحيح الأخطاء اللاسلكي</string>
     <string name="ladb_pairing_notification_title">أدخل رمز الإقران</string>
-    <string name="ladb_pairing_notification_text">أدخل المنفذ والرمز من تصحيح الأخطاء اللاسلكي ← إقران الجهاز.</string>
-    <string name="ladb_pairing_notification_text_code_only">أدخل الرمز من تصحيح الأخطاء اللاسلكي ← إقران الجهاز.</string>
+    <string name="ladb_pairing_notification_text">أدخل المنفذ والرمز.</string>
+    <string name="ladb_pairing_notification_text_code_only">أدخل الرمز.</string>
 
     <string name="ladb_pairing_details_hint_port_code">أدخل: PORT CODE (مثل 37133 123456)</string>
     <string name="ladb_pairing_details_hint_code_only">أدخل رمز الإقران (مثل 123456)</string>
-    <string name="ladb_enter_pairing_details_action">إرسال</string>
+    <string name="ladb_enter_pairing_details_action">إدخال الرمز</string>
+    <string name="ladb_key_rejected">لم يعد تصحيح الأخطاء اللاسلكي يتعرّف على ShizuWall. أعد الإقران.</string>
 
     <string name="ladb_pairing_result_success_title">تم الاقتران</string>
     <string name="ladb_pairing_result_success_text">يمكنك الاتصال الآن.</string>

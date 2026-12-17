@@ -681,7 +681,10 @@ class LadbSetupActivity : BaseActivity(), AdbPortListener {
                     ladbManager.clearConnectPort()
                 }
                 
-                showLadbErrorDialog(getString(R.string.ladb_error_title), errorMessage)
+                showLadbErrorDialog(
+                    getString(R.string.ladb_error_title),
+                    if (LadbManager.isKeyRejected(logs)) getString(R.string.ladb_key_rejected) else errorMessage
+                )
             } else {
                 appendLog(getString(R.string.log_connection_success))
                 if (isDaemonRunning) appendLog(getString(R.string.log_daemon_running_skipping)) else startDaemon()
@@ -1028,10 +1031,6 @@ class LadbSetupActivity : BaseActivity(), AdbPortListener {
             .setAllowGeneratedReplies(false)
             .build()
 
-        val openIntent = Intent(this, LadbSetupActivity::class.java)
-        val contentFlags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        val contentIntent = PendingIntent.getActivity(this, 0, openIntent, contentFlags)
-
         val notification = NotificationCompat.Builder(this, PAIRING_CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(getString(R.string.ladb_pairing_notification_title))
@@ -1043,9 +1042,7 @@ class LadbSetupActivity : BaseActivity(), AdbPortListener {
                 }
             )
             .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setAutoCancel(true)
             .setOnlyAlertOnce(true)
-            .setContentIntent(contentIntent)
             .addAction(action)
             .build()
 

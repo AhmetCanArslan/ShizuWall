@@ -195,11 +195,12 @@
     <string name="ladb_hint_connection_refused">连接被拒绝。请开启无线调试，并使用“IP 地址和端口”中的端口，而不是配对端口。</string>
     <string name="ladb_pairing_channel_name">无线调试配对</string>
     <string name="ladb_pairing_notification_title">输入配对代码</string>
-    <string name="ladb_pairing_notification_text">输入“无线调试 → 配对设备”中的端口和配对码。</string>
-    <string name="ladb_pairing_notification_text_code_only">输入“无线调试 → 配对设备”中的配对码。</string>
+    <string name="ladb_pairing_notification_text">输入端口和配对码。</string>
+    <string name="ladb_pairing_notification_text_code_only">输入配对码。</string>
     <string name="ladb_pairing_details_hint_port_code">输入：端口 代码 (例如 37133 123456)</string>
     <string name="ladb_pairing_details_hint_code_only">输入配对代码 (例如 123456)</string>
-    <string name="ladb_enter_pairing_details_action">发送</string>
+    <string name="ladb_enter_pairing_details_action">输入配对码</string>
+    <string name="ladb_key_rejected">无线调试已无法识别 ShizuWall，请重新配对。</string>
 
     <string name="ladb_pairing_result_success_title">已配对</string>
     <string name="ladb_pairing_result_success_text">现在可以连接了。</string>

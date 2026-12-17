@@ -111,17 +111,9 @@ class LadbPairingCodeReceiver : BroadcastReceiver() {
                         context.getString(R.string.ladb_pairing_result_success_text)
                     )
                 } else {
-                    val log = ladb.getLastErrorLog().orEmpty()
-                    val summary = log.lineSequence()
-                        .firstOrNull { it.startsWith("exception=") }
-                        ?.removePrefix("exception=")
-                        ?.trim()
-                        ?.takeIf { it.isNotBlank() }
-                        ?: context.getString(R.string.ladb_pairing_result_failed_text)
-
                     postResultNotification(
                         context.getString(R.string.ladb_pairing_result_failed_title),
-                        summary
+                        context.getString(R.string.ladb_pairing_result_failed_text)
                     )
                 }
             } finally {

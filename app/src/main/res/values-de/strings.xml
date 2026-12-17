@@ -195,11 +195,12 @@
     <string name="ladb_hint_connection_refused">Verbindung abgelehnt. Aktiviere Debugging über WLAN und nutze den Port unter IP-Adresse und Port, nicht den Kopplungsport.</string>
     <string name="ladb_pairing_channel_name">Kopplung für Debugging über WLAN</string>
     <string name="ladb_pairing_notification_title">Kopplungscode eingeben</string>
-    <string name="ladb_pairing_notification_text">Gib Port und Code aus Debugging über WLAN → Gerät koppeln ein.</string>
-    <string name="ladb_pairing_notification_text_code_only">Gib den Code aus Debugging über WLAN → Gerät koppeln ein.</string>
+    <string name="ladb_pairing_notification_text">Gib Port und Code ein.</string>
+    <string name="ladb_pairing_notification_text_code_only">Gib den Code ein.</string>
     <string name="ladb_pairing_details_hint_port_code">Eingeben: PORT CODE (z.B. 37133 123456)</string>
     <string name="ladb_pairing_details_hint_code_only">Kopplungscode eingeben (z.B. 123456)</string>
-    <string name="ladb_enter_pairing_details_action">Senden</string>
+    <string name="ladb_enter_pairing_details_action">Code eingeben</string>
+    <string name="ladb_key_rejected">Das kabellose Debugging erkennt ShizuWall nicht mehr. Bitte erneut koppeln.</string>
 
     <string name="ladb_pairing_result_success_title">Gekoppelt</string>
     <string name="ladb_pairing_result_success_text">Du kannst dich jetzt verbinden.</string>

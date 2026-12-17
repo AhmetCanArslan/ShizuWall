@@ -205,12 +205,13 @@
 
     <string name="ladb_pairing_channel_name">Párování bezdrátového ladění</string>
     <string name="ladb_pairing_notification_title">Vložte párovací kód</string>
-    <string name="ladb_pairing_notification_text">Zadejte port a kód z Bezdrátové ladění → Spárovat zařízení.</string>
-    <string name="ladb_pairing_notification_text_code_only">Zadejte kód z Bezdrátové ladění → Spárovat zařízení.</string>
+    <string name="ladb_pairing_notification_text">Zadejte port a kód.</string>
+    <string name="ladb_pairing_notification_text_code_only">Zadejte kód.</string>
 
     <string name="ladb_pairing_details_hint_port_code">Vložte: PORT (např. 37133 123456)</string>
     <string name="ladb_pairing_details_hint_code_only">Vložte párovací kód (např. 123456)</string>
-    <string name="ladb_enter_pairing_details_action">Odeslat</string>
+    <string name="ladb_enter_pairing_details_action">Zadat kód</string>
+    <string name="ladb_key_rejected">Bezdrátové ladění už ShizuWall nerozpoznává. Spárujte znovu.</string>
 
     <string name="ladb_pairing_result_success_title">Spárováno</string>
     <string name="ladb_pairing_result_success_text">Nyní se můžete připojit.</string>

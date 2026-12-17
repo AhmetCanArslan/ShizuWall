@@ -207,12 +207,13 @@
 
     <string name="ladb_pairing_channel_name">वायरलेस डीबगिंग पेयरिंग</string>
     <string name="ladb_pairing_notification_title">पेयरिंग कोड दर्ज करें</string>
-    <string name="ladb_pairing_notification_text">वायरलेस डीबगिंग → डिवाइस पेयर करें से पोर्ट और कोड डालें।</string>
-    <string name="ladb_pairing_notification_text_code_only">वायरलेस डीबगिंग → डिवाइस पेयर करें से कोड डालें।</string>
+    <string name="ladb_pairing_notification_text">पोर्ट और कोड डालें।</string>
+    <string name="ladb_pairing_notification_text_code_only">कोड डालें।</string>
 
     <string name="ladb_pairing_details_hint_port_code">दर्ज करें: पोर्ट कोड (जैसे 37133 123456)</string>
     <string name="ladb_pairing_details_hint_code_only">पेयरिंग कोड दर्ज करें (जैसे 123456)</string>
-    <string name="ladb_enter_pairing_details_action">भेजें</string>
+    <string name="ladb_enter_pairing_details_action">कोड डालें</string>
+    <string name="ladb_key_rejected">वायरलेस डीबगिंग अब ShizuWall को नहीं पहचानता। दोबारा पेयर करें।</string>
 
     <string name="ladb_pairing_result_success_title">पेयर हो गया</string>
     <string name="ladb_pairing_result_success_text">अब आप कनेक्ट कर सकते हैं।</string>

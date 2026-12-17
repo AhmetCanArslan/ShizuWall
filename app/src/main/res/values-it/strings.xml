@@ -207,12 +207,13 @@
 
     <string name="ladb_pairing_channel_name">Associazione debug wireless</string>
     <string name="ladb_pairing_notification_title">Inserisci il codice di associazione</string>
-    <string name="ladb_pairing_notification_text">Inserisci porta e codice da Debug wireless → Associa dispositivo.</string>
-    <string name="ladb_pairing_notification_text_code_only">Inserisci il codice da Debug wireless → Associa dispositivo.</string>
+    <string name="ladb_pairing_notification_text">Inserisci porta e codice.</string>
+    <string name="ladb_pairing_notification_text_code_only">Inserisci il codice.</string>
 
     <string name="ladb_pairing_details_hint_port_code">Inserisci: PORTA CODICE (es. 37133 123456)</string>
     <string name="ladb_pairing_details_hint_code_only">Inserisci il codice di associazione (es. 123456)</string>
-    <string name="ladb_enter_pairing_details_action">Invia</string>
+    <string name="ladb_enter_pairing_details_action">Inserisci codice</string>
+    <string name="ladb_key_rejected">Il debug wireless non riconosce più ShizuWall. Esegui di nuovo l’accoppiamento.</string>
 
     <string name="ladb_pairing_result_success_title">Associato</string>
     <string name="ladb_pairing_result_success_text">Ora puoi connetterti.</string>

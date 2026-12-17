@@ -41,6 +41,8 @@ class LadbManager private constructor(private val context: Context) {
         const val KEY_PAIRING_PORT = "pairing_port"
         const val KEY_IS_PAIRED = "is_paired"
         const val KEY_LAST_ERROR_LOG = "last_error_log"
+
+        fun isKeyRejected(error: String?) = error?.contains("CERTIFICATE_UNKNOWN") == true
     }
 
     enum class State {
@@ -368,7 +370,12 @@ class LadbManager private constructor(private val context: Context) {
         } catch (e: SSLException) {
             recordError("connect", targetHost, targetPort, e)
             logHandshakeDiagnostic("pairing-required", startMs)
-            _state.set(State.PAIRED)
+            if (isKeyRejected(e.message)) {
+                getPrefs().edit().remove(KEY_PAIRING_PORT).remove(KEY_IS_PAIRED).apply()
+                _state.set(State.UNCONFIGURED)
+            } else {
+                _state.set(State.PAIRED)
+            }
             false
         } catch (e: SocketTimeoutException) {
             recordError("connect", targetHost, targetPort, e)
