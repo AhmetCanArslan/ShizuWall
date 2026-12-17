@@ -6,7 +6,7 @@
     android:background="@drawable/widget_bg_system"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="4dp">
 
     <ImageView
         android:id="@+id/widget_profile_icon"
@@ -21,7 +21,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:ellipsize="end"
-        android:maxLines="1"
+        android:gravity="center"
+        android:maxLines="2"
         android:textSize="12sp" />
 
 </LinearLayout>
