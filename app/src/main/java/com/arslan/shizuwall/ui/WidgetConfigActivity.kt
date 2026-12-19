@@ -134,7 +134,10 @@ abstract class WidgetConfigActivity : BaseActivity() {
         val offCheck = findViewById<MaterialCheckBox>(R.id.widgetCycleOffCheck).apply {
             visibility = View.VISIBLE
             isEnabled = single
-            if (single) (layoutParams as LinearLayout.LayoutParams).marginStart = 0
+            if (single) {
+                (layoutParams as LinearLayout.LayoutParams).marginStart = 0
+                setText(R.string.widget_config_tap_off)
+            }
             isChecked = ProfileWidgetProvider.includesOff(context, appWidgetId)
             setOnCheckedChangeListener { _, checked ->
                 cycleOff = checked
@@ -147,8 +150,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
             cycle = single && isChecked
         }
         findViewById<MaterialCheckBox>(R.id.widgetCycleCheck).apply {
-            visibility = View.VISIBLE
-            isEnabled = !single
+            visibility = if (single) View.GONE else View.VISIBLE
             setOnCheckedChangeListener { _, checked ->
                 cycle = checked
                 offCheck.isEnabled = checked
@@ -248,7 +250,7 @@ abstract class WidgetConfigActivity : BaseActivity() {
         view.setBackgroundResource(selectedTheme.backgroundRes)
 
         val contentColor = selectedTheme.contentColor(this)
-        val profile = if (cycle) ProfilesStore.activeProfile(this) else selectedProfile
+        val profile = if (cycle && profiles.size > 1) ProfilesStore.activeProfile(this) else selectedProfile
 
         view.findViewById<ImageView>(R.id.widget_profile_icon)?.let { icon ->
             icon.setImageResource(

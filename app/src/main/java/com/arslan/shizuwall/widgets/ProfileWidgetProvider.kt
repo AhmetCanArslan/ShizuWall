@@ -64,7 +64,7 @@ class ProfileWidgetProvider : AppWidgetProvider() {
             prefs(context).getString(keyFor(appWidgetId), null) == CYCLE_OFF_ID
 
         private fun profileFor(context: Context, appWidgetId: Int) =
-            if (isCycle(context, appWidgetId)) ProfilesStore.activeProfile(context)
+            if (isCycle(context, appWidgetId)) ProfilesStore.activeProfile(context) ?: ProfilesStore.getProfiles(context).singleOrNull()
             else prefs(context).getString(keyFor(appWidgetId), null)
                 ?.let { ProfilesStore.getById(context, it) }
 

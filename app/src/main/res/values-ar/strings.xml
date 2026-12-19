@@ -406,6 +406,7 @@
     <string name="profile_tile_cycle_label">تبديل الملف الشخصي</string>
     <string name="widget_config_cycle">التنقل بين الملفات الشخصية</string>
     <string name="widget_config_cycle_off">تضمين «إيقاف الجدار الناري» في الدورة</string>
+    <string name="widget_config_tap_off">إيقاف الجدار الناري عند النقر مرة أخرى</string>
     <string name="profile_tile_collapse_shade">إغلاق الإعدادات السريعة عند الضغط على المربع</string>
     <string name="profile_tile_unassigned">لم يُعيّن ملف</string>
     <string name="profile_tile_no_slot">جميع مربعات الملفات %1$d قيد الاستخدام</string>
