@@ -207,6 +207,9 @@ object FirewallUtils {
     fun isBlockListed(prefs: SharedPreferences, key: String): Boolean =
         (key in prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty()) != (firewallMode(prefs) == FirewallMode.WHITELIST)
 
+    fun isToggleable(context: Context, prefs: SharedPreferences, key: String): Boolean =
+        deltaTargets(context, prefs, listOf(key), true).isNotEmpty()
+
     suspend fun toggleApp(context: Context, prefs: SharedPreferences, key: String) {
         val block = !isBlockListed(prefs, key)
         val enabled = stateLock.withLock {

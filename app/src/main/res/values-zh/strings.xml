@@ -371,6 +371,11 @@
     <string name="floating_seconds_format">%1$d s</string>
     <string name="floating_disable_dim">不要变暗</string>
     <string name="floating_disable_dim_desc">闲置时保持按钮完全可见，永不淡出或收进边缘</string>
+    <string name="floating_foreground">控制前台应用</string>
+    <string name="floating_foreground_desc">点按可阻止或允许屏幕上的应用，长按可开关防火墙。</string>
+    <string name="floating_app_set_block">已将 %1$s 设为阻止</string>
+    <string name="floating_app_set_allow">已将 %1$s 设为允许</string>
+    <string name="floating_app_unavailable">无法控制此应用</string>
     <string name="profiles">配置文件</string>
     <string name="profiles_subtitle">一键切换防火墙场景</string>
     <string name="profile_auto_enable_firewall">启用配置时自动开启防火墙</string>
@@ -563,5 +568,5 @@
     <string name="hide_from_recents">在最近任务中隐藏 ShizuWall</string>
     <string name="profile_duplicate">复制</string>
     <string name="backend_matrix_title">VPN 模式有何不同</string>
-    <string name="backend_matrix_vpn">只有 VPN 模式可以:\n• 阻止系统应用\n• 仅在 Wi‑Fi 下阻止\n• 配合始终开启的 VPN 开机即阻止\n\nVPN 模式不能:\n• 使用智能前台、混合或专注追踪\n• 在其他 VPN 开启时运行\n• 没有助手时阻止其他用户资料</string>
+    <string name="backend_matrix_vpn">只有 VPN 模式可以:\n• 阻止系统应用\n• 仅在 Wi‑Fi 下阻止\n• 配合始终开启的 VPN 开机即阻止\n\nVPN 模式不能:\n• 使用智能前台、混合或专注追踪\n• 通过悬浮按钮控制前台应用\n• 在其他 VPN 开启时运行\n• 没有助手时阻止其他用户资料</string>
 </resources>

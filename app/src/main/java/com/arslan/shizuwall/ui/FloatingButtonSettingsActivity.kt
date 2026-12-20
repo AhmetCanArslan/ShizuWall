@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import com.arslan.shizuwall.R
+import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.services.FloatingButtonService
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -21,6 +22,7 @@ class FloatingButtonSettingsActivity : BaseActivity() {
     private lateinit var sliderFadeDelay: Slider
     private lateinit var switchEdgeSnap: MaterialSwitch
     private lateinit var switchDisableDim: MaterialSwitch
+    private lateinit var switchForeground: MaterialSwitch
     private lateinit var tvOpacityValue: TextView
     private lateinit var tvSizeValue: TextView
     private lateinit var tvFadeDelayValue: TextView
@@ -41,6 +43,7 @@ class FloatingButtonSettingsActivity : BaseActivity() {
         sliderFadeDelay = findViewById(R.id.sliderFadeDelay)
         switchEdgeSnap = findViewById(R.id.switchEdgeSnap)
         switchDisableDim = findViewById(R.id.switchDisableDim)
+        switchForeground = findViewById(R.id.switchForeground)
         tvOpacityValue = findViewById(R.id.tvOpacityValue)
         tvSizeValue = findViewById(R.id.tvSizeValue)
         tvFadeDelayValue = findViewById(R.id.tvFadeDelayValue)
@@ -70,6 +73,13 @@ class FloatingButtonSettingsActivity : BaseActivity() {
             FloatingButtonService.KEY_FLOATING_DISABLE_DIM, false
         )
 
+        val vpn = WorkingMode.of(this) == WorkingMode.VPN
+        switchForeground.isEnabled = !vpn
+        switchForeground.isChecked = !vpn && sharedPreferences.getBoolean(
+            FloatingButtonService.KEY_FLOATING_FRONT_APP, false
+        )
+        if (vpn) findViewById<TextView>(R.id.tvForegroundDesc).setText(R.string.vpn_mode_unavailable)
+
         updateOpacityLabel(opacity)
         updateSizeLabel(size)
         updateFadeDelayLabel(fadeDelay)
@@ -90,6 +100,9 @@ class FloatingButtonSettingsActivity : BaseActivity() {
             val v = value.toInt()
             updateFadeDelayLabel(v)
             sharedPreferences.edit().putInt(FloatingButtonService.KEY_FLOATING_FADE_DELAY, v).apply()
+        }
+        switchForeground.setOnCheckedChangeListener { _, isChecked ->
+            sharedPreferences.edit().putBoolean(FloatingButtonService.KEY_FLOATING_FRONT_APP, isChecked).apply()
         }
         switchEdgeSnap.setOnCheckedChangeListener { _, isChecked ->
             sharedPreferences.edit().putBoolean(FloatingButtonService.KEY_FLOATING_EDGE_SNAP, isChecked).apply()

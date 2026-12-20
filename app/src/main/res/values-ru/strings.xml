@@ -373,6 +373,11 @@
     <string name="floating_seconds_format">%1$d s</string>
     <string name="floating_disable_dim">Не затемнять</string>
     <string name="floating_disable_dim_desc">Кнопка остаётся полностью видимой и никогда не затемняется и не прячется у края при простое</string>
+    <string name="floating_foreground">Управление приложением на экране</string>
+    <string name="floating_foreground_desc">Нажатие блокирует или разрешает приложение на экране, удержание включает или выключает брандмауэр.</string>
+    <string name="floating_app_set_block">%1$s: задана блокировка</string>
+    <string name="floating_app_set_allow">%1$s: задано разрешение</string>
+    <string name="floating_app_unavailable">Этим приложением нельзя управлять</string>
     <string name="profiles">Профили</string>
     <string name="profiles_subtitle">Переключайте конфигурации брандмауэра одним касанием</string>
     <string name="profile_auto_enable_firewall">Включать брандмауэр при активации профиля</string>
@@ -568,5 +573,5 @@
     <string name="hide_from_recents">Скрыть ShizuWall из недавних приложений</string>
     <string name="profile_duplicate">Дублировать</string>
     <string name="backend_matrix_title">Чем отличается режим VPN</string>
-    <string name="backend_matrix_vpn">Только режим VPN может:\n• Блокировать системные приложения\n• Блокировать только в Wi‑Fi\n• Блокировать с загрузки, с постоянным VPN\n\nРежим VPN не может:\n• Использовать Smart Foreground, Гибридный или Focus Tracker\n• Работать при включённом другом VPN\n• Блокировать другие профили без помощника</string>
+    <string name="backend_matrix_vpn">Только режим VPN может:\n• Блокировать системные приложения\n• Блокировать только в Wi‑Fi\n• Блокировать с загрузки, с постоянным VPN\n\nРежим VPN не может:\n• Использовать Smart Foreground, Гибридный или Focus Tracker\n• Управлять приложением на экране с плавающей кнопки\n• Работать при включённом другом VPN\n• Блокировать другие профили без помощника</string>
 </resources>

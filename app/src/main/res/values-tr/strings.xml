@@ -371,6 +371,11 @@
     <string name="floating_seconds_format">%1$d s</string>
     <string name="floating_disable_dim">Hiç Soldurma</string>
     <string name="floating_disable_dim_desc">Boşta kaldığında düğmeyi tam görünür tutar, asla soldurmaz veya kenara gizlemez</string>
+    <string name="floating_foreground">Öndeki uygulamayı kontrol et</string>
+    <string name="floating_foreground_desc">Dokunmak ekrandaki uygulamayı engeller veya izin verir, basılı tutmak güvenlik duvarını açıp kapatır.</string>
+    <string name="floating_app_set_block">%1$s engellenecek olarak ayarlandı</string>
+    <string name="floating_app_set_allow">%1$s izinli olarak ayarlandı</string>
+    <string name="floating_app_unavailable">Bu uygulama kontrol edilemiyor</string>
     <string name="profiles">Profiller</string>
     <string name="profiles_subtitle">Güvenlik duvarı bağlamlarını tek dokunuşla değiştirin</string>
     <string name="profile_auto_enable_firewall">Profil etkinleştirilince güvenlik duvarını aç</string>
@@ -564,5 +569,5 @@
     <string name="hide_from_recents">ShizuWall\'ı son uygulamalarda gizle</string>
     <string name="profile_duplicate">Çoğalt</string>
     <string name="backend_matrix_title">VPN modunun farkı</string>
-    <string name="backend_matrix_vpn">VPN modu yapabilir, diğerleri yapamaz:\n• Sistem uygulamalarını engellemek\n• Yalnızca Wi‑Fi\'da engellemek\n• Her zaman açık VPN ile açılıştan itibaren engellemek\n\nVPN modu yapamaz:\n• Akıllı Ön Plan, Hibrit veya Odak Takibi kullanmak\n• Başka bir VPN açıkken çalışmak\n• Yardımcı olmadan diğer profilleri engellemek</string>
+    <string name="backend_matrix_vpn">VPN modu yapabilir, diğerleri yapamaz:\n• Sistem uygulamalarını engellemek\n• Yalnızca Wi‑Fi\'da engellemek\n• Her zaman açık VPN ile açılıştan itibaren engellemek\n\nVPN modu yapamaz:\n• Akıllı Ön Plan, Hibrit veya Odak Takibi kullanmak\n• Öndeki uygulamayı yüzen butondan kontrol etmek\n• Başka bir VPN açıkken çalışmak\n• Yardımcı olmadan diğer profilleri engellemek</string>
 </resources>

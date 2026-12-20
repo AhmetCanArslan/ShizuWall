@@ -371,6 +371,11 @@
     <string name="floating_seconds_format">%1$d s</string>
     <string name="floating_disable_dim">Nezeslabovat</string>
     <string name="floating_disable_dim_desc">Udržet tlačítko plně viditelné a nikdy je nezeslabovat ani nezasouvat, když je nečinné</string>
+    <string name="floating_foreground">Ovládání aplikace v popředí</string>
+    <string name="floating_foreground_desc">Klepnutím zablokujete nebo povolíte aplikaci na obrazovce, podržením zapnete či vypnete firewall.</string>
+    <string name="floating_app_set_block">%1$s nastaveno na blokování</string>
+    <string name="floating_app_set_allow">%1$s nastaveno na povolení</string>
+    <string name="floating_app_unavailable">Tuto aplikaci nelze ovládat</string>
     <string name="profiles">Profily</string>
     <string name="profiles_subtitle">Přepínejte kontexty firewallu jedním klepnutím</string>
     <string name="profile_auto_enable_firewall">Zapnout firewall při aktivaci profilu</string>
@@ -566,5 +571,5 @@
     <string name="hide_from_recents">Skrýt ShizuWall z nedávných aplikací</string>
     <string name="profile_duplicate">Duplikovat</string>
     <string name="backend_matrix_title">Čím se liší režim VPN</string>
-    <string name="backend_matrix_vpn">Jen režim VPN umí:\n• Blokovat systémové aplikace\n• Blokovat jen na Wi‑Fi\n• Blokovat od spuštění, s trvalou VPN\n\nRežim VPN neumí:\n• Používat Smart Foreground, Hybrid ani Focus Tracker\n• Běžet při zapnuté jiné VPN\n• Blokovat jiné profily bez pomocníka</string>
+    <string name="backend_matrix_vpn">Jen režim VPN umí:\n• Blokovat systémové aplikace\n• Blokovat jen na Wi‑Fi\n• Blokovat od spuštění, s trvalou VPN\n\nRežim VPN neumí:\n• Používat Smart Foreground, Hybrid ani Focus Tracker\n• Ovládat aplikaci v popředí plovoucím tlačítkem\n• Běžet při zapnuté jiné VPN\n• Blokovat jiné profily bez pomocníka</string>
 </resources>

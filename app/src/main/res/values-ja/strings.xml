@@ -373,6 +373,11 @@
     <string name="floating_seconds_format">%1$d s</string>
     <string name="floating_disable_dim">薄暗くしない</string>
     <string name="floating_disable_dim_desc">アイドル時にボタンを完全に表示したままにし、フェードや端への収納を行いません</string>
+    <string name="floating_foreground">前面アプリの操作</string>
+    <string name="floating_foreground_desc">タップで画面上のアプリをブロックまたは許可、長押しでファイアウォールを切り替えます。</string>
+    <string name="floating_app_set_block">%1$s をブロックに設定しました</string>
+    <string name="floating_app_set_allow">%1$s を許可に設定しました</string>
+    <string name="floating_app_unavailable">このアプリは操作できません</string>
     <string name="profiles">プロファイル</string>
     <string name="profiles_subtitle">ワンタップでファイアウォールのコンテキストを切り替え</string>
     <string name="profile_auto_enable_firewall">プロファイル適用時にファイアウォールを有効化</string>
@@ -566,5 +571,5 @@
     <string name="hide_from_recents">最近のアプリに ShizuWall を表示しない</string>
     <string name="profile_duplicate">複製</string>
     <string name="backend_matrix_title">VPN モードの違い</string>
-    <string name="backend_matrix_vpn">VPN モードだけができること:\n• システムアプリのブロック\n• Wi‑Fi のみでのブロック\n• 常時接続 VPN による起動直後からのブロック\n\nVPN モードでできないこと:\n• スマートフォアグラウンド、ハイブリッド、フォーカストラッカーの使用\n• 他の VPN との同時使用\n• ヘルパーなしでの他プロファイルのブロック</string>
+    <string name="backend_matrix_vpn">VPN モードだけができること:\n• システムアプリのブロック\n• Wi‑Fi のみでのブロック\n• 常時接続 VPN による起動直後からのブロック\n\nVPN モードでできないこと:\n• スマートフォアグラウンド、ハイブリッド、フォーカストラッカーの使用\n• フローティングボタンからの前面アプリの操作\n• 他の VPN との同時使用\n• ヘルパーなしでの他プロファイルのブロック</string>
 </resources>

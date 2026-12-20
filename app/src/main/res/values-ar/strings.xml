@@ -373,6 +373,11 @@
     <string name="floating_seconds_format">%1$d s</string>
     <string name="floating_disable_dim">عدم التعتيم</string>
     <string name="floating_disable_dim_desc">حافظ على ظهور الزر بالكامل ولا تعتّمه أو تخفيه عند الخمول</string>
+    <string name="floating_foreground">التحكم بالتطبيق الأمامي</string>
+    <string name="floating_foreground_desc">اضغط لحظر التطبيق الظاهر على الشاشة أو السماح له، واضغط مطولًا لتشغيل الجدار الناري أو إيقافه.</string>
+    <string name="floating_app_set_block">تم ضبط %1$s على الحظر</string>
+    <string name="floating_app_set_allow">تم ضبط %1$s على السماح</string>
+    <string name="floating_app_unavailable">لا يمكن التحكم في هذا التطبيق</string>
     <string name="profiles">ملفات التعريف</string>
     <string name="profiles_subtitle">بدّل سياقات جدار الحماية بنقرة واحدة</string>
     <string name="profile_auto_enable_firewall">تشغيل جدار الحماية عند تفعيل ملف تعريف</string>
@@ -570,5 +575,5 @@
     <string name="hide_from_recents">إخفاء ShizuWall من التطبيقات الأخيرة</string>
     <string name="profile_duplicate">تكرار</string>
     <string name="backend_matrix_title">كيف يختلف وضع VPN</string>
-    <string name="backend_matrix_vpn">يستطيع وضع VPN فقط:\n• حظر تطبيقات النظام\n• الحظر على Wi‑Fi فقط\n• الحظر منذ الإقلاع مع VPN الدائم\n\nلا يستطيع وضع VPN:\n• استخدام المقدمة الذكية أو الهجين أو تتبع التركيز\n• العمل أثناء تشغيل VPN آخر\n• حظر الملفات الشخصية الأخرى بدون مساعد</string>
+    <string name="backend_matrix_vpn">يستطيع وضع VPN فقط:\n• حظر تطبيقات النظام\n• الحظر على Wi‑Fi فقط\n• الحظر منذ الإقلاع مع VPN الدائم\n\nلا يستطيع وضع VPN:\n• استخدام المقدمة الذكية أو الهجين أو تتبع التركيز\n• التحكم بالتطبيق الأمامي من الزر العائم\n• العمل أثناء تشغيل VPN آخر\n• حظر الملفات الشخصية الأخرى بدون مساعد</string>
 </resources>

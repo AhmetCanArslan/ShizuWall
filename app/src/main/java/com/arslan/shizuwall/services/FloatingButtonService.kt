@@ -9,6 +9,10 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.core.app.NotificationCompat
 import com.arslan.shizuwall.R
+import com.arslan.shizuwall.WorkingMode
+import com.arslan.shizuwall.firewall.ForegroundTaskProbe
+import com.arslan.shizuwall.utils.AppKey
+import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.utils.FirewallUtils
 import kotlinx.coroutines.*
@@ -25,6 +29,7 @@ class FloatingButtonService : Service() {
         const val KEY_FLOATING_FADE_DELAY = "floating_button_fade_delay"
         const val KEY_FLOATING_EDGE_SNAP = "floating_button_edge_snap"
         const val KEY_FLOATING_DISABLE_DIM = "floating_button_disable_dim"
+        const val KEY_FLOATING_FRONT_APP = "floating_button_front_app_control"
 
         const val DEFAULT_IDLE_OPACITY = 30
         const val DEFAULT_SIZE_DP = 56
@@ -183,6 +188,8 @@ class FloatingButtonService : Service() {
         var initialTouchY = 0f
         var moved = false
         var wasTucked = false
+        var longPress: Job? = null
+        var longPressed = false
 
         resetInactivityTimer()
 
@@ -202,6 +209,13 @@ class FloatingButtonService : Service() {
                     initialTouchY = event.rawY
                     moved = false
                     v.alpha = 0.7f
+                    longPressed = false
+                    if (frontAppControl() && !wasTucked) longPress = scope.launch {
+                        delay(ViewConfiguration.getLongPressTimeout().toLong())
+                        longPressed = true
+                        v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                        toggleFirewall()
+                    }
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
@@ -210,6 +224,7 @@ class FloatingButtonService : Service() {
                             Math.abs(event.rawY - initialTouchY) > touchSlop)
                     ) {
                         moved = true
+                        longPress?.cancel()
 
                         xAnimator?.cancel()
                         initialX = params.x
@@ -226,11 +241,12 @@ class FloatingButtonService : Service() {
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     v.alpha = 1.0f
+                    longPress?.cancel()
                     if (moved) {
                         snapToEdge()
-                    } else if (event.action == MotionEvent.ACTION_UP && !wasTucked) {
-
-                        onFabClicked()
+                    } else if (event.action == MotionEvent.ACTION_UP && !wasTucked && !longPressed) {
+                        val held = event.eventTime - event.downTime >= ViewConfiguration.getLongPressTimeout()
+                        if (held && frontAppControl()) toggleFirewall() else onFabClicked()
                     }
                     lastX = params.x
                     lastY = params.y
@@ -347,12 +363,40 @@ class FloatingButtonService : Service() {
         fabIcon?.imageTintList = tint
     }
 
+    private fun frontAppControl(): Boolean =
+        sharedPreferences.getBoolean(KEY_FLOATING_FRONT_APP, false) && WorkingMode.of(this) != WorkingMode.VPN
+
     private fun onFabClicked() {
+        if (frontAppControl()) toggleFrontApp() else toggleFirewall()
+    }
+
+    private fun toggleFirewall() {
         val enable = !loadFirewallEnabled()
         scope.launch {
             FirewallUtils.toggle(this@FloatingButtonService, sharedPreferences, enable)
             updateFabAppearance()
         }
+    }
+
+    private fun toggleFrontApp() {
+        scope.launch {
+            val key = ForegroundTaskProbe.query(this@FloatingButtonService)
+                ?.let { if (MultiUserApps.isEnabled(this@FloatingButtonService)) it else AppKey.packageOf(it) }
+            if (key == null || !FirewallUtils.isToggleable(this@FloatingButtonService, sharedPreferences, key)) {
+                toast(R.string.floating_app_unavailable)
+                return@launch
+            }
+            val block = !FirewallUtils.isBlockListed(sharedPreferences, key)
+            FirewallUtils.toggleApp(this@FloatingButtonService, sharedPreferences, key)
+            val label = runCatching {
+                packageManager.getApplicationLabel(packageManager.getApplicationInfo(AppKey.packageOf(key), 0))
+            }.getOrDefault(AppKey.packageOf(key))
+            toast(if (block) R.string.floating_app_set_block else R.string.floating_app_set_allow, label)
+        }
+    }
+
+    private fun toast(res: Int, vararg args: Any) {
+        android.widget.Toast.makeText(this, getString(res, *args), android.widget.Toast.LENGTH_SHORT).show()
     }
 
     private fun loadFirewallEnabled(): Boolean = FirewallUtils.loadFirewallEnabled(sharedPreferences)

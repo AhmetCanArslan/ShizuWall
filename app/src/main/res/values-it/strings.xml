@@ -371,6 +371,11 @@
     <string name="floating_seconds_format">%1$d s</string>
     <string name="floating_disable_dim">Non attenuare</string>
     <string name="floating_disable_dim_desc">Mantieni il pulsante completamente visibile senza mai dissolverlo o accostarlo quando è inattivo</string>
+    <string name="floating_foreground">Controlla l\'app in primo piano</string>
+    <string name="floating_foreground_desc">Tocca per bloccare o consentire l\'app sullo schermo, tieni premuto per attivare o disattivare il firewall.</string>
+    <string name="floating_app_set_block">%1$s impostata su blocca</string>
+    <string name="floating_app_set_allow">%1$s impostata su consenti</string>
+    <string name="floating_app_unavailable">Questa app non può essere controllata</string>
 
     <string name="profiles">Profili</string>
     <string name="profiles_subtitle">Cambia contesto del firewall con un tocco</string>
@@ -565,5 +570,5 @@
     <string name="hide_from_recents">Nascondi ShizuWall dalle app recenti</string>
     <string name="profile_duplicate">Duplica</string>
     <string name="backend_matrix_title">In cosa differisce la modalità VPN</string>
-    <string name="backend_matrix_vpn">Solo la modalità VPN può:\n• Bloccare le app di sistema\n• Bloccare solo su Wi‑Fi\n• Bloccare dall\'avvio, con la VPN sempre attiva\n\nLa modalità VPN non può:\n• Usare Smart Foreground, Ibrida o Focus Tracker\n• Funzionare con un\'altra VPN attiva\n• Bloccare altri profili senza un helper</string>
+    <string name="backend_matrix_vpn">Solo la modalità VPN può:\n• Bloccare le app di sistema\n• Bloccare solo su Wi‑Fi\n• Bloccare dall\'avvio, con la VPN sempre attiva\n\nLa modalità VPN non può:\n• Usare Smart Foreground, Ibrida o Focus Tracker\n• Controllare l\'app in primo piano dal pulsante flottante\n• Funzionare con un\'altra VPN attiva\n• Bloccare altri profili senza un helper</string>
 </resources>

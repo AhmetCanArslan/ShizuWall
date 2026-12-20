@@ -371,6 +371,11 @@
     <string name="floating_seconds_format">%1$d s</string>
     <string name="floating_disable_dim">Nicht abdunkeln</string>
     <string name="floating_disable_dim_desc">Button dauerhaft sichtbar halten und ihn im Leerlauf nie abdunkeln oder einklappen</string>
+    <string name="floating_foreground">Vordergrund-App steuern</string>
+    <string name="floating_foreground_desc">Tippen blockiert oder erlaubt die App auf dem Bildschirm, Gedrückthalten schaltet die Firewall um.</string>
+    <string name="floating_app_set_block">%1$s auf Blockieren gesetzt</string>
+    <string name="floating_app_set_allow">%1$s auf Erlauben gesetzt</string>
+    <string name="floating_app_unavailable">Diese App kann nicht gesteuert werden</string>
     <string name="profiles">Profile</string>
     <string name="profiles_subtitle">Firewall-Kontexte mit einem Tippen wechseln</string>
     <string name="profile_auto_enable_firewall">Firewall beim Aktivieren eines Profils einschalten</string>
@@ -564,5 +569,5 @@
     <string name="hide_from_recents">ShizuWall in „Zuletzt verwendet“ ausblenden</string>
     <string name="profile_duplicate">Duplizieren</string>
     <string name="backend_matrix_title">So unterscheidet sich der VPN-Modus</string>
-    <string name="backend_matrix_vpn">Nur der VPN-Modus kann:\n• Systemapps blockieren\n• Nur im WLAN blockieren\n• Ab dem Start blockieren, mit durchgehend aktivem VPN\n\nDer VPN-Modus kann nicht:\n• Smart Foreground, Hybrid oder Focus Tracker nutzen\n• Laufen, während ein anderes VPN aktiv ist\n• Andere Profile ohne Helfer blockieren</string>
+    <string name="backend_matrix_vpn">Nur der VPN-Modus kann:\n• Systemapps blockieren\n• Nur im WLAN blockieren\n• Ab dem Start blockieren, mit durchgehend aktivem VPN\n\nDer VPN-Modus kann nicht:\n• Smart Foreground, Hybrid oder Focus Tracker nutzen\n• Die Vordergrund-App über den schwebenden Button steuern\n• Laufen, während ein anderes VPN aktiv ist\n• Andere Profile ohne Helfer blockieren</string>
 </resources>
