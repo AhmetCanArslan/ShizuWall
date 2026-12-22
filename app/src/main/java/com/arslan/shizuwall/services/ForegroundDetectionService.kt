@@ -18,7 +18,6 @@ import android.view.inputmethod.InputMethodManager
 import androidx.core.app.NotificationCompat
 import com.arslan.shizuwall.FirewallMode
 import com.arslan.shizuwall.R
-import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.shell.ShellExecutor
 import com.arslan.shizuwall.shell.ShellExecutorProvider
 import com.arslan.shizuwall.ui.MainActivity
@@ -253,7 +252,6 @@ class ForegroundDetectionService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
-        ForegroundTaskWatcher.stop()
         sharedPreferences.unregisterOnSharedPreferenceChangeListener(prefListener)
         try { unregisterReceiver(packageReceiver) } catch (_: Exception) {}
         serviceScope.cancel()
@@ -283,10 +281,7 @@ class ForegroundDetectionService : Service() {
                         return@launch
                     }
                     try {
-                        val working = WorkingMode.fromName(sharedPreferences.getString(MainActivity.KEY_WORKING_MODE, null))
-                        if (!ForegroundTaskWatcher.isActive || ForegroundTaskWatcher.mode != working) {
-                            ForegroundTaskWatcher.start(applicationContext) { samples.trySend(it) }
-                        }
+                        ForegroundTaskWatcher.start(applicationContext, samples) { samples.trySend(it) }
                         val executor = getShellExecutor()
                         if (!executor.exec("cmd connectivity get-chain3-enabled").stdout.trim().equals("true", ignoreCase = true)) {
                             executor.exec(FirewallCommands.CHAIN3_ENABLE)
@@ -302,7 +297,7 @@ class ForegroundDetectionService : Service() {
             } finally {
                 consumer.cancel()
                 samples.close()
-                ForegroundTaskWatcher.stop()
+                ForegroundTaskWatcher.stop(samples)
             }
         }
     }

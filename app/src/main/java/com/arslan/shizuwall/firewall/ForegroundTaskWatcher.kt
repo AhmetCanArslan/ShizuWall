@@ -7,9 +7,12 @@ import com.arslan.shizuwall.daemon.PersistentDaemonManager
 import com.arslan.shizuwall.shell.RootForegroundWatchSession
 import com.arslan.shizuwall.shizuku.IShizuWallForegroundListener
 import com.arslan.shizuwall.shizuku.ShizukuUserServiceManager
-import com.arslan.shizuwall.ui.MainActivity
 import java.net.Socket
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import rikka.shizuku.Shizuku
 
@@ -19,40 +22,66 @@ object ForegroundTaskWatcher {
     private const val WATCH_COMMAND = "fg-watch"
     private const val KEEPALIVE = "."
 
-    @Volatile
-    var isActive = false
-        private set
+    private val lock = Mutex()
+    private val listeners = ConcurrentHashMap<Any, (String) -> Unit>()
 
     @Volatile
-    var mode: WorkingMode? = null
-        private set
+    private var isActive = false
+
+    @Volatile
+    private var last: String? = null
+    private var mode: WorkingMode? = null
     private var socket: Socket? = null
     private var reader: Thread? = null
     private var shizukuListener: IShizuWallForegroundListener? = null
 
-    suspend fun start(context: Context, onTask: (String) -> Unit): Boolean = withContext(Dispatchers.IO) {
-        stop()
-        val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
-        val working = WorkingMode.fromName(prefs.getString(MainActivity.KEY_WORKING_MODE, null))
+    suspend fun start(context: Context, owner: Any, onTask: (String) -> Unit): Boolean = withContext(Dispatchers.IO) {
+        lock.withLock {
+            val isNew = listeners.put(owner, onTask) == null
+            val working = WorkingMode.of(context)
+            if (isStreaming(working)) {
+                if (isNew) last?.let(onTask)
+                true
+            } else {
+                close()
+                open(context, working)
+            }
+        }
+    }
+
+    suspend fun stop(owner: Any) = withContext(NonCancellable + Dispatchers.IO) {
+        lock.withLock {
+            listeners.remove(owner)
+            if (listeners.isEmpty()) close()
+        }
+    }
+
+    private fun isStreaming(working: WorkingMode): Boolean =
+        isActive && mode == working && (working != WorkingMode.SHIZUKU || ShizukuUserServiceManager.peek() != null)
+
+    private suspend fun open(context: Context, working: WorkingMode): Boolean {
+        isActive = true
+        mode = working
         val started = try {
             when (working) {
-                WorkingMode.SHIZUKU, WorkingMode.VPN -> startShizuku(onTask)
-                WorkingMode.LADB -> startDaemon(context, onTask)
+                WorkingMode.SHIZUKU, WorkingMode.VPN -> startShizuku()
+                WorkingMode.LADB -> startDaemon(context)
                 WorkingMode.ROOT -> RootForegroundWatchSession.start(
-                    PerUidFirewall.extractHelperDex(context).absolutePath
-                ) { line -> dispatch(line, onTask) }
+                    PerUidFirewall.extractHelperDex(context).absolutePath,
+                    ::dispatch
+                )
             }
         } catch (t: Throwable) {
             Log.w(TAG, "Foreground watch failed to start", t)
             false
         }
-        mode = working.takeIf { started }
-        isActive = started
-        started
+        if (!started) close()
+        return started && isActive
     }
 
-    fun stop() {
+    private fun close() {
         isActive = false
+        last = null
         when (mode) {
             WorkingMode.SHIZUKU, WorkingMode.VPN -> runCatching { ShizukuUserServiceManager.peek()?.stopForegroundWatch() }
             WorkingMode.LADB -> {
@@ -67,12 +96,12 @@ object ForegroundTaskWatcher {
         mode = null
     }
 
-    private suspend fun startShizuku(onTask: (String) -> Unit): Boolean {
+    private suspend fun startShizuku(): Boolean {
         if (!Shizuku.pingBinder()) return false
         val service = ShizukuUserServiceManager.obtain() ?: return false
         val listener = object : IShizuWallForegroundListener.Stub() {
             override fun onForegroundTask(task: String?) {
-                dispatch(task, onTask)
+                dispatch(task)
             }
         }
         shizukuListener = listener
@@ -80,12 +109,12 @@ object ForegroundTaskWatcher {
         return true
     }
 
-    private fun startDaemon(context: Context, onTask: (String) -> Unit): Boolean {
+    private fun startDaemon(context: Context): Boolean {
         val opened = PersistentDaemonManager(context).openStreamingCommand(WATCH_COMMAND)
         socket = opened
         reader = Thread {
             try {
-                opened.getInputStream().bufferedReader().forEachLine { dispatch(it, onTask) }
+                opened.getInputStream().bufferedReader().forEachLine(::dispatch)
             } catch (_: Exception) {
             } finally {
                 if (socket === opened) {
@@ -100,7 +129,7 @@ object ForegroundTaskWatcher {
         return true
     }
 
-    private fun dispatch(line: String?, onTask: (String) -> Unit) {
+    private fun dispatch(line: String?) {
         val value = line?.trim().orEmpty()
         if (value.isEmpty() || value == KEEPALIVE) return
         if (value.startsWith("Error", ignoreCase = true)) {
@@ -108,6 +137,8 @@ object ForegroundTaskWatcher {
             isActive = false
             return
         }
-        ForegroundTaskProbe.parse(value)?.let(onTask)
+        val key = ForegroundTaskProbe.parse(value) ?: return
+        last = key
+        listeners.values.forEach { it(key) }
     }
 }

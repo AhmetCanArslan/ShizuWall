@@ -10,7 +10,10 @@ import android.widget.ImageView
 import androidx.core.app.NotificationCompat
 import com.arslan.shizuwall.R
 import com.arslan.shizuwall.WorkingMode
+import com.arslan.shizuwall.firewall.FirewallTargets
 import com.arslan.shizuwall.firewall.ForegroundTaskProbe
+import com.arslan.shizuwall.firewall.ForegroundTaskWatcher
+import com.arslan.shizuwall.firewall.PerUidFirewall
 import com.arslan.shizuwall.utils.AppKey
 import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.ui.MainActivity
@@ -30,6 +33,8 @@ class FloatingButtonService : Service() {
         const val KEY_FLOATING_EDGE_SNAP = "floating_button_edge_snap"
         const val KEY_FLOATING_DISABLE_DIM = "floating_button_disable_dim"
         const val KEY_FLOATING_FRONT_APP = "floating_button_front_app_control"
+
+        private const val WATCH_CHECK_MS = 60_000L
 
         const val DEFAULT_IDLE_OPACITY = 30
         const val DEFAULT_SIZE_DP = 56
@@ -63,6 +68,8 @@ class FloatingButtonService : Service() {
     private var lastX = 0
     private var lastY = 0
     private var inactivityJob: Job? = null
+    private var watchJob: Job? = null
+    private var frontApp: String? = null
     private var xAnimator: android.animation.ValueAnimator? = null
 
     private val job = Job()
@@ -70,9 +77,13 @@ class FloatingButtonService : Service() {
 
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
-            MainActivity.KEY_FIREWALL_ENABLED,
             MainActivity.KEY_ACTIVE_PACKAGES,
+            MainActivity.KEY_MOBILE_ONLY_APPS,
             MainActivity.KEY_FIREWALL_SAVED_ELAPSED -> updateFabAppearance()
+
+            MainActivity.KEY_FIREWALL_ENABLED,
+            MainActivity.KEY_WORKING_MODE,
+            KEY_FLOATING_FRONT_APP -> syncFrontAppWatch()
 
             KEY_FLOATING_IDLE_OPACITY,
             KEY_FLOATING_SIZE,
@@ -94,6 +105,7 @@ class FloatingButtonService : Service() {
         startForeground(NOTIFICATION_ID, createNotification())
         sharedPreferences.registerOnSharedPreferenceChangeListener(prefsListener)
         showFloatingButton()
+        syncFrontAppWatch()
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
@@ -352,16 +364,51 @@ class FloatingButtonService : Service() {
 
     private fun updateFabAppearance() {
         val enabled = loadFirewallEnabled()
+        val blocked = frontApp?.takeIf { enabled && it in FirewallUtils.loadActivePackages(sharedPreferences) }
+        val mobileOnly = blocked != null &&
+            FirewallTargets.isMobileOnly(PerUidFirewall.mobileOnlyKeys(this), blocked, MultiUserApps.isEnabled(this))
         fabIcon?.setImageResource(
-            if (enabled) R.drawable.ic_firewall_on else R.drawable.ic_firewall_off
+            when {
+                mobileOnly -> R.drawable.ic_mobile_bars_block
+                enabled && blocked == null -> R.drawable.ic_firewall_on
+                else -> R.drawable.ic_firewall_off
+            }
         )
-        val tint = if (enabled) {
-            android.content.res.ColorStateList.valueOf(0xFF4CAF50.toInt())
-        } else {
-            android.content.res.ColorStateList.valueOf(0xFFBDBDBD.toInt())
+        val tint = when {
+            blocked != null -> 0xFFF44336
+            enabled -> 0xFF4CAF50
+            else -> 0xFFBDBDBD
         }
-        fabIcon?.imageTintList = tint
+        fabIcon?.imageTintList = android.content.res.ColorStateList.valueOf(tint.toInt())
     }
+
+    private fun showFrontApp(key: String?) {
+        frontApp = key?.let(::frontKey)
+        updateFabAppearance()
+    }
+
+    private fun syncFrontAppWatch() {
+        watchJob?.cancel()
+        showFrontApp(null)
+        if (!frontAppControl() || !loadFirewallEnabled()) return
+        watchJob = scope.launch(Dispatchers.IO) {
+            val owner = Any()
+            try {
+                while (isActive) {
+                    val watching = ForegroundTaskWatcher.start(applicationContext, owner) { key ->
+                        launch(Dispatchers.Main) { showFrontApp(key) }
+                    }
+                    if (!watching) launch(Dispatchers.Main) { showFrontApp(null) }
+                    delay(WATCH_CHECK_MS)
+                }
+            } finally {
+                ForegroundTaskWatcher.stop(owner)
+            }
+        }
+    }
+
+    private fun frontKey(key: String): String =
+        if (MultiUserApps.isEnabled(this)) key else AppKey.packageOf(key)
 
     private fun frontAppControl(): Boolean =
         sharedPreferences.getBoolean(KEY_FLOATING_FRONT_APP, false) && WorkingMode.of(this) != WorkingMode.VPN
@@ -380,8 +427,7 @@ class FloatingButtonService : Service() {
 
     private fun toggleFrontApp() {
         scope.launch {
-            val key = ForegroundTaskProbe.query(this@FloatingButtonService)
-                ?.let { if (MultiUserApps.isEnabled(this@FloatingButtonService)) it else AppKey.packageOf(it) }
+            val key = ForegroundTaskProbe.query(this@FloatingButtonService)?.let(::frontKey)
             if (key == null || !FirewallUtils.isToggleable(this@FloatingButtonService, sharedPreferences, key)) {
                 toast(R.string.floating_app_unavailable)
                 return@launch
