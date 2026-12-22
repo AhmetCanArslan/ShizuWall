@@ -20,6 +20,8 @@ class NotificationActionReceiver : BroadcastReceiver() {
         const val ACTION_ADD_TO_LIST = "com.arslan.shizuwall.ACTION_ADD_TO_LIST"
         const val ACTION_WHITELIST_APP = "com.arslan.shizuwall.ACTION_WHITELIST_APP"
         const val ACTION_ALLOW_AND_UNSELECT = "com.arslan.shizuwall.ACTION_ALLOW_AND_UNSELECT"
+        const val ACTION_ALLOW_BLOCKED = "com.arslan.shizuwall.ACTION_ALLOW_BLOCKED"
+        const val ACTION_MUTE_ATTEMPTS = "com.arslan.shizuwall.ACTION_MUTE_ATTEMPTS"
         const val ACTION_DISMISS = "com.arslan.shizuwall.ACTION_DISMISS"
         const val EXTRA_PACKAGE_NAME = "extra_package_name"
     }
@@ -42,6 +44,17 @@ class NotificationActionReceiver : BroadcastReceiver() {
             ACTION_ALLOW_AND_UNSELECT -> {
                 val pending = goAsync()
                 allowAndUnselect(context, packageName, pending)
+            }
+            ACTION_ALLOW_BLOCKED -> context.sendBroadcast(
+                Intent(context, FirewallControlReceiver::class.java)
+                    .setAction(MainActivity.ACTION_FIREWALL_CONTROL)
+                    .putExtra(MainActivity.EXTRA_FIREWALL_ENABLED, false)
+                    .putExtra(MainActivity.EXTRA_PACKAGES_CSV, packageName)
+            )
+            ACTION_MUTE_ATTEMPTS -> {
+                val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+                val muted = prefs.getStringSet(MainActivity.KEY_MUTED_ATTEMPT_APPS, emptySet()).orEmpty()
+                prefs.edit().putStringSet(MainActivity.KEY_MUTED_ATTEMPT_APPS, muted + packageName).apply()
             }
         }
 

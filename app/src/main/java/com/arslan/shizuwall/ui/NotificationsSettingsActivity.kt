@@ -64,24 +64,6 @@ class NotificationsSettingsActivity : BaseActivity() {
         switchFloatingButton.isChecked = sharedPreferences.getBoolean(FloatingButtonService.KEY_FLOATING_BUTTON_ENABLED, false)
     }
 
-    private fun checkAndRequestNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                val hasAsked = sharedPreferences.getBoolean("has_asked_notif", false)
-                if (!hasAsked || androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale(this, android.Manifest.permission.POST_NOTIFICATIONS)) {
-                    sharedPreferences.edit().putBoolean("has_asked_notif", true).apply()
-                    androidx.core.app.ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1002)
-                } else {
-                    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                        putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-                    }
-                    startActivity(intent)
-                    Toast.makeText(this, getString(R.string.notification_permission_background_request), Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
-
     private fun setupListeners() {
         switchAppMonitor.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

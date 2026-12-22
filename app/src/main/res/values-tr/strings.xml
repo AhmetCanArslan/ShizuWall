@@ -141,6 +141,10 @@
     <string name="firewall_status_notification_description">Geçerli güvenlik duvarı durumunu kalıcı bir bildirimde göster</string>
     <string name="firewall_status_notification_enabled_title">Güvenlik duvarı etkin</string>
     <string name="firewall_status_notification_disabled_title">Güvenlik duvarı devre dışı</string>
+    <string name="blocked_attempts">Engellenen Bağlantı Bildirimleri</string>
+    <string name="blocked_attempts_description">Engellenen bir uygulama ağı kullanmaya çalıştığında bildir. Susturulan tüm uygulamaları geri açmak için kapatıp yeniden açın.</string>
+    <string name="blocked_attempt_title">%s ağı kullanmaya çalıştı</string>
+    <string name="blocked_attempt_mute">Bir daha bildirme</string>
     <string name="new_app_installed">Yeni uygulama yüklendi: %s</string>
     <string name="firewall_app">Uygulamayı Engelle</string>
     <string name="allow_app">İzin Ver</string>

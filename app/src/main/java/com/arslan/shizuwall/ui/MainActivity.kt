@@ -157,6 +157,8 @@ class MainActivity : BaseActivity() {
         const val KEY_APP_MONITOR_ENABLED = "app_monitor_enabled"
         const val KEY_AUTO_FIREWALL_NEW_APPS = "auto_firewall_new_apps"
         const val KEY_SHOW_FIREWALL_STATUS_NOTIFICATION = "show_firewall_status_notification"
+        const val KEY_NOTIFY_BLOCKED_ATTEMPTS = "notify_blocked_attempts"
+        const val KEY_MUTED_ATTEMPT_APPS = "muted_attempt_apps"
         const val KEY_APP_MODES = "app_modes_json"
         const val KEY_MOBILE_ONLY_APPS = "mobile_only_apps"
         const val KEY_WIFI_ONLY_APPS = "wifi_only_apps"

@@ -35,6 +35,7 @@ import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.utils.AppIds
 import com.arslan.shizuwall.utils.FirewallUtils
+import com.arslan.shizuwall.vpn.BlockedAttemptNotifier
 import com.arslan.shizuwall.vpn.FirewallVpnService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,8 +45,14 @@ import kotlinx.coroutines.sync.withLock
 class HelperReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (Process.myUid() < AppIds.PER_USER_RANGE) return
         val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+        if (Process.myUid() < AppIds.PER_USER_RANGE) {
+            val key = intent.getStringExtra(EXTRA_ATTEMPT_KEY) ?: return
+            if (prefs.getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false) && covers(prefs, key)) {
+                BlockedAttemptNotifier.report(context, key, intent.getStringExtra(EXTRA_ATTEMPT_TARGET).orEmpty())
+            }
+            return
+        }
         val keys = intent.getStringArrayExtra(MainActivity.EXTRA_PACKAGES_CSV)?.filterTo(mutableSetOf()) { it.isNotBlank() }
         if (keys == null) {
             resultCode = when {
@@ -70,6 +77,7 @@ class HelperReceiver : BroadcastReceiver() {
                     FirewallUtils.setWorkingMode(context, prefs, WorkingMode.VPN)
                     prefs.edit()
                         .putBoolean(MainActivity.KEY_HELPER, true)
+                        .putBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, intent.getBooleanExtra(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false))
                         .putStringSet(MainActivity.KEY_SELECTED_APPS, keys)
                         .putInt(MainActivity.KEY_SELECTED_COUNT, keys.size)
                         .commit()
@@ -87,6 +95,9 @@ class HelperReceiver : BroadcastReceiver() {
 
     companion object {
         private const val EXTRA_APPS = "apps"
+        private const val EXTRA_ATTEMPT_KEY = "attempt_key"
+        private const val EXTRA_ATTEMPT_TARGET = "attempt_target"
+        private const val INTERACT_ACROSS_USERS = "android.permission.INTERACT_ACROSS_USERS"
         private const val RESULT_NOT_HELPER = Activity.RESULT_FIRST_USER + 1
         private val sent = HashMap<Int, Set<String>>()
 
@@ -201,8 +212,14 @@ class HelperReceiver : BroadcastReceiver() {
                 .commit()
         }
 
+        fun forwardAttempt(context: Context, key: String, target: String) = context.sendBroadcastAsUser(
+            Intent(context, HelperReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+                .putExtra(EXTRA_ATTEMPT_KEY, key).putExtra(EXTRA_ATTEMPT_TARGET, target),
+            UserHandle.getUserHandleForUid(0)
+        )
+
         private fun setup(userId: Int, pkg: String) = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
-            " && appops write-settings && pm grant $pkg android.permission.INTERACT_ACROSS_USERS"
+            " && appops write-settings && pm grant $pkg $INTERACT_ACROSS_USERS && pm grant --user $userId $pkg $INTERACT_ACROSS_USERS"
 
         private suspend fun restore(context: Context, userId: Int): Boolean = withContext(Dispatchers.IO) {
             privileged(context, setup(userId, context.packageName)) != null && update(context, userId) {}
@@ -224,7 +241,10 @@ class HelperReceiver : BroadcastReceiver() {
         private suspend fun send(context: Context, userId: Int, keys: Set<String>?, apps: Boolean = false): Pair<Int, Bundle?> {
             val intent = Intent(context, HelperReceiver::class.java)
                 .addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES or Intent.FLAG_RECEIVER_FOREGROUND)
-            keys?.let { intent.putExtra(MainActivity.EXTRA_PACKAGES_CSV, it.toTypedArray()) }
+            keys?.let {
+                intent.putExtra(MainActivity.EXTRA_PACKAGES_CSV, it.toTypedArray())
+                    .putExtra(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE).getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false))
+            }
             if (apps) intent.putExtra(EXTRA_APPS, true)
             return withTimeoutOrNull(10_000) {
                 suspendCancellableCoroutine { cont ->

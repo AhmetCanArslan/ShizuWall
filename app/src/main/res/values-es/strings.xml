@@ -146,6 +146,10 @@
     <string name="firewall_status_notification_description">Mostrar una notificación permanente con el estado actual del cortafuegos</string>
     <string name="firewall_status_notification_enabled_title">Cortafuegos activado</string>
     <string name="firewall_status_notification_disabled_title">Cortafuegos desactivado</string>
+    <string name="blocked_attempts">Notificaciones de conexiones bloqueadas</string>
+    <string name="blocked_attempts_description">Notificar cuando una aplicación bloqueada intente usar la red. Desactiva y vuelve a activar para dejar de silenciar todas las aplicaciones.</string>
+    <string name="blocked_attempt_title">%s intentó usar la red</string>
+    <string name="blocked_attempt_mute">No volver a notificar</string>
     <string name="new_app_installed">Nueva app instalada: %s</string>
     <string name="firewall_app">App de firewall</string>
     <string name="allow_app">Permitir</string>

@@ -21,6 +21,7 @@ import com.arslan.shizuwall.utils.FirewallUtils
 class FirewallVpnService : VpnService() {
 
     private var tun: ParcelFileDescriptor? = null
+    private var monitor: BlockedAttemptMonitor? = null
 
     @Volatile
     private var network = true to true
@@ -73,17 +74,28 @@ class FirewallVpnService : VpnService() {
         val added = targets.ifEmpty { listOfNotNull(packageName.takeIf { blocked.isNotEmpty() || hold }) }
             .count { runCatching { builder.addAllowedApplication(it) }.isSuccess }
         val next = if (added == 0) null else runCatching { builder.establish() }.getOrNull() ?: return false
-        runCatching { tun?.close() }
+        closeTun()
         tun = next
+        val notify = getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+            .getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false)
+        if (notify && next != null && targets.isNotEmpty()) {
+            monitor = BlockedAttemptMonitor(this, next, targets)
+        }
         keepAlive(next != null)
         return true
     }
 
     @Synchronized
     private fun close() {
+        closeTun()
+        keepAlive(false)
+    }
+
+    private fun closeTun() {
+        monitor?.close()
+        monitor = null
         runCatching { tun?.close() }
         tun = null
-        keepAlive(false)
     }
 
     private fun keepAlive(on: Boolean) {

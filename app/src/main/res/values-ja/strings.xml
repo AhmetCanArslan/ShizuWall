@@ -146,6 +146,10 @@
     <string name="firewall_status_notification_description">現在のファイアウォールの状態を常時通知で表示します</string>
     <string name="firewall_status_notification_enabled_title">ファイアウォール有効</string>
     <string name="firewall_status_notification_disabled_title">ファイアウォール無効</string>
+    <string name="blocked_attempts">ブロックした接続の通知</string>
+    <string name="blocked_attempts_description">ブロック中のアプリがネットワークを使用しようとしたときに通知します。オフにしてから再度オンにすると、すべてのアプリのミュートが解除されます。</string>
+    <string name="blocked_attempt_title">%s がネットワークを使用しようとしました</string>
+    <string name="blocked_attempt_mute">今後通知しない</string>
     <string name="new_app_installed">新しいアプリがインストールされました: %s</string>
     <string name="firewall_app">ファイアウォールアプリ</string>
     <string name="allow_app">許可</string>

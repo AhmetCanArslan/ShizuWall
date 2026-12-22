@@ -3,7 +3,9 @@ package com.arslan.shizuwall.ui
 import com.arslan.shizuwall.daemon.LadbStartService
 import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.receivers.HelperReceiver
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import androidx.lifecycle.lifecycleScope
 import android.widget.LinearLayout
 import android.util.TypedValue
@@ -35,6 +37,7 @@ import com.arslan.shizuwall.R
 import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.shell.RootShellExecutor
 import com.arslan.shizuwall.utils.FirewallUtils
+import com.arslan.shizuwall.vpn.FirewallVpnService
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlin.math.roundToInt
@@ -54,6 +57,7 @@ class BackendSettingsActivity : BaseActivity() {
     private lateinit var cardAutoEnableOnShizukuStart: com.google.android.material.card.MaterialCardView
     private lateinit var switchApplyRootRulesAfterReboot: androidx.appcompat.widget.SwitchCompat
     private lateinit var cardApplyRootRulesAfterReboot: com.google.android.material.card.MaterialCardView
+    private lateinit var switchBlockedAttempts: androidx.appcompat.widget.SwitchCompat
 
     private var autoEnablePreviousState: Boolean = false
     private var rootReapplyPreviousState: Boolean = false
@@ -88,6 +92,7 @@ class BackendSettingsActivity : BaseActivity() {
         cardAutoEnableOnShizukuStart = findViewById(R.id.cardAutoEnableOnShizukuStart)
         switchApplyRootRulesAfterReboot = findViewById(R.id.switchApplyRootRulesAfterReboot)
         cardApplyRootRulesAfterReboot = findViewById(R.id.cardApplyRootRulesAfterReboot)
+        switchBlockedAttempts = findViewById(R.id.switchBlockedAttempts)
 
         loadSettings()
         setupModeIcons()
@@ -97,6 +102,7 @@ class BackendSettingsActivity : BaseActivity() {
     private fun loadSettings() {
         switchAutoEnableOnShizukuStart.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_AUTO_ENABLE_ON_SHIZUKU_START, false)
         switchApplyRootRulesAfterReboot.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, false)
+        switchBlockedAttempts.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false)
         if (switchApplyRootRulesAfterReboot.isChecked && WorkingMode.of(this) == WorkingMode.LADB) lifecycleScope.launch {
             if (!LadbStartService.grantSecureSettings(this@BackendSettingsActivity)) switchApplyRootRulesAfterReboot.isChecked = false
         }
@@ -133,6 +139,18 @@ class BackendSettingsActivity : BaseActivity() {
             }
         }
 
+        switchBlockedAttempts.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) checkAndRequestNotificationPermission()
+            sharedPreferences.edit()
+                .putBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, isChecked)
+                .remove(MainActivity.KEY_MUTED_ATTEMPT_APPS)
+                .apply()
+            lifecycleScope.launch(Dispatchers.IO) {
+                FirewallVpnService.apply(applicationContext) {}
+                FirewallUtils.stateLock.withLock { HelperReceiver.resendAll(applicationContext) }
+            }
+        }
+
         radioGroupWorkingMode.setOnCheckedChangeListener { _, checkedId ->
             if (suppressWorkingModeListener) return@setOnCheckedChangeListener
 
@@ -164,6 +182,7 @@ class BackendSettingsActivity : BaseActivity() {
         findViewById<View>(R.id.btnBackendMatrix).setOnClickListener { showBackendMatrix() }
         makeCardClickableForSwitch(switchAutoEnableOnShizukuStart)
         makeCardClickableForSwitch(switchApplyRootRulesAfterReboot)
+        makeCardClickableForSwitch(switchBlockedAttempts)
     }
 
     private fun showHelpers() {
@@ -313,6 +332,7 @@ class BackendSettingsActivity : BaseActivity() {
 
         cardSetLadb.visibility = if (isLadb) View.VISIBLE else View.GONE
         findViewById<View>(R.id.cardVpnHelpers).isVisible = mode == WorkingMode.VPN
+        findViewById<View>(R.id.cardBlockedAttempts).isVisible = mode == WorkingMode.VPN
         if (mode == WorkingMode.VPN) showHelpers()
         cardAutoEnableOnShizukuStart.visibility = if (isShizuku) View.VISIBLE else View.GONE
         switchAutoEnableOnShizukuStart.isEnabled = isShizuku

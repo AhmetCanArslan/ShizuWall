@@ -94,6 +94,25 @@ open class BaseActivity : AppCompatActivity() {
         parent.setOnClickListener { if (switch.isEnabled) switch.toggle() }
     }
 
+    protected fun checkAndRequestNotificationPermission() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                val sharedPreferences = getSharedPreferences(MainActivity.PREF_NAME, MODE_PRIVATE)
+                val hasAsked = sharedPreferences.getBoolean("has_asked_notif", false)
+                if (!hasAsked || androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale(this, android.Manifest.permission.POST_NOTIFICATIONS)) {
+                    sharedPreferences.edit().putBoolean("has_asked_notif", true).apply()
+                    androidx.core.app.ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1002)
+                } else {
+                    val intent = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                        putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
+                    }
+                    startActivity(intent)
+                    android.widget.Toast.makeText(this, getString(R.string.notification_permission_background_request), android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
     private fun applyRecentsPrivacy() {
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             setRecentsScreenshotEnabled(!AppLock.isEnabled(this))

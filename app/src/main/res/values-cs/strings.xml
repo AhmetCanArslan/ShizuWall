@@ -155,6 +155,10 @@
     <string name="firewall_status_notification_description">Zobrazit trvalé oznámení s aktuálním stavem firewallu</string>
     <string name="firewall_status_notification_enabled_title">Firewall zapnut</string>
     <string name="firewall_status_notification_disabled_title">Firewall vypnut</string>
+    <string name="blocked_attempts">Oznámení o blokovaných připojeních</string>
+    <string name="blocked_attempts_description">Upozornit, když se blokovaná aplikace pokusí použít síť. Vypnutím a zapnutím znovu povolíte upozornění všech ztlumených aplikací.</string>
+    <string name="blocked_attempt_title">%s: pokus o použití sítě</string>
+    <string name="blocked_attempt_mute">Příště neupozorňovat</string>
     <string name="new_app_installed">Nová aplikace nainstalována: %s</string>
     <string name="firewall_app">Firewall aplikace</string>
     <string name="allow_app">Povolit</string>

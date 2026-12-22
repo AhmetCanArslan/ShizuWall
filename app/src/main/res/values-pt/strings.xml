@@ -141,6 +141,10 @@
     <string name="firewall_status_notification_description">Mostrar uma notificação permanente com o status atual do firewall</string>
     <string name="firewall_status_notification_enabled_title">Firewall ativado</string>
     <string name="firewall_status_notification_disabled_title">Firewall desativado</string>
+    <string name="blocked_attempts">Notificações de conexões bloqueadas</string>
+    <string name="blocked_attempts_description">Notificar quando um app bloqueado tentar usar a rede. Desative e ative novamente para reativar todos os apps silenciados.</string>
+    <string name="blocked_attempt_title">%s tentou usar a rede</string>
+    <string name="blocked_attempt_mute">Não notificar mais</string>
     <string name="new_app_installed">Novo app instalado: %s</string>
     <string name="firewall_app">Bloquear App</string>
     <string name="allow_app">Permitir</string>
