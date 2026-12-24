@@ -239,6 +239,19 @@ class AppListAdapter(
             bindInteractions(appInfo, selectionEnabled)
         }
 
+        fun flash() {
+            cardColorAnimator?.cancel()
+            val base = card.cardBackgroundColor.defaultColor
+            val highlight = ColorUtils.blendARGB(base, MaterialColors.getColor(itemView, android.R.attr.colorPrimary), 0.4f)
+            cardColorAnimator = ValueAnimator.ofArgb(base, highlight).apply {
+                duration = FLASH_MS
+                repeatMode = ValueAnimator.REVERSE
+                repeatCount = 5
+                addUpdateListener { card.setCardBackgroundColor(it.animatedValue as Int) }
+                start()
+            }
+        }
+
         private fun animateSelection(fromColor: Int, toColor: Int) {
             cardColorAnimator = ValueAnimator.ofArgb(fromColor, toColor).apply {
                 duration = SELECTION_ANIM_MS
@@ -388,6 +401,7 @@ class AppListAdapter(
         const val FAVORITE_FADE_IN_MS = 260L
         const val FAVORITE_FADE_OUT_MS = 160L
         const val FAVORITE_SCALE_FROM = 0.4f
+        const val FLASH_MS = 350L
         const val SELECTION_ANIM_MS = 220L
         const val MODE_MORPH_MS = 380L
         val HYBRID_ICONS = listOf(R.drawable.wifi_off_24px, R.drawable.intelligence_24px, R.drawable.mobile_lock_portrait_24px)

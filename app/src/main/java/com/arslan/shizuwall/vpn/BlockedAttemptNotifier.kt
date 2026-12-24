@@ -48,6 +48,9 @@ object BlockedAttemptNotifier {
         val app = runCatching {
             context.getSystemService(LauncherApps::class.java).getApplicationInfo(AppKey.packageOf(key), 0, user)
         }.getOrNull()
+        val openIntent = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .putExtra(MainActivity.EXTRA_FOCUS_APP, key)
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         val action = { name: String ->
             PendingIntent.getBroadcast(
@@ -68,7 +71,7 @@ object BlockedAttemptNotifier {
                 .setLargeIcon(app?.let { UiUtils.drawableToBitmap(pm.getUserBadgedIcon(pm.getApplicationIcon(it), user)) })
                 .setContentTitle(context.getString(R.string.blocked_attempt_title, app?.let { pm.getApplicationLabel(it) } ?: AppKey.packageOf(key)))
                 .setContentText(if (userId == 0) target else "${MultiUserApps.userLabel(context, userId)} · $target")
-                .setContentIntent(PendingIntent.getActivity(context, id, Intent(context, MainActivity::class.java), flags))
+                .setContentIntent(PendingIntent.getActivity(context, id, openIntent, flags))
                 .setAutoCancel(true)
                 .addAction(0, context.getString(R.string.allow_app), action(NotificationActionReceiver.ACTION_ALLOW_BLOCKED))
                 .addAction(0, context.getString(R.string.blocked_attempt_mute), action(NotificationActionReceiver.ACTION_MUTE_ATTEMPTS))

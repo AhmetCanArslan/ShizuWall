@@ -40,7 +40,9 @@ import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback
 import androidx.core.view.ViewCompat
 import androidx.core.view.children
+import androidx.core.view.doOnNextLayout
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.marginTop
 import androidx.core.view.WindowInsetsCompat
 import com.arslan.shizuwall.services.AppMonitorService
 import com.arslan.shizuwall.services.ForegroundDetectionService
@@ -159,6 +161,8 @@ class MainActivity : BaseActivity() {
         const val KEY_SHOW_FIREWALL_STATUS_NOTIFICATION = "show_firewall_status_notification"
         const val KEY_NOTIFY_BLOCKED_ATTEMPTS = "notify_blocked_attempts"
         const val KEY_MUTED_ATTEMPT_APPS = "muted_attempt_apps"
+        const val EXTRA_FOCUS_APP = "focus_app"
+        private const val FOCUS_SLIDE_MS = 600
         const val KEY_APP_MODES = "app_modes_json"
         const val KEY_MOBILE_ONLY_APPS = "mobile_only_apps"
         const val KEY_WIFI_ONLY_APPS = "wifi_only_apps"
@@ -211,6 +215,7 @@ class MainActivity : BaseActivity() {
     private val filteredAppList = mutableListOf<AppInfo>()
     private var isFirewallEnabled = false
     private var currentQuery = ""
+    private var focusKey: String? = null
     private var preSearchScroll: android.os.Parcelable? = null
     private var showSystemApps = false 
     private var showOtherProfiles = false
@@ -997,6 +1002,24 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    private fun focusApp(key: String) {
+        focusKey = null
+        recyclerView.doOnPreDraw {
+            val position = appListAdapter.currentList.indexOfFirst { it.key == key }
+            if (position < 0) return@doOnPreDraw
+            val layoutManager = recyclerView.layoutManager as LinearLayoutManager
+            layoutManager.scrollToPositionWithOffset(position, recyclerView.height / 2)
+            recyclerView.doOnNextLayout {
+                val card = layoutManager.findViewByPosition(position) ?: return@doOnNextLayout
+                recyclerView.smoothScrollBy(0, card.top - card.marginTop, null, FOCUS_SLIDE_MS)
+                recyclerView.postDelayed({
+                    (recyclerView.findViewHolderForAdapterPosition(position) as? AppListAdapter.AppViewHolder)?.flash()
+                }, FOCUS_SLIDE_MS.toLong())
+            }
+        }
+        recyclerView.invalidate()
+    }
+
     private fun selectableFilteredApps(): List<AppInfo> =
         filteredAppList.filter { it.isSelectable }
 
@@ -1406,6 +1429,7 @@ class MainActivity : BaseActivity() {
 
             updateSelectedCount()
             updateEmptyState()
+            focusKey?.let { focusApp(it) }
 
             if (animate || smoothTransition) {
                 val fadeInDelay = if (smoothTransition) 0L else 400L
@@ -1910,7 +1934,9 @@ class MainActivity : BaseActivity() {
                 }
             }
 
-            if (appList != builtList) {
+            focusKey = intent.getStringExtra(EXTRA_FOCUS_APP) ?: focusKey
+            intent.removeExtra(EXTRA_FOCUS_APP)
+            if (appList != builtList || focusKey != null) {
                 appList.clear()
                 appList.addAll(builtList)
                 dropUnsupportedSelections()
