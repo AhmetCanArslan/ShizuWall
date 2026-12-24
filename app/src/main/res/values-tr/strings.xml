@@ -142,9 +142,13 @@
     <string name="firewall_status_notification_enabled_title">Güvenlik duvarı etkin</string>
     <string name="firewall_status_notification_disabled_title">Güvenlik duvarı devre dışı</string>
     <string name="blocked_attempts">Engellenen Bağlantı Bildirimleri</string>
-    <string name="blocked_attempts_description">Engellenen bir uygulama ağı kullanmaya çalıştığında bildir. Susturulan tüm uygulamaları geri açmak için kapatıp yeniden açın.</string>
+    <string name="blocked_attempts_description">Engellenen bir uygulama ağı kullanmaya çalıştığında bildir.</string>
     <string name="blocked_attempt_title">%s ağı kullanmaya çalıştı</string>
     <string name="blocked_attempt_mute">Bir daha bildirme</string>
+    <string name="muted_apps_title">Bildirimi gizlenen uygulamalar</string>
+    <string name="muted_apps_description">Seçili uygulamalar için engellenen bağlantı bildirimi gösterilmez.</string>
+    <string name="unsaved_changes_message">Değişiklikler kaydedilmeyecek. Yine de çıkılsın mı?</string>
+    <string name="leave">Çık</string>
     <string name="new_app_installed">Yeni uygulama yüklendi: %s</string>
     <string name="firewall_app">Uygulamayı Engelle</string>
     <string name="allow_app">İzin Ver</string>

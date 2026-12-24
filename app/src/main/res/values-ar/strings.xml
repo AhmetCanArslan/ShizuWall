@@ -148,9 +148,13 @@
     <string name="firewall_status_notification_enabled_title">الجدار الناري مُفعّل</string>
     <string name="firewall_status_notification_disabled_title">الجدار الناري معطّل</string>
     <string name="blocked_attempts">إشعارات الاتصالات المحظورة</string>
-    <string name="blocked_attempts_description">إشعار عندما يحاول تطبيق محظور استخدام الشبكة. أوقف الخيار ثم شغّله لإلغاء كتم جميع التطبيقات.</string>
+    <string name="blocked_attempts_description">إشعار عندما يحاول تطبيق محظور استخدام الشبكة.</string>
     <string name="blocked_attempt_title">حاول %s استخدام الشبكة</string>
     <string name="blocked_attempt_mute">عدم الإشعار مجددًا</string>
+    <string name="muted_apps_title">تطبيقات بدون إشعارات</string>
+    <string name="muted_apps_description">لن تظهر إشعارات الاتصالات المحظورة للتطبيقات المحددة.</string>
+    <string name="unsaved_changes_message">لن يتم حفظ التغييرات. هل تريد الخروج على أي حال؟</string>
+    <string name="leave">خروج</string>
     <string name="new_app_installed">تم تثبيت تطبيق جديد: %s</string>
     <string name="firewall_app">تطبيق الجدار الناري</string>
     <string name="allow_app">سماح</string>

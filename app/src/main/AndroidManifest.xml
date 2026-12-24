@@ -61,6 +61,10 @@
             android:parentActivityName=".ui.SettingsActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.MutedAppsActivity"
+            android:parentActivityName=".ui.BackendSettingsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.NotificationsSettingsActivity"
             android:parentActivityName=".ui.SettingsActivity"
             android:exported="false" />

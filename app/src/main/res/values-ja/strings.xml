@@ -147,9 +147,13 @@
     <string name="firewall_status_notification_enabled_title">ファイアウォール有効</string>
     <string name="firewall_status_notification_disabled_title">ファイアウォール無効</string>
     <string name="blocked_attempts">ブロックした接続の通知</string>
-    <string name="blocked_attempts_description">ブロック中のアプリがネットワークを使用しようとしたときに通知します。オフにしてから再度オンにすると、すべてのアプリのミュートが解除されます。</string>
+    <string name="blocked_attempts_description">ブロック中のアプリがネットワークを使用しようとしたときに通知します。</string>
     <string name="blocked_attempt_title">%s がネットワークを使用しようとしました</string>
     <string name="blocked_attempt_mute">今後通知しない</string>
+    <string name="muted_apps_title">通知しないアプリ</string>
+    <string name="muted_apps_description">選択したアプリでは、ブロックした接続の通知を表示しません。</string>
+    <string name="unsaved_changes_message">変更は保存されません。このまま終了しますか？</string>
+    <string name="leave">終了</string>
     <string name="new_app_installed">新しいアプリがインストールされました: %s</string>
     <string name="firewall_app">ファイアウォールアプリ</string>
     <string name="allow_app">許可</string>

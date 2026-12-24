@@ -143,12 +143,15 @@ class BackendSettingsActivity : BaseActivity() {
             if (isChecked) checkAndRequestNotificationPermission()
             sharedPreferences.edit()
                 .putBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, isChecked)
-                .remove(MainActivity.KEY_MUTED_ATTEMPT_APPS)
                 .apply()
             lifecycleScope.launch(Dispatchers.IO) {
                 FirewallVpnService.apply(applicationContext) {}
                 FirewallUtils.stateLock.withLock { HelperReceiver.resendAll(applicationContext) }
             }
+        }
+
+        findViewById<View>(R.id.btnMutedApps).setOnClickListener {
+            startActivity(Intent(this, MutedAppsActivity::class.java))
         }
 
         radioGroupWorkingMode.setOnCheckedChangeListener { _, checkedId ->

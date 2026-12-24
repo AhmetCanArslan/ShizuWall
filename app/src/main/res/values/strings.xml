@@ -157,9 +157,13 @@
     <string name="firewall_status_notification_enabled_title">Firewall enabled</string>
     <string name="firewall_status_notification_disabled_title">Firewall disabled</string>
     <string name="blocked_attempts">Blocked connection notifications</string>
-    <string name="blocked_attempts_description">Notify when a blocked app tries to use the network. Turn off and on again to unmute all apps.</string>
+    <string name="blocked_attempts_description">Notify when a blocked app tries to use the network.</string>
     <string name="blocked_attempt_title">%s tried to use the network</string>
     <string name="blocked_attempt_mute">Don\'t notify again</string>
+    <string name="muted_apps_title">Apps without notifications</string>
+    <string name="muted_apps_description">Selected apps won\'t send blocked connection notifications.</string>
+    <string name="unsaved_changes_message">Your changes won\'t be saved. Leave anyway?</string>
+    <string name="leave">Leave</string>
     <string name="new_app_installed">New app installed: %s</string>
     <string name="firewall_app">Firewall App</string>
     <string name="allow_app">Allow</string>

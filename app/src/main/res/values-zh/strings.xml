@@ -142,9 +142,13 @@
     <string name="firewall_status_notification_enabled_title">防火墙已启用</string>
     <string name="firewall_status_notification_disabled_title">防火墙已禁用</string>
     <string name="blocked_attempts">已阻止连接通知</string>
-    <string name="blocked_attempts_description">被阻止的应用尝试使用网络时通知。关闭后重新开启可取消所有应用的静音。</string>
+    <string name="blocked_attempts_description">被阻止的应用尝试使用网络时通知。</string>
     <string name="blocked_attempt_title">%s 尝试使用网络</string>
     <string name="blocked_attempt_mute">不再通知</string>
+    <string name="muted_apps_title">不通知的应用</string>
+    <string name="muted_apps_description">所选应用不会显示已阻止连接通知。</string>
+    <string name="unsaved_changes_message">更改不会被保存。仍要离开吗？</string>
+    <string name="leave">离开</string>
     <string name="new_app_installed">新应用已安装：%s</string>
     <string name="firewall_app">防火墙应用</string>
     <string name="allow_app">允许</string>

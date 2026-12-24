@@ -147,9 +147,13 @@
     <string name="firewall_status_notification_enabled_title">Брандмауэр включён</string>
     <string name="firewall_status_notification_disabled_title">Брандмауэр выключен</string>
     <string name="blocked_attempts">Уведомления о заблокированных подключениях</string>
-    <string name="blocked_attempts_description">Уведомлять, когда заблокированное приложение пытается использовать сеть. Выключите и включите снова, чтобы вернуть уведомления для всех отключённых приложений.</string>
+    <string name="blocked_attempts_description">Уведомлять, когда заблокированное приложение пытается использовать сеть.</string>
     <string name="blocked_attempt_title">%s: попытка использовать сеть</string>
     <string name="blocked_attempt_mute">Больше не уведомлять</string>
+    <string name="muted_apps_title">Приложения без уведомлений</string>
+    <string name="muted_apps_description">Для выбранных приложений уведомления о заблокированных подключениях не показываются.</string>
+    <string name="unsaved_changes_message">Изменения не будут сохранены. Всё равно выйти?</string>
+    <string name="leave">Выйти</string>
     <string name="new_app_installed">Установлено новое приложение: %s</string>
     <string name="firewall_app">Приложение Firewall</string>
     <string name="allow_app">Разрешить</string>

@@ -142,9 +142,13 @@
     <string name="firewall_status_notification_enabled_title">Firewall aktiviert</string>
     <string name="firewall_status_notification_disabled_title">Firewall deaktiviert</string>
     <string name="blocked_attempts">Benachrichtigungen über blockierte Verbindungen</string>
-    <string name="blocked_attempts_description">Benachrichtigen, wenn eine blockierte App auf das Netzwerk zugreifen will. Aus- und wieder einschalten, um alle stummgeschalteten Apps wieder zu melden.</string>
+    <string name="blocked_attempts_description">Benachrichtigen, wenn eine blockierte App auf das Netzwerk zugreifen will.</string>
     <string name="blocked_attempt_title">%s wollte auf das Netzwerk zugreifen</string>
     <string name="blocked_attempt_mute">Nicht mehr melden</string>
+    <string name="muted_apps_title">Apps ohne Benachrichtigungen</string>
+    <string name="muted_apps_description">Für ausgewählte Apps werden keine blockierten Verbindungen gemeldet.</string>
+    <string name="unsaved_changes_message">Deine Änderungen werden nicht gespeichert. Trotzdem verlassen?</string>
+    <string name="leave">Verlassen</string>
     <string name="new_app_installed">Neue App installiert: %s</string>
     <string name="firewall_app">App blockieren</string>
     <string name="allow_app">Erlauben</string>
