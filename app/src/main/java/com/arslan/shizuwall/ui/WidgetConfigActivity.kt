@@ -23,7 +23,10 @@ import com.arslan.shizuwall.model.AppInfo
 import com.arslan.shizuwall.model.Profile
 import com.arslan.shizuwall.profiles.ProfileIcons
 import com.arslan.shizuwall.profiles.ProfilesStore
+import com.arslan.shizuwall.utils.AppKey
+import com.arslan.shizuwall.utils.CrossUserAppInfo
 import com.arslan.shizuwall.utils.FirewallUtils
+import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.utils.UiUtils
 import com.arslan.shizuwall.utils.WhitelistFilter
 import com.arslan.shizuwall.widgets.AppToggleWidgetProvider
@@ -323,7 +326,21 @@ class AppWidgetConfigActivity : WidgetConfigActivity() {
         super.onCreate(savedInstanceState)
         if (isFinishing) return
         findViewById<MaterialButton>(R.id.widgetConfigConfirm).isEnabled = false
-        lifecycleScope.launch { showPicker(withContext(Dispatchers.IO) { WhitelistFilter.blockableApps(this@AppWidgetConfigActivity) }) }
+        lifecycleScope.launch { showPicker(withContext(Dispatchers.IO) { loadApps() }) }
+    }
+
+    private fun loadApps(): List<AppInfo> {
+        val showSystem = getSharedPreferences(MainActivity.PREF_NAME, MODE_PRIVATE)
+            .getBoolean(MainActivity.KEY_SHOW_SYSTEM_APPS, false)
+        val showProfiles = MultiUserApps.isEnabled(this)
+        return WhitelistFilter.compute(this, emptyList(), showSystem).toBlock
+            .filter { showProfiles || !AppKey.isSecondary(it) }
+            .map {
+                val pkg = AppKey.packageOf(it)
+                val userId = AppKey.userIdOf(it)
+                AppInfo(CrossUserAppInfo.label(this, pkg, userId) ?: pkg, pkg, userId = userId)
+            }
+            .sortedBy { it.appName.lowercase() }
     }
 
     private fun showPicker(apps: List<AppInfo>) {

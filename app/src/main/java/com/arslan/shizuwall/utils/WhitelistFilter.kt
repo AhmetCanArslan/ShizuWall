@@ -1,6 +1,5 @@
 package com.arslan.shizuwall.utils
 
-import com.arslan.shizuwall.model.AppInfo
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.receivers.HelperReceiver
 import android.Manifest
@@ -71,18 +70,4 @@ object WhitelistFilter {
     ): Boolean =
         if (perProfileSelection) selectedPkgs.contains(app.key)
         else selectedPkgs.contains(app.packageName)
-
-    fun blockableApps(context: Context, extraKeys: Set<String> = emptySet()): List<AppInfo> {
-        val showSystem = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
-            .getBoolean(MainActivity.KEY_SHOW_SYSTEM_APPS, false)
-        val showProfiles = MultiUserApps.isEnabled(context)
-        return (compute(context, emptyList(), showSystem).toBlock.filter { showProfiles || !AppKey.isSecondary(it) } + extraKeys)
-            .distinct()
-            .map {
-                val pkg = AppKey.packageOf(it)
-                val userId = AppKey.userIdOf(it)
-                AppInfo(CrossUserAppInfo.label(context, pkg, userId) ?: pkg, pkg, userId = userId)
-            }
-            .sortedBy { it.appName.lowercase() }
-    }
 }

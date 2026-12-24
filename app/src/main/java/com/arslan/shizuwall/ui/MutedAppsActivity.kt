@@ -9,7 +9,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.arslan.shizuwall.R
 import com.arslan.shizuwall.adapters.SelectedAppsAdapter
-import com.arslan.shizuwall.utils.WhitelistFilter
+import com.arslan.shizuwall.model.AppInfo
+import com.arslan.shizuwall.utils.AppKey
+import com.arslan.shizuwall.utils.CrossUserAppInfo
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -23,7 +25,7 @@ class MutedAppsActivity : BaseActivity() {
     private val checked = mutableSetOf<String>()
     private lateinit var initial: Set<String>
 
-    private fun keys(pref: String): Set<String> = prefs.getStringSet(pref, emptySet()).orEmpty().toSet()
+    private fun mutedKeys(): Set<String> = prefs.getStringSet(MainActivity.KEY_MUTED_ATTEMPT_APPS, emptySet()).orEmpty().toSet()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,7 +35,7 @@ class MutedAppsActivity : BaseActivity() {
         setupSettingsChrome(R.id.mutedAppsRoot, toolbar)
         toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
-        initial = savedInstanceState?.getStringArrayList(STATE_INITIAL)?.toSet() ?: keys(MainActivity.KEY_MUTED_ATTEMPT_APPS)
+        initial = savedInstanceState?.getStringArrayList(STATE_INITIAL)?.toSet() ?: mutedKeys()
         checked += savedInstanceState?.getStringArrayList(STATE_CHECKED) ?: initial
 
         val save = findViewById<MaterialButton>(R.id.btnSaveMutedApps)
@@ -46,14 +48,18 @@ class MutedAppsActivity : BaseActivity() {
         }
         save.isEnabled = leave.isEnabled
         save.setOnClickListener {
-            prefs.edit().putStringSet(MainActivity.KEY_MUTED_ATTEMPT_APPS, keys(MainActivity.KEY_MUTED_ATTEMPT_APPS) - (initial - checked) + (checked - initial)).apply()
+            prefs.edit().putStringSet(MainActivity.KEY_MUTED_ATTEMPT_APPS, mutedKeys() - (initial - checked)).apply()
             finish()
         }
 
         lifecycleScope.launch {
-            val extra = initial + keys(MainActivity.KEY_SELECTED_APPS) + keys(MainActivity.KEY_ACTIVE_PACKAGES)
-            val apps = withContext(Dispatchers.IO) { WhitelistFilter.blockableApps(this@MutedAppsActivity, extra) }
-                .sortedByDescending { it.key in initial }
+            val apps = withContext(Dispatchers.IO) {
+                initial.map {
+                    val pkg = AppKey.packageOf(it)
+                    val userId = AppKey.userIdOf(it)
+                    AppInfo(CrossUserAppInfo.label(this@MutedAppsActivity, pkg, userId) ?: pkg, pkg, userId = userId)
+                }.sortedBy { it.appName.lowercase() }
+            }
             findViewById<View>(R.id.mutedAppsLoading).visibility = View.GONE
             if (apps.isEmpty()) findViewById<TextView>(R.id.mutedAppsDescription).setText(R.string.empty_app_list_title)
             findViewById<RecyclerView>(R.id.mutedAppsList).adapter = SelectedAppsAdapter(apps, checked) {
