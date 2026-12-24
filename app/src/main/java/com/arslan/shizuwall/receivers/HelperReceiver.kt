@@ -125,6 +125,9 @@ class HelperReceiver : BroadcastReceiver() {
                 val expected = synchronized(sent) { sent[userId] } ?: FirewallUtils.loadActivePackages(prefs).filter { AppKey.userIdOf(it) == userId }
                 val (code, extras) = send(context, userId, null, apps = true)
                 extras?.getStringArray(EXTRA_APPS)?.let { MultiUserApps.replaceUser(context, userId, it) }
+                if (code != Activity.RESULT_CANCELED && prefs.getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false) && !canForward(context, userId)) {
+                    withContext(Dispatchers.IO) { privileged(context, grant(userId, context.packageName)) }
+                }
                 when (code) {
                     Activity.RESULT_FIRST_USER -> if (expected.isNotEmpty()) {
                         synchronized(sent) { sent[userId] = emptySet() }
@@ -218,8 +221,14 @@ class HelperReceiver : BroadcastReceiver() {
             UserHandle.getUserHandleForUid(0)
         )
 
+        private fun canForward(context: Context, userId: Int): Boolean = context.checkPermission(
+            INTERACT_ACROSS_USERS, -1, userId * AppIds.PER_USER_RANGE + AppIds.appIdOf(Process.myUid())
+        ) == PackageManager.PERMISSION_GRANTED
+
+        private fun grant(userId: Int, pkg: String) = "pm grant --user $userId $pkg $INTERACT_ACROSS_USERS"
+
         private fun setup(userId: Int, pkg: String) = "pm install-existing --user $userId $pkg && appops set --user $userId $pkg ACTIVATE_VPN allow" +
-            " && appops write-settings && pm grant $pkg $INTERACT_ACROSS_USERS && pm grant --user $userId $pkg $INTERACT_ACROSS_USERS"
+            " && appops write-settings && pm grant $pkg $INTERACT_ACROSS_USERS && " + grant(userId, pkg)
 
         private suspend fun restore(context: Context, userId: Int): Boolean = withContext(Dispatchers.IO) {
             privileged(context, setup(userId, context.packageName)) != null && update(context, userId) {}
