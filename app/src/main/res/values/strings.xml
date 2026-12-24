@@ -565,6 +565,7 @@
     <string name="helper_name">ShizuWall Helper</string>
     <string name="helper_stopped">The helper in another profile stopped, maybe because another VPN started there. Its apps were unblocked.</string>
     <string name="helper_status_title">Profile helpers</string>
+    <string name="helper_status_none">No profiles found other than the main user.</string>
     <string name="helper_status_running">Blocking</string>
     <string name="helper_status_idle">Nothing to block</string>
     <string name="helper_status_unreachable">Not responding. The profile may be paused.</string>

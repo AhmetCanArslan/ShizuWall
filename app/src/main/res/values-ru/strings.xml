@@ -565,6 +565,7 @@
     <string name="helper_name">Помощник ShizuWall</string>
     <string name="helper_stopped">Помощник в другом профиле остановился, возможно, там запустился другой VPN. Его приложения разблокированы.</string>
     <string name="helper_status_title">Помощники профилей</string>
+    <string name="helper_status_none">Кроме основного пользователя, профилей не найдено.</string>
     <string name="helper_status_running">Блокирует</string>
     <string name="helper_status_idle">Нечего блокировать</string>
     <string name="helper_status_unreachable">Не отвечает. Возможно, профиль приостановлен.</string>

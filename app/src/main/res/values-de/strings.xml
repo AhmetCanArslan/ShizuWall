@@ -561,6 +561,7 @@
     <string name="helper_name">ShizuWall-Helfer</string>
     <string name="helper_stopped">Der Helfer in einem anderen Profil wurde beendet, vielleicht weil dort ein anderes VPN gestartet wurde. Seine Apps wurden freigegeben.</string>
     <string name="helper_status_title">Profil-Helfer</string>
+    <string name="helper_status_none">Außer dem Hauptnutzer wurden keine Profile gefunden.</string>
     <string name="helper_status_running">Blockiert</string>
     <string name="helper_status_idle">Nichts zu blockieren</string>
     <string name="helper_status_unreachable">Reagiert nicht. Das Profil ist eventuell pausiert.</string>

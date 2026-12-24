@@ -563,6 +563,7 @@
     <string name="helper_name">Asistente de ShizuWall</string>
     <string name="helper_stopped">El asistente de otro perfil se detuvo, quizá porque allí se inició otra VPN. Sus apps se desbloquearon.</string>
     <string name="helper_status_title">Asistentes de perfil</string>
+    <string name="helper_status_none">No se encontraron perfiles aparte del usuario principal.</string>
     <string name="helper_status_running">Bloqueando</string>
     <string name="helper_status_idle">Nada que bloquear</string>
     <string name="helper_status_unreachable">No responde. Puede que el perfil esté en pausa.</string>

@@ -192,7 +192,8 @@ class BackendSettingsActivity : BaseActivity() {
             sharedPreferences.getStringSet(MainActivity.KEY_HELPER_USERS, emptySet()).orEmpty().map { it.toInt() }
         lifecycleScope.launch {
             val rows = users.sorted().map { it to HelperReceiver.status(this@BackendSettingsActivity, it) }
-            list.removeViews(1, list.childCount - 1)
+            findViewById<View>(R.id.tvNoProfiles).isVisible = rows.isEmpty()
+            list.removeViews(2, list.childCount - 2)
             rows.forEach { (userId, status) -> list.addView(helperRow(userId, status)) }
         }
     }

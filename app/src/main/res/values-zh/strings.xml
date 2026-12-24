@@ -560,6 +560,7 @@
     <string name="helper_name">ShizuWall 助手</string>
     <string name="helper_stopped">另一个配置文件中的助手已停止，可能是那里启动了另一个 VPN。其应用已解除阻止。</string>
     <string name="helper_status_title">配置文件助手</string>
+    <string name="helper_status_none">未找到主用户以外的配置文件。</string>
     <string name="helper_status_running">正在阻止</string>
     <string name="helper_status_idle">无需阻止</string>
     <string name="helper_status_unreachable">无响应。该配置文件可能已暂停。</string>

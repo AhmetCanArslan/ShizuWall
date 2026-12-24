@@ -567,6 +567,7 @@
     <string name="helper_name">مساعد ShizuWall</string>
     <string name="helper_stopped">توقف المساعد في ملف شخصي آخر، ربما لأن شبكة VPN أخرى بدأت هناك. تم إلغاء حظر تطبيقاته.</string>
     <string name="helper_status_title">مساعدو الملفات الشخصية</string>
+    <string name="helper_status_none">لم يتم العثور على ملفات شخصية غير المستخدم الرئيسي.</string>
     <string name="helper_status_running">يحظر</string>
     <string name="helper_status_idle">لا شيء للحظر</string>
     <string name="helper_status_unreachable">لا يستجيب. قد يكون الملف الشخصي متوقفًا مؤقتًا.</string>
