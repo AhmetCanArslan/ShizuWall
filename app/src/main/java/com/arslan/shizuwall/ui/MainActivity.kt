@@ -216,6 +216,7 @@ class MainActivity : BaseActivity() {
     private var isFirewallEnabled = false
     private var currentQuery = ""
     private var focusKey: String? = null
+    private var revealedKey: String? = null
     private var preSearchScroll: android.os.Parcelable? = null
     private var showSystemApps = false 
     private var showOtherProfiles = false
@@ -1194,7 +1195,7 @@ class MainActivity : BaseActivity() {
             Category.UNSELECTED -> appList.filter { !it.isSelected }
             Category.PROFILE -> appList.filter { it.userId == currentProfileUserId }
         }.filter { app ->
-            (currentCategory == Category.SYSTEM || showSystemApps || !app.isSystem) &&
+            app.key == revealedKey || (currentCategory == Category.SYSTEM || showSystemApps || !app.isSystem) &&
                 !(hideUnblockableApps && !app.isBlockable) &&
                 !(hideNoInternetApps && !app.hasInternet)
         }
@@ -1797,6 +1798,7 @@ class MainActivity : BaseActivity() {
     @SuppressLint("NotifyDataSetChanged")
     private fun loadInstalledApps(showLoadingIfListEmpty: Boolean = false) {
         appLoadJob?.cancel()
+        revealedKey = intent.getStringExtra(EXTRA_FOCUS_APP) ?: revealedKey
         appLoadJob = lifecycleScope.launch {
             if (showLoadingIfListEmpty && appList.isEmpty()) {
                 setAppListLoadingVisible(true)
@@ -1892,8 +1894,10 @@ class MainActivity : BaseActivity() {
                     .mapTo(HashSet()) { it.packageName }
                 val primaryPackageNames = packages.mapTo(HashSet(packages.size)) { it.packageName }
 
+                val listedSnapshot = if (MultiUserApps.isEnabled(this@MainActivity)) secondarySnapshot
+                    else MultiUserApps.cachedSnapshot(this@MainActivity).let { all -> all.copy(apps = all.apps.filter { it.key == revealedKey }) }
                 val secondaryApps = buildSecondaryAppList(
-                    snapshot = secondarySnapshot,
+                    snapshot = listedSnapshot,
                     primaryApps = results,
                     internetPackages = internetPackages,
                     primaryPackageNames = primaryPackageNames,
@@ -1944,7 +1948,7 @@ class MainActivity : BaseActivity() {
             }
             updateCategoryChips()
 
-            lifecycleScope.launch(Dispatchers.Default) { saveAppsCache(builtList) }
+            lifecycleScope.launch(Dispatchers.Default) { saveAppsCache(builtList.filter { showOtherProfiles || it.userId == 0 }) }
 
             appListRefreshFader.set(false)
             if (isAppListLoadingVisible) {
