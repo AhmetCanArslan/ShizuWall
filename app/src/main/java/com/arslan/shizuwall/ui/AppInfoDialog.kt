@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.arslan.shizuwall.R
@@ -19,8 +20,10 @@ import com.arslan.shizuwall.shell.ShellExecutorProvider
 import com.arslan.shizuwall.trackers.TrackerScanner
 import com.arslan.shizuwall.trackers.UadRegistry
 import com.arslan.shizuwall.utils.AppIds
+import com.arslan.shizuwall.utils.AppKey
 import com.arslan.shizuwall.utils.CrossUserAppInfo
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.materialswitch.MaterialSwitch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -59,6 +62,7 @@ object AppInfoDialog {
         packageView.text = packageName
         iconView.setImageDrawable(CrossUserAppInfo.icon(context, packageName, userId))
         metaView.text = buildMeta(context, packageInfo)
+        bindBlockedAttempts(context, view.findViewById(R.id.infoBlockedAttempts), AppKey.of(userId, packageName))
 
         owner.lifecycleScope.launch {
             val uad = withContext(Dispatchers.IO) { UadRegistry.lookup(context, packageName) } ?: return@launch
@@ -91,6 +95,16 @@ object AppInfoDialog {
             val result = TrackerScanner.scan(context, packageName, userId)
             if (!dialog.isShowing) return@launch
             renderTrackers(context, result, loadingView, summaryView, listView, noteView)
+        }
+    }
+
+    private fun bindBlockedAttempts(context: Context, switch: MaterialSwitch, key: String) {
+        val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
+        val muted = { prefs.getStringSet(MainActivity.KEY_MUTED_ATTEMPT_APPS, emptySet()).orEmpty() }
+        switch.isVisible = WorkingMode.of(context) == WorkingMode.VPN && prefs.getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false)
+        switch.isChecked = key !in muted()
+        switch.setOnCheckedChangeListener { _, notify ->
+            prefs.edit().putStringSet(MainActivity.KEY_MUTED_ATTEMPT_APPS, if (notify) muted() - key else muted() + key).apply()
         }
     }
 

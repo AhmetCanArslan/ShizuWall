@@ -59,6 +59,18 @@
             android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
             android:textColor="?attr/colorOnSurfaceVariant" />
 
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/infoBlockedAttempts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            android:text="@string/blocked_attempts"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            android:textColor="?attr/colorOnSurface"
+            app:thumbIcon="@drawable/check_24px"
+            app:thumbIconTint="@color/switch_thumb_icon_tint" />
+
         <TextView
             android:id="@+id/infoUadLevel"
             android:layout_width="match_parent"
