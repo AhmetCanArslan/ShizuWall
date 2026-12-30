@@ -18,6 +18,7 @@ import android.view.inputmethod.InputMethodManager
 import androidx.core.app.NotificationCompat
 import com.arslan.shizuwall.FirewallMode
 import com.arslan.shizuwall.R
+import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.shell.ShellExecutor
 import com.arslan.shizuwall.shell.ShellExecutorProvider
 import com.arslan.shizuwall.ui.MainActivity
@@ -283,7 +284,8 @@ class ForegroundDetectionService : Service() {
                     try {
                         ForegroundTaskWatcher.start(applicationContext, samples) { samples.trySend(it) }
                         val executor = getShellExecutor()
-                        if (!executor.exec("cmd connectivity get-chain3-enabled").stdout.trim().equals("true", ignoreCase = true)) {
+                        if (WorkingMode.of(applicationContext) != WorkingMode.VPN &&
+                            !executor.exec("cmd connectivity get-chain3-enabled").stdout.trim().equals("true", ignoreCase = true)) {
                             executor.exec(FirewallCommands.CHAIN3_ENABLE)
                         }
                         ForegroundTaskProbe.query(applicationContext)?.let { samples.trySend(it) }

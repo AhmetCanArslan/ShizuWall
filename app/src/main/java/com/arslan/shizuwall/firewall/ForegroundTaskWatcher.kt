@@ -57,7 +57,7 @@ object ForegroundTaskWatcher {
     }
 
     private fun isStreaming(working: WorkingMode): Boolean =
-        isActive && mode == working && (working != WorkingMode.SHIZUKU || ShizukuUserServiceManager.peek() != null)
+        isActive && mode == working && (working == WorkingMode.LADB || working == WorkingMode.ROOT || ShizukuUserServiceManager.peek() != null)
 
     private suspend fun open(context: Context, working: WorkingMode): Boolean {
         isActive = true

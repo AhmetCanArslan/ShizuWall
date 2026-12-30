@@ -512,9 +512,9 @@
     <string name="backend_banner_message_root">ShizuWall needs root access before it can block any app.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall needs VPN permission before it can block any app. If another VPN is set to Always-on, turn that off first.</string>
-    <string name="vpn_mode_info">VPN mode blocks apps in other profiles only after the helper is installed there, which needs Shizuku, LADB or root once. Smart Foreground, Focus Tracker and Hybrid are unavailable. Secure Folder is not supported: install ShizuWall there separately and use Shizuku mode.</string>
+    <string name="vpn_mode_info">VPN mode blocks apps in other profiles only after the helper is installed there, which needs Shizuku, LADB or root once. Smart Foreground, Focus Tracker and Hybrid need Shizuku to be running. Secure Folder is not supported: install ShizuWall there separately and use Shizuku mode.</string>
     <string name="vpn_other_profiles_unsupported">Apps in other profiles can\'t be blocked in VPN mode without the helper.</string>
-    <string name="vpn_mode_unavailable">Not available in VPN mode</string>
+    <string name="vpn_mode_unavailable">Needs Shizuku in VPN mode</string>
     <string name="backend_banner_action">Set up</string>
     <string name="app_unsupported_system_uid">This app runs under a system UID (below 10000). Android exempts system UIDs from per-app firewall rules, so it cannot be blocked.</string>
     <string name="app_vpn_system_uid">VPN mode blocks by UID, not by app. %1$d apps share this system UID and are blocked or allowed together.</string>
@@ -582,5 +582,5 @@
     <string name="hide_from_recents">Hide ShizuWall from recent apps</string>
     <string name="profile_duplicate">Duplicate</string>
     <string name="backend_matrix_title">How VPN mode differs</string>
-    <string name="backend_matrix_vpn">VPN mode can, the others can\'t:\n• Block system apps\n• Block only on Wi‑Fi\n• Block from boot, with Always-on VPN\n\nVPN mode can\'t:\n• Use Smart Foreground, Hybrid or Focus Tracker\n• Control the front app from the floating button\n• Run while another VPN is on\n• Block other profiles without a helper</string>
+    <string name="backend_matrix_vpn">VPN mode can, the others can\'t:\n• Block system apps\n• Block only on Wi‑Fi\n• Block from boot, with Always-on VPN\n\nVPN mode can\'t:\n• Use Smart Foreground, Hybrid, Focus Tracker or floating button front app control without Shizuku\n• Run while another VPN is on\n• Block other profiles without a helper</string>
 </resources>

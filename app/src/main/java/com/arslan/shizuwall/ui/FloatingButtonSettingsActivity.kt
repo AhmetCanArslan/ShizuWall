@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import com.arslan.shizuwall.R
 import com.arslan.shizuwall.WorkingMode
+import com.arslan.shizuwall.utils.FirewallUtils
 import com.arslan.shizuwall.services.FloatingButtonService
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -73,7 +74,7 @@ class FloatingButtonSettingsActivity : BaseActivity() {
             FloatingButtonService.KEY_FLOATING_DISABLE_DIM, false
         )
 
-        val vpn = WorkingMode.of(this) == WorkingMode.VPN
+        val vpn = WorkingMode.of(this) == WorkingMode.VPN && !FirewallUtils.shizukuReady()
         switchForeground.isEnabled = !vpn
         switchForeground.isChecked = !vpn && sharedPreferences.getBoolean(
             FloatingButtonService.KEY_FLOATING_FRONT_APP, false

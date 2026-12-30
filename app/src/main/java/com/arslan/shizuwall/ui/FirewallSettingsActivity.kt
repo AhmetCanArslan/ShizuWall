@@ -265,9 +265,9 @@ class FirewallSettingsActivity : BaseActivity() {
     private fun setModeBusy(busy: Boolean) {
         radioGroupFirewallMode.alpha = if (busy) 0.5f else 1f
         val vpn = WorkingMode.of(this) == WorkingMode.VPN
-        vpnModeNotice.isVisible = vpn
+        vpnModeNotice.isVisible = vpn && FirewallMode.values().any { FirewallUtils.lockedInVpn(it) }
         radioGroupFirewallMode.children.forEach {
-            val locked = vpn && modeRadios[it.id]?.unavailableInVpn() == true
+            val locked = vpn && modeRadios[it.id]?.let(FirewallUtils::lockedInVpn) == true
             it.isEnabled = !busy && !locked
             it.alpha = if (locked) 0.5f else 1f
         }

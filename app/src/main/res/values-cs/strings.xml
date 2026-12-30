@@ -512,9 +512,9 @@
     <string name="backend_banner_message_root">ShizuWall potřebuje root přístup, než bude moci blokovat aplikace.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall potřebuje oprávnění VPN, než bude moci blokovat aplikace. Pokud je jiná VPN nastavena jako trvalá, nejprve to vypněte.</string>
-    <string name="vpn_mode_info">Režim VPN blokuje aplikace v jiných profilech až po instalaci pomocníka, k čemuž je jednou potřeba Shizuku, LADB nebo root. Chytré popředí, Focus Tracker a Hybridní nejsou k dispozici. Zabezpečená složka není podporována: nainstalujte tam ShizuWall samostatně a použijte režim Shizuku.</string>
+    <string name="vpn_mode_info">Režim VPN blokuje aplikace v jiných profilech až po instalaci pomocníka, k čemuž je jednou potřeba Shizuku, LADB nebo root. Chytré popředí, Focus Tracker a Hybridní vyžadují spuštěný Shizuku. Zabezpečená složka není podporována: nainstalujte tam ShizuWall samostatně a použijte režim Shizuku.</string>
     <string name="vpn_other_profiles_unsupported">Aplikace v jiných profilech nelze v režimu VPN blokovat bez pomocníka.</string>
-    <string name="vpn_mode_unavailable">V režimu VPN nedostupné</string>
+    <string name="vpn_mode_unavailable">V režimu VPN vyžaduje Shizuku</string>
     <string name="backend_banner_action">Nastavit</string>
     <string name="app_unsupported_system_uid">Tato aplikace běží pod systémovým UID (pod 10000). Android vyjímá systémová UID z pravidel firewallu pro jednotlivé aplikace, proto ji nelze blokovat.</string>
     <string name="app_vpn_system_uid">Režim VPN blokuje podle UID, ne podle aplikace. %1$d aplikací sdílí toto systémové UID a blokují se nebo povolují společně.</string>
@@ -580,5 +580,5 @@
     <string name="hide_from_recents">Skrýt ShizuWall z nedávných aplikací</string>
     <string name="profile_duplicate">Duplikovat</string>
     <string name="backend_matrix_title">Čím se liší režim VPN</string>
-    <string name="backend_matrix_vpn">Jen režim VPN umí:\n• Blokovat systémové aplikace\n• Blokovat jen na Wi‑Fi\n• Blokovat od spuštění, s trvalou VPN\n\nRežim VPN neumí:\n• Používat Smart Foreground, Hybrid ani Focus Tracker\n• Ovládat aplikaci v popředí plovoucím tlačítkem\n• Běžet při zapnuté jiné VPN\n• Blokovat jiné profily bez pomocníka</string>
+    <string name="backend_matrix_vpn">Jen režim VPN umí:\n• Blokovat systémové aplikace\n• Blokovat jen na Wi‑Fi\n• Blokovat od spuštění, s trvalou VPN\n\nRežim VPN neumí:\n• Bez Shizuku používat Smart Foreground, Hybrid, Focus Tracker ani ovládat aplikaci v popředí plovoucím tlačítkem\n• Běžet při zapnuté jiné VPN\n• Blokovat jiné profily bez pomocníka</string>
 </resources>

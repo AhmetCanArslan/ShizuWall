@@ -376,12 +376,18 @@ object FirewallUtils {
             .putInt(MainActivity.KEY_SELECTED_COUNT, next.size)
             .putStringSet(MainActivity.KEY_VPN_PARKED_APPS, parked)
         if (vpn && !loadFirewallEnabled(prefs)) edit.remove(MainActivity.KEY_FIREWALL_ENABLED)
-        if (vpn && firewallMode(prefs).unavailableInVpn()) {
+        if (vpn && lockedInVpn(firewallMode(prefs))) {
             edit.putString(MainActivity.KEY_FIREWALL_MODE, FirewallMode.ADAPTIVE.name)
                 .putBoolean(MainActivity.KEY_SKIP_ENABLE_CONFIRM, true)
         }
         edit.apply()
     }
+
+    fun shizukuReady(): Boolean = runCatching {
+        Shizuku.pingBinder() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
+    }.getOrDefault(false)
+
+    fun lockedInVpn(mode: FirewallMode): Boolean = mode.unavailableInVpn() && !shizukuReady()
 
     fun checkBackendReady(context: Context, showToast: Boolean = true): Boolean {
         val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)

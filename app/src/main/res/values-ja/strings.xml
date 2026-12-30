@@ -512,9 +512,9 @@
     <string name="backend_banner_message_root">アプリをブロックするには root 権限が必要です。</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">アプリをブロックするには VPN の許可が必要です。別の VPN が「常時接続」に設定されている場合は、先にオフにしてください。</string>
-    <string name="vpn_mode_info">VPN モードは、ヘルパーをインストールした後にのみ他のプロファイルのアプリをブロックします。インストールには一度だけ Shizuku、LADB または root が必要です。スマートフォアグラウンド、フォーカストラッカー、ハイブリッドは使用できません。セキュリティフォルダには対応していません。そこに ShizuWall を個別にインストールして Shizuku モードを使用してください。</string>
+    <string name="vpn_mode_info">VPN モードは、ヘルパーをインストールした後にのみ他のプロファイルのアプリをブロックします。インストールには一度だけ Shizuku、LADB または root が必要です。スマートフォアグラウンド、フォーカストラッカー、ハイブリッドには Shizuku の実行が必要です。セキュリティフォルダには対応していません。そこに ShizuWall を個別にインストールして Shizuku モードを使用してください。</string>
     <string name="vpn_other_profiles_unsupported">VPN モードでは、ヘルパーなしで他のプロファイルのアプリをブロックできません。</string>
-    <string name="vpn_mode_unavailable">VPN モードでは使用できません</string>
+    <string name="vpn_mode_unavailable">VPN モードでは Shizuku が必要です</string>
     <string name="backend_banner_action">設定する</string>
     <string name="app_unsupported_system_uid">このアプリはシステム UID(10000 未満)で動作しています。Android はシステム UID をアプリ単位のファイアウォールルールの対象外としているため、ブロックできません。</string>
     <string name="app_vpn_system_uid">VPN モードはアプリ単位ではなく UID 単位でブロックします。%1$d 個のアプリがこのシステム UID を共有しており、まとめてブロックまたは許可されます。</string>
@@ -580,5 +580,5 @@
     <string name="hide_from_recents">最近のアプリに ShizuWall を表示しない</string>
     <string name="profile_duplicate">複製</string>
     <string name="backend_matrix_title">VPN モードの違い</string>
-    <string name="backend_matrix_vpn">VPN モードだけができること:\n• システムアプリのブロック\n• Wi‑Fi のみでのブロック\n• 常時接続 VPN による起動直後からのブロック\n\nVPN モードでできないこと:\n• スマートフォアグラウンド、ハイブリッド、フォーカストラッカーの使用\n• フローティングボタンからの前面アプリの操作\n• 他の VPN との同時使用\n• ヘルパーなしでの他プロファイルのブロック</string>
+    <string name="backend_matrix_vpn">VPN モードだけができること:\n• システムアプリのブロック\n• Wi‑Fi のみでのブロック\n• 常時接続 VPN による起動直後からのブロック\n\nVPN モードでできないこと:\n• Shizuku なしでのスマートフォアグラウンド、ハイブリッド、フォーカストラッカー、フローティングボタンからの前面アプリ操作の使用\n• 他の VPN との同時使用\n• ヘルパーなしでの他プロファイルのブロック</string>
 </resources>

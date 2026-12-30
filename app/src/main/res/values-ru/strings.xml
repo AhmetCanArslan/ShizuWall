@@ -514,9 +514,9 @@
     <string name="backend_banner_message_root">Чтобы блокировать приложения, ShizuWall нужен root-доступ.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">Чтобы блокировать приложения, ShizuWall нужно разрешение VPN. Если для другого VPN включён режим «Постоянная VPN», сначала отключите его.</string>
-    <string name="vpn_mode_info">Режим VPN блокирует приложения в других профилях только после установки туда помощника, для чего один раз нужен Shizuku, LADB или root. Умный передний план, Focus Tracker и Гибридный недоступны. Защищённая папка не поддерживается: установите ShizuWall туда отдельно и используйте режим Shizuku.</string>
+    <string name="vpn_mode_info">Режим VPN блокирует приложения в других профилях только после установки туда помощника, для чего один раз нужен Shizuku, LADB или root. Для режимов «Умный передний план», Focus Tracker и «Гибридный» нужен запущенный Shizuku. Защищённая папка не поддерживается: установите ShizuWall туда отдельно и используйте режим Shizuku.</string>
     <string name="vpn_other_profiles_unsupported">В режиме VPN нельзя блокировать приложения из других профилей без помощника.</string>
-    <string name="vpn_mode_unavailable">Недоступно в режиме VPN</string>
+    <string name="vpn_mode_unavailable">В режиме VPN нужен Shizuku</string>
     <string name="backend_banner_action">Настроить</string>
     <string name="app_unsupported_system_uid">Это приложение работает под системным UID (меньше 10000). Android исключает системные UID из правил брандмауэра для отдельных приложений, поэтому его нельзя заблокировать.</string>
     <string name="app_vpn_system_uid">Режим VPN блокирует по UID, а не по приложению. %1$d приложений используют этот системный UID и блокируются или разрешаются вместе.</string>
@@ -582,5 +582,5 @@
     <string name="hide_from_recents">Скрыть ShizuWall из недавних приложений</string>
     <string name="profile_duplicate">Дублировать</string>
     <string name="backend_matrix_title">Чем отличается режим VPN</string>
-    <string name="backend_matrix_vpn">Только режим VPN может:\n• Блокировать системные приложения\n• Блокировать только в Wi‑Fi\n• Блокировать с загрузки, с постоянным VPN\n\nРежим VPN не может:\n• Использовать Smart Foreground, Гибридный или Focus Tracker\n• Управлять приложением на экране с плавающей кнопки\n• Работать при включённом другом VPN\n• Блокировать другие профили без помощника</string>
+    <string name="backend_matrix_vpn">Только режим VPN может:\n• Блокировать системные приложения\n• Блокировать только в Wi‑Fi\n• Блокировать с загрузки, с постоянным VPN\n\nРежим VPN не может:\n• Использовать без Shizuku Smart Foreground, Гибридный, Focus Tracker или управление приложением на экране с плавающей кнопки\n• Работать при включённом другом VPN\n• Блокировать другие профили без помощника</string>
 </resources>

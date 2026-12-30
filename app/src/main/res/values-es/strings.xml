@@ -512,9 +512,9 @@
     <string name="backend_banner_message_root">ShizuWall necesita acceso root antes de poder bloquear aplicaciones.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall necesita el permiso de VPN antes de poder bloquear aplicaciones. Si otra VPN está configurada como «VPN siempre activada», desactívala primero.</string>
-    <string name="vpn_mode_info">El modo VPN bloquea apps de otros perfiles solo después de instalar allí el ayudante, lo que requiere Shizuku, LADB o root una vez. Primer plano inteligente, Focus Tracker e Híbrido no están disponibles. La Carpeta Segura no es compatible: instala ShizuWall allí por separado y usa el modo Shizuku.</string>
+    <string name="vpn_mode_info">El modo VPN bloquea apps de otros perfiles solo después de instalar allí el ayudante, lo que requiere Shizuku, LADB o root una vez. Primer plano inteligente, Focus Tracker e Híbrido requieren que Shizuku esté en ejecución. La Carpeta Segura no es compatible: instala ShizuWall allí por separado y usa el modo Shizuku.</string>
     <string name="vpn_other_profiles_unsupported">Las aplicaciones de otros perfiles no se pueden bloquear en modo VPN sin el asistente.</string>
-    <string name="vpn_mode_unavailable">No disponible en modo VPN</string>
+    <string name="vpn_mode_unavailable">Requiere Shizuku en modo VPN</string>
     <string name="backend_banner_action">Configurar</string>
     <string name="app_unsupported_system_uid">Esta app se ejecuta con un UID de sistema (menor que 10000). Android exime a los UID de sistema de las reglas de firewall por app, por lo que no se puede bloquear.</string>
     <string name="app_vpn_system_uid">El modo VPN bloquea por UID, no por app. %1$d apps comparten este UID de sistema y se bloquean o permiten juntas.</string>
@@ -580,5 +580,5 @@
     <string name="hide_from_recents">Ocultar ShizuWall de las apps recientes</string>
     <string name="profile_duplicate">Duplicar</string>
     <string name="backend_matrix_title">En qué se diferencia el modo VPN</string>
-    <string name="backend_matrix_vpn">Solo el modo VPN puede:\n• Bloquear apps del sistema\n• Bloquear solo en Wi‑Fi\n• Bloquear desde el arranque, con VPN siempre activa\n\nEl modo VPN no puede:\n• Usar Smart Foreground, Híbrido o Focus Tracker\n• Controlar la app en primer plano desde el botón flotante\n• Funcionar con otra VPN activa\n• Bloquear otros perfiles sin un asistente</string>
+    <string name="backend_matrix_vpn">Solo el modo VPN puede:\n• Bloquear apps del sistema\n• Bloquear solo en Wi‑Fi\n• Bloquear desde el arranque, con VPN siempre activa\n\nEl modo VPN no puede:\n• Usar sin Shizuku Smart Foreground, Híbrido, Focus Tracker o el control de la app en primer plano desde el botón flotante\n• Funcionar con otra VPN activa\n• Bloquear otros perfiles sin un asistente</string>
 </resources>

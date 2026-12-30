@@ -390,7 +390,7 @@ class FloatingButtonService : Service() {
     private fun syncFrontAppWatch() {
         watchJob?.cancel()
         showFrontApp(null)
-        if (!frontAppControl() || !loadFirewallEnabled()) return
+        if (!frontAppEnabled() || !loadFirewallEnabled()) return
         watchJob = scope.launch(Dispatchers.IO) {
             val owner = Any()
             try {
@@ -410,8 +410,10 @@ class FloatingButtonService : Service() {
     private fun frontKey(key: String): String =
         if (MultiUserApps.isEnabled(this)) key else AppKey.packageOf(key)
 
+    private fun frontAppEnabled(): Boolean = sharedPreferences.getBoolean(KEY_FLOATING_FRONT_APP, false)
+
     private fun frontAppControl(): Boolean =
-        sharedPreferences.getBoolean(KEY_FLOATING_FRONT_APP, false) && WorkingMode.of(this) != WorkingMode.VPN
+        frontAppEnabled() && (WorkingMode.of(this) != WorkingMode.VPN || FirewallUtils.shizukuReady())
 
     private fun onFabClicked() {
         if (frontAppControl()) toggleFrontApp() else toggleFirewall()

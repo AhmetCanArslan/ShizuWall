@@ -510,9 +510,9 @@
     <string name="backend_banner_message_root">ShizuWall herhangi bir uygulamayı engelleyebilmek için root erişimine ihtiyaç duyar.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall herhangi bir uygulamayı engelleyebilmek için VPN iznine ihtiyaç duyar. Başka bir VPN \"Her zaman açık\" olarak ayarlıysa önce onu kapatın.</string>
-    <string name="vpn_mode_info">VPN modu diğer profillerdeki uygulamaları yalnızca oraya helper kurulduktan sonra engeller; bunun için bir kez Shizuku, LADB veya root gerekir. Akıllı Ön Plan, Odak Takibi ve Hibrit kullanılamaz. Güvenli Klasör desteklenmez: ShizuWall\'ı oraya ayrıca kurup Shizuku modunu kullanın.</string>
+    <string name="vpn_mode_info">VPN modu diğer profillerdeki uygulamaları yalnızca oraya helper kurulduktan sonra engeller; bunun için bir kez Shizuku, LADB veya root gerekir. Akıllı Ön Plan, Odak Takibi ve Hibrit için Shizuku\'nun çalışıyor olması gerekir. Güvenli Klasör desteklenmez: ShizuWall\'ı oraya ayrıca kurup Shizuku modunu kullanın.</string>
     <string name="vpn_other_profiles_unsupported">Diğer profillerdeki uygulamalar VPN modunda yardımcı olmadan engellenemez.</string>
-    <string name="vpn_mode_unavailable">VPN modunda kullanılamaz</string>
+    <string name="vpn_mode_unavailable">VPN modunda Shizuku gerekir</string>
     <string name="backend_banner_action">Kur</string>
     <string name="app_unsupported_system_uid">Bu uygulama bir sistem UID\'si (10000\'in altı) altında çalışıyor. Android, sistem UID\'lerini uygulama başına güvenlik duvarı kurallarından muaf tuttuğu için engellenemez.</string>
     <string name="app_vpn_system_uid">VPN modu uygulamaya göre değil UID\'ye göre engeller. Bu sistem UID\'sini %1$d uygulama paylaşıyor ve birlikte engellenir ya da izin verilir.</string>
@@ -578,5 +578,5 @@
     <string name="hide_from_recents">ShizuWall\'ı son uygulamalarda gizle</string>
     <string name="profile_duplicate">Çoğalt</string>
     <string name="backend_matrix_title">VPN modunun farkı</string>
-    <string name="backend_matrix_vpn">VPN modu yapabilir, diğerleri yapamaz:\n• Sistem uygulamalarını engellemek\n• Yalnızca Wi‑Fi\'da engellemek\n• Her zaman açık VPN ile açılıştan itibaren engellemek\n\nVPN modu yapamaz:\n• Akıllı Ön Plan, Hibrit veya Odak Takibi kullanmak\n• Öndeki uygulamayı yüzen butondan kontrol etmek\n• Başka bir VPN açıkken çalışmak\n• Yardımcı olmadan diğer profilleri engellemek</string>
+    <string name="backend_matrix_vpn">VPN modu yapabilir, diğerleri yapamaz:\n• Sistem uygulamalarını engellemek\n• Yalnızca Wi‑Fi\'da engellemek\n• Her zaman açık VPN ile açılıştan itibaren engellemek\n\nVPN modu yapamaz:\n• Shizuku olmadan Akıllı Ön Plan, Hibrit, Odak Takibi veya yüzen butondan öndeki uygulama kontrolünü kullanmak\n• Başka bir VPN açıkken çalışmak\n• Yardımcı olmadan diğer profilleri engellemek</string>
 </resources>
