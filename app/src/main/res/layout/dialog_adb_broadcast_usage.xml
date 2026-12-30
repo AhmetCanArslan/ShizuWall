@@ -23,16 +23,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -54,13 +51,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyBroadcastAction"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -69,16 +66,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -100,13 +94,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyBroadcastComponent"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -115,16 +109,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -154,16 +145,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -176,7 +164,7 @@
                     android:id="@+id/tvCmdEnableSelected"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:textColor="?android:attr/textColorPrimary"
@@ -185,13 +173,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyCmdEnableSelected"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -200,16 +188,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -222,7 +207,7 @@
                     android:id="@+id/tvCmdDisableSelected"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:textColor="?android:attr/textColorPrimary"
@@ -231,13 +216,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyCmdDisableSelected"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -246,16 +231,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -268,7 +250,7 @@
                     android:id="@+id/tvCmdEnableCsv"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:textColor="?android:attr/textColorPrimary"
@@ -277,13 +259,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyCmdEnableCsv"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -292,16 +274,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="6dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -314,7 +293,7 @@
                     android:id="@+id/tvCmdDisableCsv"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:textColor="?android:attr/textColorPrimary"
@@ -323,13 +302,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyCmdDisableCsv"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -338,16 +317,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -360,7 +336,7 @@
                     android:id="@+id/tvCmdAppInstalled"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:textColor="?android:attr/textColorPrimary"
@@ -369,13 +345,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyCmdAppInstalled"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -384,16 +360,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -406,7 +379,7 @@
                     android:id="@+id/tvCmdAppInstalledProfile"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:textColor="?android:attr/textColorPrimary"
@@ -415,13 +388,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyCmdAppInstalledProfile"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -440,16 +413,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -462,7 +432,7 @@
                     android:id="@+id/tvDevCmdEnableFramework"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:text="cmd connectivity set-chain3-enabled true"
@@ -472,13 +442,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyDevCmdEnableFramework"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -487,16 +457,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -509,7 +476,7 @@
                     android:id="@+id/tvDevCmdBlockPackage"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:text="cmd connectivity set-package-networking-enabled false &lt;package.name&gt;"
@@ -519,13 +486,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyDevCmdBlockPackage"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -534,16 +501,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -556,7 +520,7 @@
                     android:id="@+id/tvDevCmdUnblockPackage"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:text="cmd connectivity set-package-networking-enabled true &lt;package.name&gt;"
@@ -566,13 +530,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyDevCmdUnblockPackage"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
@@ -581,16 +545,13 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="6dp"
-            app:cardCornerRadius="20dp"
-            app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:strokeWidth="0dp">
+            android:layout_marginBottom="@dimen/card_gap">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="@dimen/inset">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -603,7 +564,7 @@
                     android:id="@+id/tvDevCmdDisableFramework"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="40dp"
                     android:fontFamily="monospace"
                     android:text="cmd connectivity set-chain3-enabled false"
@@ -613,13 +574,13 @@
 
                 <ImageButton
                     android:id="@+id/btnCopyDevCmdDisableFramework"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="end|bottom"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/copy"
-                    android:padding="2dp"
+                    android:padding="10dp"
                     android:src="@drawable/content_copy_24px"
                     app:tint="?android:attr/textColorSecondary" />
             </LinearLayout>
