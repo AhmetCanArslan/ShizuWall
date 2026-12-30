@@ -2,6 +2,7 @@
 
     <style name="Theme.ShizuWallBase" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         <item name="chipStyle">@style/Widget.ShizuWall.Chip</item>
+        <item name="homeAsUpIndicator">@drawable/ic_arrow_back_24</item>
         <item name="materialCardViewStyle">@style/Widget.ShizuWall.CardView</item>
         <item name="materialIconButtonStyle">@style/Widget.Material3Expressive.Button.IconButton.Standard</item>
         <item name="materialIconButtonFilledStyle">@style/Widget.Material3Expressive.Button.IconButton.Filled</item>
@@ -11,7 +12,7 @@
         <item name="linearProgressIndicatorStyle">@style/Widget.Material3Expressive.LinearProgressIndicator.Wavy</item>
         <item name="materialButtonGroupStyle">@style/Widget.Material3Expressive.MaterialButtonGroup</item>
         <item name="materialButtonToggleGroupStyle">@style/Widget.Material3Expressive.MaterialButtonToggleGroup</item>
-        <item name="sliderStyle">@style/Widget.Material3Expressive.Slider.Medium</item>
+        <item name="sliderStyle">@style/Widget.ShizuWall.Slider</item>
         <item name="materialSearchBarStyle">@style/Widget.Material3Expressive.SearchBar</item>
         <item name="materialSearchViewStyle">@style/Widget.Material3Expressive.SearchView</item>
         <item name="snackbarButtonStyle">@style/Widget.Material3Expressive.Button.TextButton.Snackbar</item>
@@ -73,7 +74,142 @@
     </style>
 
     <style name="Widget.ShizuWall.CardView" parent="Widget.Material3.CardView.Filled">
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.ShizuWall.CardView.Section" parent="Widget.ShizuWall.CardView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/gutter</item>
+        <item name="android:layout_marginEnd">@dimen/gutter</item>
+        <item name="android:layout_marginBottom">@dimen/card_gap</item>
+    </style>
+
+    <style name="Widget.ShizuWall.CardView.Outlined" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+    </style>
+
+    <style name="Widget.ShizuWall.Row" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/row_min_height</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/inset</item>
+        <item name="android:paddingEnd">@dimen/inset</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="Widget.ShizuWall.Row.Clickable" parent="Widget.ShizuWall.Row">
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Widget.ShizuWall.Block" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/inset</item>
+        <item name="android:paddingEnd">@dimen/inset</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+
+    <style name="Widget.ShizuWall.RowIcon" parent="">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:layout_marginEnd">@dimen/inset</item>
+        <item name="tint">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.ShizuWall.RowChevron" parent="">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:src">@drawable/ic_chevron_right_24</item>
+        <item name="tint">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="Widget.ShizuWall.RowText" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="Widget.ShizuWall.RowTitle" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleMedium.Emphasized</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <style name="Widget.ShizuWall.RowSummary" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Material3.BodySmall</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="Widget.ShizuWall.RowSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/inset</item>
+        <item name="thumbIcon">@drawable/check_24px</item>
+        <item name="thumbIconTint">@color/switch_thumb_icon_tint</item>
+    </style>
+
+    <style name="Widget.ShizuWall.SliderBlock" parent="Widget.ShizuWall.Block">
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:clipToPadding">false</item>
+    </style>
+
+    <style name="Widget.ShizuWall.RowValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/inset</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.TitleSmall.Emphasized</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.ShizuWall.Slider" parent="Widget.Material3Expressive.Slider.Xsmall">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">-14dp</item>
+        <item name="android:layout_marginEnd">-14dp</item>
+        <item name="trackHeight">8dp</item>
+        <item name="trackCornerSize">4dp</item>
+        <item name="thumbHeight">24dp</item>
+        <item name="labelBehavior">gone</item>
+        <item name="tickVisible">false</item>
+    </style>
+
+    <style name="Widget.ShizuWall.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_field</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_field</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_field</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_field</item>
+    </style>
+
+    <style name="Widget.ShizuWall.DragHandle" parent="">
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">4dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:background">@drawable/sheet_drag_handle_bg</item>
+    </style>
+
+    <style name="Widget.ShizuWall.SheetHeader" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/gutter</item>
+        <item name="android:paddingEnd">@dimen/gutter</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">4dp</item>
     </style>
 
     <style name="Widget.ShizuWall.Chip.Ndot" parent="Widget.ShizuWall.Chip">
@@ -105,10 +241,5 @@
     <style name="Widget.ShizuWall.AppLockKey.Confirm" parent="Widget.ShizuWall.AppLockKey">
         <item name="backgroundTint">?attr/colorPrimary</item>
         <item name="iconTint">?attr/colorOnPrimary</item>
-    </style>
-
-    <style name="TextAppearance.Material3.TitleMedium.Emphasized" parent="TextAppearance.M3.Sys.Typescale.TitleMedium.Emphasized">
-        <item name="lineHeight">17sp</item>
-        <item name="android:lineHeight">17sp</item>
     </style>
 </resources>

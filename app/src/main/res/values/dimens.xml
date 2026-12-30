@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <dimen name="gutter">16dp</dimen>
+    <dimen name="card_gap">8dp</dimen>
+    <dimen name="inset">12dp</dimen>
+    <dimen name="row_min_height">64dp</dimen>
+
+    <dimen name="radius_field">16dp</dimen>
+    <dimen name="radius_card">20dp</dimen>
+    <dimen name="radius_overlay">28dp</dimen>
+
     <dimen name="widget_preview_size">96dp</dimen>
     <dimen name="widget_preview_card_height">150dp</dimen>
     <dimen name="widget_preview_card_padding">24dp</dimen>
-    <dimen name="widget_config_h_padding">20dp</dimen>
+    <dimen name="widget_config_h_padding">16dp</dimen>
 </resources>
