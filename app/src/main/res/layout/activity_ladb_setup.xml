@@ -37,19 +37,10 @@
                 android:visibility="visible">
 
                 <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="16dp"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="20dp"
-                    app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:strokeWidth="0dp">
+                    style="@style/Widget.ShizuWall.CardView.Section">
 
                     <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
+                        style="@style/Widget.ShizuWall.Block">
 
                         <TextView
                             android:layout_width="match_parent"
@@ -121,33 +112,22 @@
                 android:visibility="gone">
 
                 <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="16dp"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="20dp"
-                    app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:strokeWidth="0dp">
+                    style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.Block">
 
                     <TextView
+                        style="@style/Widget.ShizuWall.RowTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/ladb_auto_pairing_title"
-                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                        android:textColor="?android:attr/textColorPrimary" />
+                        android:text="@string/ladb_auto_pairing_title" />
 
                     <TextView
+                        style="@style/Widget.ShizuWall.RowSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ladb_auto_pairing_description"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:textColor="?android:attr/textColorSecondary"
                         android:paddingTop="4dp" />
 
                     <TextView
@@ -212,19 +192,10 @@
             </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="16dp"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="20dp"
-                    app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:strokeWidth="0dp">
+                    style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.Block">
 
                     <LinearLayout
                         android:id="@+id/manualConnectHeader"
@@ -235,20 +206,16 @@
                         android:background="?attr/selectableItemBackground">
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/ladb_manual_connection_title"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                            android:textColor="?android:attr/textColorPrimary" />
+                            android:text="@string/ladb_manual_connection_title" />
 
                         <ImageView
                             android:id="@+id/ivManualConnectArrow"
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_chevron_right_24"
-                            app:tint="?android:attr/textColorSecondary" />
+                            style="@style/Widget.ShizuWall.RowChevron"
+                            android:importantForAccessibility="no" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -258,17 +225,16 @@
                         android:orientation="vertical">
 
                     <TextView
+                        style="@style/Widget.ShizuWall.RowSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ladb_manual_connection_description"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:textColor="?android:attr/textColorSecondary"
                         android:paddingTop="4dp"
                         android:paddingBottom="12dp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilManualHost"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.ShizuWall.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/manual_host_hint">
@@ -283,7 +249,7 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilManualPort"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.ShizuWall.TextInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/manual_port_hint"
@@ -324,10 +290,9 @@
 
                     <TextView
                         android:id="@+id/tvManualConnectStatus"
+                        style="@style/Widget.ShizuWall.RowSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:textColor="?android:attr/textColorSecondary"
                         android:layout_marginTop="8dp"
                         android:visibility="gone" />
 
@@ -337,19 +302,10 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.Block">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -406,19 +362,13 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingHorizontal="16dp"
+                    android:paddingHorizontal="@dimen/inset"
                     android:paddingVertical="8dp">
 
                     <com.google.android.material.materialswitch.MaterialSwitch
@@ -446,12 +396,11 @@
 
                             <TextView
                                 android:id="@+id/tvLadbLogs"
+                                style="@style/Widget.ShizuWall.RowSummary"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="@string/ladb_logs_empty"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                                 android:textSize="10sp"
-                                android:textColor="?android:attr/textColorSecondary"
                                 android:fontFamily="monospace"
                                 android:typeface="monospace" />
                         </androidx.core.widget.NestedScrollView>
@@ -491,20 +440,10 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardAdbDirectStart"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
+                    style="@style/Widget.ShizuWall.Block">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -513,30 +452,25 @@
                         android:gravity="center_vertical">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_marginEnd="12dp"
+                            style="@style/Widget.ShizuWall.RowIcon"
                             android:src="@drawable/ic_picon_usb"
-                            android:contentDescription="@null"
-                            app:tint="?attr/colorPrimary" />
+                            android:contentDescription="@null" />
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="@string/ladb_adb_method_title"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                            android:textColor="?android:attr/textColorPrimary" />
+                            android:text="@string/ladb_adb_method_title" />
                     </LinearLayout>
 
                     <TextView
+                        style="@style/Widget.ShizuWall.RowSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ladb_adb_method_description"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                         android:lineSpacingExtra="3dp"
-                        android:textColor="?android:attr/textColorSecondary"
-                        android:layout_marginTop="10dp" />
+                        android:layout_marginTop="8dp" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -546,22 +480,20 @@
                         android:textAllCaps="true"
                         android:letterSpacing="0.05"
                         android:textColor="?attr/colorPrimary"
-                        android:layout_marginTop="18dp"
+                        android:layout_marginTop="16dp"
                         android:layout_marginBottom="8dp" />
 
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:cardCornerRadius="20dp"
-                        app:cardElevation="0dp"
-                        app:cardBackgroundColor="?attr/colorSurfaceVariant"
-                        app:strokeWidth="0dp">
+                        app:cardCornerRadius="@dimen/radius_field"
+                        app:cardBackgroundColor="?attr/colorSurfaceVariant">
 
                         <HorizontalScrollView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:scrollbars="none"
-                            android:padding="14dp">
+                            android:padding="@dimen/inset">
 
                             <TextView
                                 android:id="@+id/tvAdbCommand"
@@ -608,17 +540,16 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginTop="18dp"
-                        android:layout_marginBottom="14dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
                         android:background="?attr/colorOutlineVariant" />
 
                     <TextView
+                        style="@style/Widget.ShizuWall.RowSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/ladb_adb_method_steps"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:lineSpacingExtra="4dp"
-                        android:textColor="?android:attr/textColorSecondary" />
+                        android:lineSpacingExtra="4dp" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
