@@ -19,8 +19,6 @@
         android:layout_width="88dp"
         android:layout_height="88dp"
         app:cardCornerRadius="44dp"
-        app:cardElevation="0dp"
-        app:strokeWidth="0dp"
         app:cardBackgroundColor="?attr/colorPrimaryContainer">
 
         <ImageView
