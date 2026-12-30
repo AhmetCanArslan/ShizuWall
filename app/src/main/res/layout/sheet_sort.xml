@@ -1,29 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@drawable/sheet_rounded_top_bg"
-    android:orientation="vertical"
-    android:paddingBottom="12dp">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/sheet_rounded_top_bg" android:orientation="vertical" android:paddingBottom="16dp">
 
     <View
-        android:layout_width="36dp"
-        android:layout_height="4dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="6dp"
-        android:background="@drawable/sheet_drag_handle_bg" />
+        style="@style/Widget.ShizuWall.DragHandle" />
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="2dp">
+        style="@style/Widget.ShizuWall.SheetHeader">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -58,7 +40,7 @@
             android:id="@+id/radioGroupSort"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
+            android:layout_marginHorizontal="@dimen/gutter"
             android:layout_marginTop="10dp">
 
             <com.google.android.material.radiobutton.MaterialRadioButton
@@ -101,26 +83,26 @@
         <com.google.android.material.divider.MaterialDivider
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
+            android:layout_marginHorizontal="@dimen/gutter"
             android:layout_marginVertical="8dp"
             app:dividerColor="?attr/colorOutlineVariant" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
-            style="@style/Widget.Material3.CompoundButton.CheckBox"
             android:id="@+id/checkboxShowSystemApps"
+            style="@style/Widget.Material3.CompoundButton.CheckBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
+            android:layout_marginHorizontal="@dimen/gutter"
             android:minHeight="48dp"
             android:text="@string/show_system_apps"
             android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
-            style="@style/Widget.Material3.CompoundButton.CheckBox"
             android:id="@+id/checkboxShowOtherProfiles"
+            style="@style/Widget.Material3.CompoundButton.CheckBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
+            android:layout_marginHorizontal="@dimen/gutter"
             android:minHeight="48dp"
             android:text="@string/show_other_profiles"
             android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
@@ -129,8 +111,8 @@
             android:id="@+id/textOtherProfilesNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="56dp"
-            android:layout_marginEnd="20dp"
+            android:layout_marginStart="52dp"
+            android:layout_marginEnd="@dimen/gutter"
             android:text="@string/show_other_profiles_description"
             android:textAppearance="@style/TextAppearance.Material3.BodySmall"
             android:textColor="?attr/colorOnSurfaceVariant" />
@@ -147,15 +129,14 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sortCancelButton"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.Material3Expressive.Button.TonalButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:paddingVertical="14dp"
             android:text="@string/cancel"
-            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-            app:cornerRadius="18dp" />
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sortApplyButton"
@@ -165,7 +146,6 @@
             android:paddingVertical="14dp"
             android:text="@string/apply"
             android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-            app:cornerRadius="18dp"
             app:icon="@drawable/check_24px"
             app:iconGravity="textStart" />
     </LinearLayout>

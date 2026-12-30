@@ -8,21 +8,11 @@
     android:paddingBottom="16dp">
 
     <View
-        android:layout_width="36dp"
-        android:layout_height="4dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="6dp"
-        android:background="@drawable/sheet_drag_handle_bg" />
+        style="@style/Widget.ShizuWall.DragHandle" />
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="10dp">
+        style="@style/Widget.ShizuWall.SheetHeader"
+        android:gravity="center">
 
         <ImageView
             android:id="@+id/blockModeAppIcon"
@@ -35,7 +25,7 @@
             android:id="@+id/blockModeAppName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
+            android:layout_marginStart="12dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall.Emphasized"
@@ -44,11 +34,11 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/blockOptionAll"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.ShizuWall.CardView.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginHorizontal="@dimen/gutter"
+        android:layout_marginTop="8dp"
         android:clickable="true"
         android:focusable="true">
 
@@ -57,7 +47,8 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:paddingHorizontal="@dimen/inset"
+            android:paddingVertical="16dp">
 
             <ImageView
                 android:id="@+id/blockOptionAllIcon"
@@ -69,7 +60,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -77,7 +68,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/app_info_block_all"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
                     android:textColor="?attr/colorOnSurface" />
 
                 <TextView
@@ -100,11 +91,11 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/blockOptionMobile"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.ShizuWall.CardView.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginHorizontal="@dimen/gutter"
+        android:layout_marginTop="8dp"
         android:clickable="true"
         android:focusable="true">
 
@@ -113,7 +104,8 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:paddingHorizontal="@dimen/inset"
+            android:paddingVertical="16dp">
 
             <ImageView
                 android:id="@+id/blockOptionMobileIcon"
@@ -125,7 +117,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -133,7 +125,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/app_info_mobile_only"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
                     android:textColor="?attr/colorOnSurface" />
 
                 <TextView
@@ -157,11 +149,11 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/blockOptionWifi"
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.ShizuWall.CardView.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginHorizontal="@dimen/gutter"
+        android:layout_marginTop="8dp"
         android:alpha="0.38"
         android:clickable="false"
         android:focusable="false">
@@ -171,7 +163,8 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:paddingHorizontal="@dimen/inset"
+            android:paddingVertical="16dp">
 
             <ImageView
                 android:id="@+id/blockOptionWifiIcon"
@@ -183,7 +176,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -191,7 +184,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/app_info_wifi_only"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
                     android:textColor="?attr/colorOnSurface" />
 
                 <TextView
