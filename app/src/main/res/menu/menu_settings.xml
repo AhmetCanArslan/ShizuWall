@@ -11,14 +11,14 @@
 
     <item
         android:id="@+id/action_export_settings"
-        android:icon="@android:drawable/stat_sys_upload"
+        android:icon="@drawable/upload_24px"
         android:title="@string/export_settings"
         app:iconTint="?android:attr/textColorPrimary"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/action_import_settings"
-        android:icon="@android:drawable/stat_sys_download"
+        android:icon="@drawable/download_24px"
         android:title="@string/import_settings"
         app:iconTint="?android:attr/textColorPrimary"
         app:showAsAction="never" />
