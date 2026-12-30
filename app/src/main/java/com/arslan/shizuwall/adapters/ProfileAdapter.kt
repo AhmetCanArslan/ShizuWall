@@ -104,7 +104,7 @@ class ProfileAdapter(
                 ContextCompat.getColor(ctx, android.R.color.transparent)
             }
             card.strokeColor = stroke
-            card.strokeWidth = if (isActive) dp(ctx, 1.5f) else 0
+            card.strokeWidth = if (isActive) dp(ctx, 2f) else 0
 
             if (isActive && animate) {
                 check.scaleX = 0f

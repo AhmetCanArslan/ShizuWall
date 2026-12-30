@@ -1,29 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@drawable/sheet_rounded_top_bg"
-    android:orientation="vertical"
-    android:paddingBottom="12dp">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/sheet_rounded_top_bg" android:orientation="vertical" android:paddingBottom="16dp">
 
     <View
-        android:layout_width="36dp"
-        android:layout_height="4dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="6dp"
-        android:background="@drawable/sheet_drag_handle_bg" />
+        style="@style/Widget.ShizuWall.DragHandle" />
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="2dp">
+        style="@style/Widget.ShizuWall.SheetHeader">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -100,22 +82,26 @@
             android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
     </LinearLayout>
 
-    <androidx.appcompat.widget.SwitchCompat
+    <com.google.android.material.materialswitch.MaterialSwitch
+        app:thumbIcon="@drawable/check_24px"
+        app:thumbIconTint="@color/switch_thumb_icon_tint"
         android:id="@+id/profileAutoEnableSwitch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
+        android:layout_marginHorizontal="@dimen/gutter"
         android:layout_marginTop="8dp"
         android:paddingVertical="8dp"
         android:text="@string/profile_auto_enable_firewall"
         android:textColor="?attr/colorOnSurface"
         android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 
-    <androidx.appcompat.widget.SwitchCompat
+    <com.google.android.material.materialswitch.MaterialSwitch
+        app:thumbIcon="@drawable/check_24px"
+        app:thumbIconTint="@color/switch_thumb_icon_tint"
         android:id="@+id/profileCollapseShadeSwitch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
+        android:layout_marginHorizontal="@dimen/gutter"
         android:paddingVertical="8dp"
         android:text="@string/profile_tile_collapse_shade"
         android:textColor="?attr/colorOnSurface"
@@ -130,7 +116,6 @@
         android:paddingVertical="14dp"
         android:text="@string/profile_save_current"
         android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-        app:cornerRadius="18dp"
         app:icon="@drawable/ic_add_24px"
         app:iconGravity="textStart" />
 

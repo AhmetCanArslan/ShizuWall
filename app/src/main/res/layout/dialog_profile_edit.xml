@@ -9,14 +9,10 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/profileNameInputLayout"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.ShizuWall.TextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/profile_name_hint"
-        app:boxCornerRadiusBottomEnd="16dp"
-        app:boxCornerRadiusBottomStart="16dp"
-        app:boxCornerRadiusTopEnd="16dp"
-        app:boxCornerRadiusTopStart="16dp"
         app:counterEnabled="true"
         app:counterMaxLength="32">
 

@@ -310,7 +310,7 @@ class ProfilesBottomSheet(
 
         val desc = TextView(context).apply {
             text = context.getString(R.string.profile_automation_desc)
-            textSize = 13f
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium)
             setPadding(0, 0, 0, dp(12))
         }
         container.addView(desc)
@@ -318,16 +318,16 @@ class ProfilesBottomSheet(
         fun addRow(labelText: String, value: String) {
             val label = TextView(context).apply {
                 text = labelText
-                textSize = 12f
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
                 alpha = 0.7f
                 setPadding(0, dp(8), 0, dp(2))
             }
             val valueView = TextView(context).apply {
                 text = value
-                textSize = 14f
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyMedium)
                 typeface = android.graphics.Typeface.MONOSPACE
                 setTextIsSelectable(true)
-                setPadding(dp(12), dp(10), dp(12), dp(10))
+                setPadding(dp(12), dp(8), dp(12), dp(8))
                 val outValue = android.util.TypedValue()
                 context.theme.resolveAttribute(
                     android.R.attr.selectableItemBackground, outValue, true
