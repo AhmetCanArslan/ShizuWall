@@ -41,7 +41,6 @@ import com.arslan.shizuwall.R
 import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.shell.RootShellExecutor
 import com.arslan.shizuwall.utils.FirewallUtils
-import com.arslan.shizuwall.vpn.FirewallVpnService
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlin.math.roundToInt
@@ -61,7 +60,6 @@ class BackendSettingsActivity : BaseActivity() {
     private lateinit var cardAutoEnableOnShizukuStart: com.google.android.material.card.MaterialCardView
     private lateinit var switchApplyRootRulesAfterReboot: androidx.appcompat.widget.SwitchCompat
     private lateinit var cardApplyRootRulesAfterReboot: com.google.android.material.card.MaterialCardView
-    private lateinit var switchBlockedAttempts: androidx.appcompat.widget.SwitchCompat
 
     private var autoEnablePreviousState: Boolean = false
     private var rootReapplyPreviousState: Boolean = false
@@ -96,9 +94,9 @@ class BackendSettingsActivity : BaseActivity() {
         cardAutoEnableOnShizukuStart = findViewById(R.id.cardAutoEnableOnShizukuStart)
         switchApplyRootRulesAfterReboot = findViewById(R.id.switchApplyRootRulesAfterReboot)
         cardApplyRootRulesAfterReboot = findViewById(R.id.cardApplyRootRulesAfterReboot)
-        switchBlockedAttempts = findViewById(R.id.switchBlockedAttempts)
 
         loadSettings()
+        setupBlockedAttemptsCard()
         setupModeIcons()
         setupListeners()
     }
@@ -112,7 +110,6 @@ class BackendSettingsActivity : BaseActivity() {
     private fun loadSettings() {
         switchAutoEnableOnShizukuStart.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_AUTO_ENABLE_ON_SHIZUKU_START, false)
         switchApplyRootRulesAfterReboot.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, false)
-        switchBlockedAttempts.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false)
         if (switchApplyRootRulesAfterReboot.isChecked && WorkingMode.of(this) == WorkingMode.LADB) lifecycleScope.launch {
             if (!LadbStartService.grantSecureSettings(this@BackendSettingsActivity)) switchApplyRootRulesAfterReboot.isChecked = false
         }
@@ -138,21 +135,6 @@ class BackendSettingsActivity : BaseActivity() {
                     switchApplyRootRulesAfterReboot.isChecked = false
                 }
             }
-        }
-
-        switchBlockedAttempts.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) checkAndRequestNotificationPermission()
-            sharedPreferences.edit()
-                .putBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, isChecked)
-                .apply()
-            lifecycleScope.launch(Dispatchers.IO) {
-                FirewallVpnService.apply(applicationContext) {}
-                FirewallUtils.stateLock.withLock { HelperReceiver.resendAll(applicationContext) }
-            }
-        }
-
-        findViewById<View>(R.id.btnMutedApps).setOnClickListener {
-            startActivity(Intent(this, MutedAppsActivity::class.java))
         }
 
         radioGroupWorkingMode.setOnCheckedChangeListener { _, checkedId ->
@@ -186,7 +168,6 @@ class BackendSettingsActivity : BaseActivity() {
         findViewById<View>(R.id.btnBackendMatrix).setOnClickListener { showBackendMatrix() }
         makeCardClickableForSwitch(switchAutoEnableOnShizukuStart)
         makeCardClickableForSwitch(switchApplyRootRulesAfterReboot)
-        makeCardClickableForSwitch(switchBlockedAttempts)
     }
 
     private fun showHelpers() {

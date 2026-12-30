@@ -13,11 +13,20 @@ import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import com.arslan.shizuwall.R
+import com.arslan.shizuwall.WorkingMode
+import com.arslan.shizuwall.receivers.HelperReceiver
 import com.arslan.shizuwall.security.AppLock
+import com.arslan.shizuwall.utils.FirewallUtils
+import com.arslan.shizuwall.vpn.FirewallVpnService
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.MaterialColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 
 open class BaseActivity : AppCompatActivity() {
     protected open val bypassAppLock = false
@@ -92,6 +101,23 @@ open class BaseActivity : AppCompatActivity() {
         parent.isClickable = true
         parent.isFocusable = true
         parent.setOnClickListener { if (switch.isEnabled) switch.performClick() }
+    }
+
+    protected fun setupBlockedAttemptsCard() {
+        val prefs = getSharedPreferences(MainActivity.PREF_NAME, MODE_PRIVATE)
+        val switch = findViewById<SwitchCompat>(R.id.switchBlockedAttempts)
+        switch.isChecked = prefs.getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false)
+        switch.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) checkAndRequestNotificationPermission()
+            prefs.edit().putBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, isChecked).apply()
+            lifecycleScope.launch(Dispatchers.IO) {
+                FirewallVpnService.apply(applicationContext) {}
+                FirewallUtils.stateLock.withLock { HelperReceiver.resendAll(applicationContext) }
+            }
+        }
+        findViewById<View>(R.id.btnMutedApps).setOnClickListener { startActivity(Intent(this, MutedAppsActivity::class.java)) }
+        makeCardClickableForSwitch(switch)
+        findViewById<View>(R.id.cardBlockedAttempts).isVisible = WorkingMode.of(this) == WorkingMode.VPN
     }
 
     protected fun checkAndRequestNotificationPermission() {

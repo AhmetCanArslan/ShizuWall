@@ -193,6 +193,8 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <include layout="@layout/card_blocked_attempts" />
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

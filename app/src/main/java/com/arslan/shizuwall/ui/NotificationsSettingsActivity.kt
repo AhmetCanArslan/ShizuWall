@@ -43,6 +43,7 @@ class NotificationsSettingsActivity : BaseActivity() {
 
         loadSettings()
         setupListeners()
+        setupBlockedAttemptsCard()
     }
 
     override fun onResume() {
