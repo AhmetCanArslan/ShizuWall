@@ -322,7 +322,11 @@ class ForegroundDetectionService : Service() {
 
         delay(SETTLE_RECHECK_MS)
         val confirm = ForegroundTaskProbe.query(applicationContext)
-        if (confirm != null && confirm != packageName) return
+        if (confirm != null && confirm != packageName) {
+            val blocked = sharedPreferences.getStringSet(MainActivity.KEY_ACTIVE_PACKAGES, emptySet()).orEmpty()
+            if (packageName != lastManagedPackage && packageName in blocked) blockPackage(packageName)
+            return
+        }
         processPackageChange(packageName)
     }
 
