@@ -230,9 +230,6 @@
         android:layout_marginTop="8dp"
         android:visibility="gone"
         app:cardBackgroundColor="?attr/colorTertiaryContainer"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="0dp"
-        app:strokeWidth="0dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/categoryContainer">
@@ -241,7 +238,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="@dimen/inset"
+            android:paddingVertical="16dp">
 
             <TextView
                 android:id="@+id/backendBannerTitle"
