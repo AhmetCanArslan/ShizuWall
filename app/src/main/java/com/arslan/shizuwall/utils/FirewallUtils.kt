@@ -362,6 +362,17 @@ object FirewallUtils {
         }
     }
 
+    suspend fun switchWorkingMode(context: Context, prefs: SharedPreferences, mode: WorkingMode): Boolean {
+        val old = WorkingMode.of(context)
+        val live = loadFirewallEnabled(prefs) && WorkingMode.VPN in listOf(old, mode)
+        if (live && !(checkBackendReady(context, mode = mode) && toggle(context, prefs, false))) return false
+        setWorkingMode(context, prefs, mode)
+        if (!live || toggle(context, prefs, true)) return true
+        setWorkingMode(context, prefs, old)
+        toggle(context, prefs, true)
+        return false
+    }
+
     fun setWorkingMode(context: Context, prefs: SharedPreferences, mode: WorkingMode) {
         val vpn = mode == WorkingMode.VPN
         val all = prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty() +
@@ -389,10 +400,8 @@ object FirewallUtils {
 
     fun lockedInVpn(mode: FirewallMode): Boolean = mode.unavailableInVpn() && !shizukuReady()
 
-    fun checkBackendReady(context: Context, showToast: Boolean = true): Boolean {
-        val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
-        val mode = prefs.getString(MainActivity.KEY_WORKING_MODE, "SHIZUKU") ?: "SHIZUKU"
-        val error = when (mode) {
+    fun checkBackendReady(context: Context, showToast: Boolean = true, mode: WorkingMode = WorkingMode.of(context)): Boolean {
+        val error = when (mode.name) {
             "ROOT" -> if (RootShellExecutor.hasRootAccess()) 0 else R.string.root_not_found_message
             "LADB" -> if (PersistentDaemonManager(context).isDaemonRunning()) 0 else R.string.daemon_not_running
             "VPN" -> 0

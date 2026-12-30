@@ -113,16 +113,6 @@
                             android:text="@string/working_mode_vpn" />
                     </RadioGroup>
 
-                    <TextView
-                        android:id="@+id/tvWorkingModeLocked"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/working_mode_locked_to_vpn"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:textColor="?attr/colorError"
-                        android:visibility="gone" />
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnBackendMatrix"
                         style="@style/Widget.Material3Expressive.Button.TextButton"

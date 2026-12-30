@@ -1,5 +1,9 @@
 package com.arslan.shizuwall.ui
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.NonCancellable
+import androidx.activity.result.contract.ActivityResultContracts
+import android.net.VpnService
 import com.arslan.shizuwall.daemon.LadbStartService
 import com.arslan.shizuwall.utils.MultiUserApps
 import com.arslan.shizuwall.receivers.HelperReceiver
@@ -99,6 +103,12 @@ class BackendSettingsActivity : BaseActivity() {
         setupListeners()
     }
 
+    private val vpnConsent = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (it.resultCode != RESULT_OK) return@registerForActivityResult
+        checkWorkingModeRadio(WorkingMode.VPN)
+        commitWorkingMode(WorkingMode.VPN)
+    }
+
     private fun loadSettings() {
         switchAutoEnableOnShizukuStart.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_AUTO_ENABLE_ON_SHIZUKU_START, false)
         switchApplyRootRulesAfterReboot.isChecked = sharedPreferences.getBoolean(MainActivity.KEY_APPLY_ROOT_RULES_AFTER_REBOOT, false)
@@ -109,15 +119,6 @@ class BackendSettingsActivity : BaseActivity() {
 
         val workingMode = WorkingMode.of(this)
         checkWorkingModeRadio(workingMode)
-        val firewallOn = FirewallUtils.loadFirewallEnabled(sharedPreferences)
-        val locked = firewallOn && workingMode == WorkingMode.VPN
-        modeRadios.forEach { (mode, id) -> findViewById<RadioButton>(id).isEnabled = !firewallOn || (!locked && mode != WorkingMode.VPN) }
-        radioGroupWorkingMode.alpha = if (locked) 0.5f else 1f
-        findViewById<TextView>(R.id.tvWorkingModeLocked).apply {
-            isVisible = firewallOn
-            setText(if (locked) R.string.working_mode_locked_from_vpn else R.string.working_mode_locked_to_vpn)
-        }
-
         updateWorkingModeDependentUi(workingMode, restoreAutoEnable = false)
     }
 
@@ -292,7 +293,28 @@ class BackendSettingsActivity : BaseActivity() {
     }
 
     private fun commitWorkingMode(mode: WorkingMode) {
-        FirewallUtils.setWorkingMode(this, sharedPreferences, mode)
+        val consent = if (mode == WorkingMode.VPN && FirewallUtils.loadFirewallEnabled(sharedPreferences)) VpnService.prepare(this) else null
+        if (consent != null) {
+            checkWorkingModeRadio(WorkingMode.of(this))
+            vpnConsent.launch(consent)
+            return
+        }
+        setRadiosEnabled(false)
+        lifecycleScope.launch {
+            val switched = withContext(NonCancellable) {
+                FirewallUtils.switchWorkingMode(applicationContext, sharedPreferences, mode)
+            }
+            setRadiosEnabled(true)
+            setResult(RESULT_OK)
+            if (switched) onWorkingModeSwitched(mode) else checkWorkingModeRadio(WorkingMode.of(this@BackendSettingsActivity))
+        }
+    }
+
+    private fun setRadiosEnabled(enabled: Boolean) {
+        modeRadios.values.forEach { findViewById<RadioButton>(it).isEnabled = enabled }
+    }
+
+    private fun onWorkingModeSwitched(mode: WorkingMode) {
         if (mode != WorkingMode.ROOT) RootShellExecutor.shutdown()
         if (mode == WorkingMode.VPN && !sharedPreferences.getBoolean(MainActivity.KEY_SKIP_VPN_INFO, false)) {
             val view = layoutInflater.inflate(R.layout.dialog_shizuku_prompt, null)
@@ -306,7 +328,6 @@ class BackendSettingsActivity : BaseActivity() {
                 }
                 .show()
         }
-        setResult(RESULT_OK)
 
         TransitionManager.beginDelayedTransition(rootView, AutoTransition())
         updateWorkingModeDependentUi(mode, restoreAutoEnable = true)
