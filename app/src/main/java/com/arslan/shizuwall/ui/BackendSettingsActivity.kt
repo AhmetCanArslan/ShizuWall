@@ -184,14 +184,15 @@ class BackendSettingsActivity : BaseActivity() {
     }
 
     private fun helperRow(userId: Int, status: Int): View {
-        val pad = (16 * resources.displayMetrics.density).roundToInt()
+        val pad = resources.getDimensionPixelSize(R.dimen.inset)
+        val padV = pad * 2 / 3
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            minimumHeight = (64 * resources.displayMetrics.density).roundToInt()
+            minimumHeight = resources.getDimensionPixelSize(R.dimen.row_min_height)
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(pad, pad / 2, pad, pad / 2)
+            setPadding(pad, padV, pad, padV)
         }
-        listOf(MultiUserApps.userLabel(this, userId) to com.google.android.material.R.style.TextAppearance_Material3_BodyLarge, getString(status) to com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
+        listOf(MultiUserApps.userLabel(this, userId) to com.google.android.material.R.style.TextAppearance_Material3_TitleMedium_Emphasized, getString(status) to com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
             .forEach { (text, style) -> row.addView(TextView(this).apply { this.text = text; setTextAppearance(style) }) }
         if (status == R.string.helper_status_missing) {
             row.setBackgroundResource(TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }.resourceId)
@@ -206,7 +207,7 @@ class BackendSettingsActivity : BaseActivity() {
             }
         }
         if (status == R.string.helper_status_missing) return row
-        row.setPadding(pad, pad / 2, 0, pad / 2)
+        row.setPadding(pad, padV, 0, padV)
         return LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
             addView(row, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))

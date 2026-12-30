@@ -28,19 +28,10 @@
             android:paddingBottom="32dp">
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="8dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.Block">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -50,32 +41,24 @@
                         android:layout_marginBottom="16dp">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            style="@style/Widget.ShizuWall.RowIcon"
                             android:src="@drawable/adb_24px"
-                            app:tint="?attr/colorPrimary"
-                            android:layout_marginEnd="16dp"
                             android:contentDescription="@null" />
 
                         <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
+                            style="@style/Widget.ShizuWall.RowText">
 
                             <TextView
+                                style="@style/Widget.ShizuWall.RowTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/working_mode_title"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                                android:textColor="?android:attr/textColorPrimary" />
+                                android:text="@string/working_mode_title" />
 
                             <TextView
+                                style="@style/Widget.ShizuWall.RowSummary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/working_mode_summary"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                android:textColor="?android:attr/textColorSecondary" />
+                                android:text="@string/working_mode_summary" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -125,56 +108,33 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardSetLadb"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="8dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
                     android:id="@+id/layoutSetLadb"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="64dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:background="?attr/selectableItemBackground">
+                    style="@style/Widget.ShizuWall.Row.Clickable">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/adb_24px"
-                        app:tint="?attr/colorPrimary"
-                        android:layout_marginEnd="12dp"
+                        style="@style/Widget.ShizuWall.RowIcon"
+                        android:src="@drawable/ic_picon_wifi"
                         android:contentDescription="@null" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        style="@style/Widget.ShizuWall.RowText">
 
                         <TextView
                             android:id="@+id/tvSetLadbTitle"
+                            style="@style/Widget.ShizuWall.RowTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/set_ladb_title"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                            android:textColor="?android:attr/textColorPrimary" />
+                            android:text="@string/set_ladb_title" />
 
                         <TextView
                             android:id="@+id/tvSetLadbSummary"
+                            style="@style/Widget.ShizuWall.RowSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/set_ladb_summary"
-                            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                            android:textColor="?android:attr/textColorSecondary" />
+                            android:text="@string/set_ladb_summary" />
                     </LinearLayout>
 
                 </LinearLayout>
@@ -184,14 +144,8 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardVpnHelpers"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="8dp"
-                android:visibility="gone"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section"
+                android:visibility="gone">
 
                 <LinearLayout
                     android:id="@+id/layoutVpnHelpers"
@@ -201,139 +155,89 @@
                     android:paddingVertical="8dp">
 
                     <TextView
+                        style="@style/Widget.ShizuWall.RowTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="16dp"
-                        android:text="@string/helper_status_title"
-                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                        android:textColor="?android:attr/textColorPrimary" />
+                        android:layout_marginHorizontal="@dimen/inset"
+                        android:text="@string/helper_status_title" />
 
                     <TextView
                         android:id="@+id/tvNoProfiles"
+                        style="@style/Widget.ShizuWall.RowSummary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="16dp"
+                        android:layout_marginHorizontal="@dimen/inset"
                         android:text="@string/helper_status_none"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:textColor="?android:attr/textColorSecondary"
                         android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardAutoEnableOnShizukuStart"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="8dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="64dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="8dp">
+                    style="@style/Widget.ShizuWall.Row">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        style="@style/Widget.ShizuWall.RowIcon"
                         android:src="@drawable/ic_shizuku"
-                        app:tint="?attr/colorPrimary"
-                        android:layout_marginEnd="12dp"
                         android:contentDescription="@null" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        style="@style/Widget.ShizuWall.RowText">
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/auto_enable_on_shizuku_start"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                            android:textColor="?android:attr/textColorPrimary" />
+                            android:text="@string/auto_enable_on_shizuku_start" />
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/auto_enable_on_shizuku_start_description"
-                            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                            android:textColor="?android:attr/textColorSecondary" />
+                            android:text="@string/auto_enable_on_shizuku_start_description" />
                     </LinearLayout>
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchAutoEnableOnShizukuStart"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        app:thumbIcon="@drawable/check_24px"
-                        app:thumbIconTint="@color/switch_thumb_icon_tint" />
+                        style="@style/Widget.ShizuWall.RowSwitch" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardApplyRootRulesAfterReboot"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="8dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="64dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="8dp">
+                    style="@style/Widget.ShizuWall.Row">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/adb_24px"
-                        app:tint="?attr/colorPrimary"
-                        android:layout_marginEnd="12dp"
+                        style="@style/Widget.ShizuWall.RowIcon"
+                        android:src="@drawable/ic_picon_restart_alt"
                         android:contentDescription="@null" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        style="@style/Widget.ShizuWall.RowText">
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/apply_root_rules_after_reboot"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                            android:textColor="?android:attr/textColorPrimary" />
+                            android:text="@string/apply_root_rules_after_reboot" />
 
                         <TextView
                             android:id="@+id/tvApplyAfterRebootSummary"
+                            style="@style/Widget.ShizuWall.RowSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/apply_root_rules_after_reboot_description"
-                            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                            android:textColor="?android:attr/textColorSecondary" />
+                            android:text="@string/apply_root_rules_after_reboot_description" />
                     </LinearLayout>
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchApplyRootRulesAfterReboot"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        app:thumbIcon="@drawable/check_24px"
-                        app:thumbIconTint="@color/switch_thumb_icon_tint" />
+                        style="@style/Widget.ShizuWall.RowSwitch" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
