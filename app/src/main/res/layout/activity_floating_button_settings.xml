@@ -24,72 +24,48 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:paddingTop="8dp"
             android:paddingBottom="32dp">
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="72dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.Row">
+
+                    <ImageView
+                        style="@style/Widget.ShizuWall.RowIcon"
+                        android:src="@drawable/ic_picon_smartphone"
+                        android:contentDescription="@null" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        style="@style/Widget.ShizuWall.RowText">
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/floating_foreground"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                            android:textColor="?android:attr/textColorPrimary" />
+                            android:text="@string/floating_foreground" />
 
                         <TextView
                             android:id="@+id/tvForegroundDesc"
+                            style="@style/Widget.ShizuWall.RowSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/floating_foreground_desc"
-                            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                            android:textColor="?android:attr/textColorSecondary" />
+                            android:text="@string/floating_foreground_desc" />
                     </LinearLayout>
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchForeground"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        app:thumbIcon="@drawable/check_24px"
-                        app:thumbIconTint="@color/switch_thumb_icon_tint" />
+                        style="@style/Widget.ShizuWall.RowSwitch" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.SliderBlock">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -97,40 +73,36 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
+                        <ImageView
+                            style="@style/Widget.ShizuWall.RowIcon"
+                            android:src="@drawable/ic_picon_visibility"
+                            android:contentDescription="@null" />
+
                         <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
+                            style="@style/Widget.ShizuWall.RowText">
 
                             <TextView
+                                style="@style/Widget.ShizuWall.RowTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/floating_idle_opacity"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                                android:textColor="?android:attr/textColorPrimary" />
+                                android:text="@string/floating_idle_opacity" />
 
                             <TextView
+                                style="@style/Widget.ShizuWall.RowSummary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/floating_idle_opacity_desc"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                android:textColor="?android:attr/textColorSecondary" />
+                                android:text="@string/floating_idle_opacity_desc" />
                         </LinearLayout>
 
                         <TextView
                             android:id="@+id/tvOpacityValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleSmall.Emphasized"
-                            android:textColor="?attr/colorPrimary" />
+                            style="@style/Widget.ShizuWall.RowValue" />
                     </LinearLayout>
 
                     <com.google.android.material.slider.Slider
                         android:id="@+id/sliderOpacity"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        style="@style/Widget.ShizuWall.Slider"
+                        android:contentDescription="@string/floating_idle_opacity"
                         android:valueFrom="0"
                         android:valueTo="100"
                         android:stepSize="5" />
@@ -138,19 +110,10 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.SliderBlock">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -158,40 +121,36 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
+                        <ImageView
+                            style="@style/Widget.ShizuWall.RowIcon"
+                            android:src="@drawable/open_in_full_24px"
+                            android:contentDescription="@null" />
+
                         <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
+                            style="@style/Widget.ShizuWall.RowText">
 
                             <TextView
+                                style="@style/Widget.ShizuWall.RowTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/floating_size"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                                android:textColor="?android:attr/textColorPrimary" />
+                                android:text="@string/floating_size" />
 
                             <TextView
+                                style="@style/Widget.ShizuWall.RowSummary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/floating_size_desc"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                android:textColor="?android:attr/textColorSecondary" />
+                                android:text="@string/floating_size_desc" />
                         </LinearLayout>
 
                         <TextView
                             android:id="@+id/tvSizeValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleSmall.Emphasized"
-                            android:textColor="?attr/colorPrimary" />
+                            style="@style/Widget.ShizuWall.RowValue" />
                     </LinearLayout>
 
                     <com.google.android.material.slider.Slider
                         android:id="@+id/sliderSize"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        style="@style/Widget.ShizuWall.Slider"
+                        android:contentDescription="@string/floating_size"
                         android:valueFrom="40"
                         android:valueTo="96"
                         android:stepSize="4" />
@@ -199,19 +158,10 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.SliderBlock">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -219,40 +169,36 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
+                        <ImageView
+                            style="@style/Widget.ShizuWall.RowIcon"
+                            android:src="@drawable/timer_24dp"
+                            android:contentDescription="@null" />
+
                         <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
+                            style="@style/Widget.ShizuWall.RowText">
 
                             <TextView
+                                style="@style/Widget.ShizuWall.RowTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/floating_fade_delay"
-                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                                android:textColor="?android:attr/textColorPrimary" />
+                                android:text="@string/floating_fade_delay" />
 
                             <TextView
+                                style="@style/Widget.ShizuWall.RowSummary"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/floating_fade_delay_desc"
-                                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                                android:textColor="?android:attr/textColorSecondary" />
+                                android:text="@string/floating_fade_delay_desc" />
                         </LinearLayout>
 
                         <TextView
                             android:id="@+id/tvFadeDelayValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleSmall.Emphasized"
-                            android:textColor="?attr/colorPrimary" />
+                            style="@style/Widget.ShizuWall.RowValue" />
                     </LinearLayout>
 
                     <com.google.android.material.slider.Slider
                         android:id="@+id/sliderFadeDelay"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        style="@style/Widget.ShizuWall.Slider"
+                        android:contentDescription="@string/floating_fade_delay"
                         android:valueFrom="1"
                         android:valueTo="15"
                         android:stepSize="1" />
@@ -260,98 +206,68 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="72dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.Row">
+
+                    <ImageView
+                        style="@style/Widget.ShizuWall.RowIcon"
+                        android:src="@drawable/ic_picon_light_mode"
+                        android:contentDescription="@null" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        style="@style/Widget.ShizuWall.RowText">
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/floating_disable_dim"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                            android:textColor="?android:attr/textColorPrimary" />
+                            android:text="@string/floating_disable_dim" />
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/floating_disable_dim_desc"
-                            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                            android:textColor="?android:attr/textColorSecondary" />
+                            android:text="@string/floating_disable_dim_desc" />
                     </LinearLayout>
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchDisableDim"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        app:thumbIcon="@drawable/check_24px"
-                        app:thumbIconTint="@color/switch_thumb_icon_tint" />
+                        style="@style/Widget.ShizuWall.RowSwitch" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ShizuWall.CardView.Section">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="72dp"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp">
+                    style="@style/Widget.ShizuWall.Row">
+
+                    <ImageView
+                        style="@style/Widget.ShizuWall.RowIcon"
+                        android:src="@drawable/dock_to_right_24px"
+                        android:contentDescription="@null" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        style="@style/Widget.ShizuWall.RowText">
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/floating_edge_snap"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium.Emphasized"
-                            android:textColor="?android:attr/textColorPrimary" />
+                            android:text="@string/floating_edge_snap" />
 
                         <TextView
+                            style="@style/Widget.ShizuWall.RowSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/floating_edge_snap_desc"
-                            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                            android:textColor="?android:attr/textColorSecondary" />
+                            android:text="@string/floating_edge_snap_desc" />
                     </LinearLayout>
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchEdgeSnap"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        app:thumbIcon="@drawable/check_24px"
-                        app:thumbIconTint="@color/switch_thumb_icon_tint" />
+                        style="@style/Widget.ShizuWall.RowSwitch" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
