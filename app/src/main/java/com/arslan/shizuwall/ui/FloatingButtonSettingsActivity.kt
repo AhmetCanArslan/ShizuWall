@@ -102,6 +102,7 @@ class FloatingButtonSettingsActivity : BaseActivity() {
             updateFadeDelayLabel(v)
             sharedPreferences.edit().putInt(FloatingButtonService.KEY_FLOATING_FADE_DELAY, v).apply()
         }
+        listOf(switchForeground, switchEdgeSnap, switchDisableDim).forEach(::makeCardClickableForSwitch)
         switchForeground.setOnCheckedChangeListener { _, isChecked ->
             sharedPreferences.edit().putBoolean(FloatingButtonService.KEY_FLOATING_FRONT_APP, isChecked).apply()
         }

@@ -91,7 +91,7 @@ open class BaseActivity : AppCompatActivity() {
         }
         parent.isClickable = true
         parent.isFocusable = true
-        parent.setOnClickListener { if (switch.isEnabled) switch.toggle() }
+        parent.setOnClickListener { if (switch.isEnabled) switch.performClick() }
     }
 
     protected fun checkAndRequestNotificationPermission() {

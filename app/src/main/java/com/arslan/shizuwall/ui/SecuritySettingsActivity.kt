@@ -57,6 +57,8 @@ class SecuritySettingsActivity : BaseActivity() {
         switchBiometrics.setOnClickListener {
             AppLock.setBiometricsEnabled(this, switchBiometrics.isChecked)
         }
+        makeCardClickableForSwitch(switchAppLock)
+        makeCardClickableForSwitch(switchBiometrics)
 
         findViewById<LinearLayout>(R.id.rowChangePin).setOnClickListener {
             requireVerification { setupLauncher.launch(setupIntent()) }
