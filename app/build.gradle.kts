@@ -61,8 +61,14 @@ android {
                 "META-INF/versions/**",
                 "DebugProbesKt.bin",
                 "META-INF/maven/**",
-                "META-INF/proguard/**"
+                "META-INF/proguard/**",
+                "META-INF/*.version",
+                "META-INF/androidx/**",
+                "kotlin/**"
             )
+        }
+        dex {
+            useLegacyPackaging = true
         }
         jniLibs {
             useLegacyPackaging = false
