@@ -22,6 +22,7 @@ class FirewallVpnService : VpnService() {
 
     private var tun: ParcelFileDescriptor? = null
     private var monitor: BlockedAttemptMonitor? = null
+    private var built: Set<String>? = null
 
     @Volatile
     private var network = true to true
@@ -76,6 +77,7 @@ class FirewallVpnService : VpnService() {
         val next = if (added == 0) null else runCatching { builder.establish() }.getOrNull() ?: return false
         closeTun()
         tun = next
+        built = blocked
         val notify = getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             .getBoolean(MainActivity.KEY_NOTIFY_BLOCKED_ATTEMPTS, false)
         if (notify && next != null && targets.isNotEmpty()) {
@@ -119,10 +121,15 @@ class FirewallVpnService : VpnService() {
             override fun onServiceDisconnected(name: ComponentName?) = Unit
         }
 
-        fun apply(context: Context, keep: Boolean? = null, transform: (MutableSet<String>) -> Unit): Boolean {
+        fun apply(
+            context: Context,
+            keep: Boolean? = null,
+            onlyIfChanged: Boolean = false,
+            transform: (MutableSet<String>) -> Unit
+        ): Boolean {
             keep?.let { hold = it }
             val empty = synchronized(this) { state(context).apply(transform).isEmpty() }
-            instance?.let { return it.rebuild() }
+            instance?.let { return onlyIfChanged && it.tun != null && it.built == snapshot(context) || it.rebuild() }
             if (empty && !hold) return true
             return context.applicationContext
                 .bindService(Intent(context, FirewallVpnService::class.java), connection, Context.BIND_AUTO_CREATE)

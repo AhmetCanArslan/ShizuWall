@@ -8,6 +8,8 @@ import com.arslan.shizuwall.utils.AppKey
 import com.arslan.shizuwall.shell.ShellExecutor
 import com.arslan.shizuwall.shell.ShellResult
 import com.arslan.shizuwall.shizuku.ShizukuShellExecutor
+import com.arslan.shizuwall.ui.MainActivity
+import com.arslan.shizuwall.utils.FirewallUtils
 
 class VpnShellExecutor(private val context: Context) : ShellExecutor {
 
@@ -23,7 +25,9 @@ class VpnShellExecutor(private val context: Context) : ShellExecutor {
         val parsed = commands.mapNotNull { FirewallCommands.parseNetworking(it.trim()) }
         if (parsed.size != commands.size) return commands.map { exec(it) }
         val (secondary, main) = parsed.partition { AppKey.isSecondary(it.key) }
-        val result = update { keys ->
+        val foreground = FirewallUtils.firewallMode(context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE))
+            .requiresForegroundDetection()
+        val result = update(onlyIfChanged = foreground) { keys ->
             main.forEach { if (it.networkingEnabled) keys.remove(it.key) else keys.add(it.key) }
         }
         val helpers = secondary.groupBy { AppKey.userIdOf(it.key) }.mapValues { (userId, rules) ->
@@ -35,8 +39,11 @@ class VpnShellExecutor(private val context: Context) : ShellExecutor {
         return parsed.map { helpers[AppKey.userIdOf(it.key)].takeIf { _ -> AppKey.isSecondary(it.key) } ?: result }
     }
 
-    private fun update(keep: Boolean? = null, transform: (MutableSet<String>) -> Unit): ShellResult =
-        if (FirewallVpnService.apply(context, keep, transform)) OK else FAILED
+    private fun update(
+        keep: Boolean? = null,
+        onlyIfChanged: Boolean = false,
+        transform: (MutableSet<String>) -> Unit
+    ): ShellResult = if (FirewallVpnService.apply(context, keep, onlyIfChanged, transform)) OK else FAILED
 
     private companion object {
         val OK = ShellResult(0, "", "")
