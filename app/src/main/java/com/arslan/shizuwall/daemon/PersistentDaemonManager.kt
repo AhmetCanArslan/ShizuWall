@@ -166,7 +166,7 @@ class PersistentDaemonManager(private val context: Context) {
                 
                 val result = input.readText()
                 Log.d(TAG, "Received from daemon: $result")
-                return@withContext result
+                return@withContext result.ifEmpty { "Error: Daemon not responding - empty reply" }
                 
             } catch (e: java.net.SocketTimeoutException) {
                 Log.w(TAG, "Socket timeout for command: $command")
