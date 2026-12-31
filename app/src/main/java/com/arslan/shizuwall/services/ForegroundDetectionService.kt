@@ -325,6 +325,7 @@ class ForegroundDetectionService : Service() {
         if (confirm != null && confirm != packageName) {
             val blocked = sharedPreferences.getStringSet(MainActivity.KEY_ACTIVE_PACKAGES, emptySet()).orEmpty()
             if (packageName != lastManagedPackage && packageName in blocked) blockPackage(packageName)
+            reconcile.trySend(Unit)
             return
         }
         processPackageChange(packageName)
@@ -413,6 +414,7 @@ class ForegroundDetectionService : Service() {
                     currentForegroundPackage = previous
                     lastManagedPackage = previous
                     Log.d(TAG, "$previous returned to foreground — block cancelled")
+                    reconcile.trySend(Unit)
                     return
                 }
 
