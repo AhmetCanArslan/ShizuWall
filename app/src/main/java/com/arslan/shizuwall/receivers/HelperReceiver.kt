@@ -209,7 +209,9 @@ class HelperReceiver : BroadcastReceiver() {
             MultiUserApps.saveUserNames(context, result.stdout)
             val parked = prefs.getStringSet(MainActivity.KEY_VPN_PARKED_APPS, emptySet()).orEmpty().filterTo(mutableSetOf()) { AppKey.userIdOf(it) == userId }
             val keys = if (FirewallUtils.loadFirewallEnabled(prefs)) parked else emptySet()
-            val packages = keys.mapTo(mutableSetOf()) { AppKey.packageOf(it) }
+            send(context, userId, null, apps = true).second?.getStringArray(EXTRA_APPS)?.let { MultiUserApps.replaceUser(context, userId, it) }
+            val active = if (FirewallUtils.loadFirewallEnabled(prefs)) FirewallUtils.loadActivePackages(prefs) else emptySet()
+            val packages = (keys + clones(context, active, setOf(userId.toString()))).mapTo(mutableSetOf()) { AppKey.packageOf(it) }
             if (send(context, userId, packages).first != Activity.RESULT_OK) return@withContext false
             synchronized(sent) { sent[userId] = packages }
             val selected = prefs.getStringSet(MainActivity.KEY_SELECTED_APPS, emptySet()).orEmpty() + parked
