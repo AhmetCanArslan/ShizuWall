@@ -74,17 +74,18 @@ class FloatingButtonSettingsActivity : BaseActivity() {
             FloatingButtonService.KEY_FLOATING_DISABLE_DIM, false
         )
 
-        val vpn = WorkingMode.of(this) == WorkingMode.VPN && !FirewallUtils.shizukuReady()
-        switchForeground.isEnabled = !vpn
-        switchForeground.isChecked = !vpn && sharedPreferences.getBoolean(
-            FloatingButtonService.KEY_FLOATING_FRONT_APP, false
-        )
-        if (vpn) findViewById<TextView>(R.id.tvForegroundDesc).setText(R.string.vpn_mode_unavailable)
+        val needsShizuku = needsShizuku()
+        val frontApp = sharedPreferences.getBoolean(FloatingButtonService.KEY_FLOATING_FRONT_APP, false)
+        switchForeground.isEnabled = frontApp || !needsShizuku
+        switchForeground.isChecked = frontApp
+        if (needsShizuku) findViewById<TextView>(R.id.tvForegroundDesc).setText(R.string.vpn_mode_unavailable)
 
         updateOpacityLabel(opacity)
         updateSizeLabel(size)
         updateFadeDelayLabel(fadeDelay)
     }
+
+    private fun needsShizuku() = WorkingMode.of(this) == WorkingMode.VPN && !FirewallUtils.shizukuReady()
 
     private fun setupListeners() {
         sliderOpacity.addOnChangeListener { _, value, _ ->
@@ -105,6 +106,7 @@ class FloatingButtonSettingsActivity : BaseActivity() {
         listOf(switchForeground, switchEdgeSnap, switchDisableDim).forEach(::makeCardClickableForSwitch)
         switchForeground.setOnCheckedChangeListener { _, isChecked ->
             sharedPreferences.edit().putBoolean(FloatingButtonService.KEY_FLOATING_FRONT_APP, isChecked).apply()
+            switchForeground.isEnabled = isChecked || !needsShizuku()
         }
         switchEdgeSnap.setOnCheckedChangeListener { _, isChecked ->
             sharedPreferences.edit().putBoolean(FloatingButtonService.KEY_FLOATING_EDGE_SNAP, isChecked).apply()
