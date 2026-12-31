@@ -267,7 +267,7 @@ class ForegroundDetectionService : Service() {
             val consumer = launch {
                 for (key in samples) {
                     try {
-                        onForegroundSample(key)
+                        onForegroundSample(unitKey(key))
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
@@ -321,7 +321,7 @@ class ForegroundDetectionService : Service() {
         speculativelyAllowIfManaged(packageName)
 
         delay(SETTLE_RECHECK_MS)
-        val confirm = ForegroundTaskProbe.query(applicationContext)
+        val confirm = ForegroundTaskProbe.query(applicationContext)?.let(::unitKey)
         if (confirm != null && confirm != packageName) {
             val blocked = sharedPreferences.getStringSet(MainActivity.KEY_ACTIVE_PACKAGES, emptySet()).orEmpty()
             if (packageName != lastManagedPackage && packageName in blocked) blockPackage(packageName)
@@ -408,7 +408,7 @@ class ForegroundDetectionService : Service() {
                 pendingBlockPackage = previous
                 delay(BLOCK_CONFIRM_DELAY_MS)
 
-                val stillForeground = ForegroundTaskProbe.query(applicationContext)
+                val stillForeground = ForegroundTaskProbe.query(applicationContext)?.let(::unitKey)
                 if (stillForeground == previous) {
                     pendingBlockPackage = null
                     currentForegroundPackage = previous
@@ -445,6 +445,9 @@ class ForegroundDetectionService : Service() {
         }
         return false
     }
+
+    private fun unitKey(key: String): String =
+        if (key !in selectedPackages && isPackageSelected(key)) AppKey.packageOf(key) else key
 
     private fun shouldAlwaysSkipPackage(key: String): Boolean {
         val packageName = AppKey.packageOf(key)
