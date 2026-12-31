@@ -106,10 +106,17 @@ class HelperReceiver : BroadcastReceiver() {
 
         fun covers(prefs: SharedPreferences, key: String): Boolean = AppKey.userIdOf(key).toString() in users(prefs)
 
+        fun clones(context: Context, keys: Collection<String>, userIds: Set<String>? = null): List<String> {
+            if (MultiUserApps.isEnabled(context)) return emptyList()
+            val targets = userIds ?: users(context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE))
+            return MultiUserApps.cachedSnapshot(context).apps
+                .filter { it.packageName in keys && it.userId.toString() in targets }.map { it.key }
+        }
+
         suspend fun update(context: Context, userId: Int, transform: (MutableSet<String>) -> Unit): Boolean {
             val prefs = context.getSharedPreferences(MainActivity.PREF_NAME, Context.MODE_PRIVATE)
             val current = synchronized(sent) {
-                sent[userId] ?: FirewallUtils.loadActivePackages(prefs)
+                sent[userId] ?: FirewallUtils.loadActivePackages(prefs).let { it + clones(context, it) }
                     .filter { AppKey.userIdOf(it) == userId }.mapTo(mutableSetOf()) { AppKey.packageOf(it) }
             }
             val next = current.toMutableSet().apply(transform)

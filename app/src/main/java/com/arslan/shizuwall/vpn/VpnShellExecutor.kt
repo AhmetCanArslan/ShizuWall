@@ -30,7 +30,9 @@ class VpnShellExecutor(private val context: Context) : ShellExecutor {
         val result = update(onlyIfChanged = foreground) { keys ->
             main.forEach { if (it.networkingEnabled) keys.remove(it.key) else keys.add(it.key) }
         }
-        val helpers = secondary.groupBy { AppKey.userIdOf(it.key) }.mapValues { (userId, rules) ->
+        val clones = HelperReceiver.clones(context, main.mapTo(HashSet()) { it.key }).groupBy { AppKey.packageOf(it) }
+        val mirrored = main.flatMap { rule -> clones[rule.key].orEmpty().map { rule.copy(key = it) } }
+        val helpers = (mirrored + secondary).groupBy { AppKey.userIdOf(it.key) }.mapValues { (userId, rules) ->
             val ok = HelperReceiver.update(context, userId) { keys ->
                 rules.forEach { if (it.networkingEnabled) keys.remove(AppKey.packageOf(it.key)) else keys.add(AppKey.packageOf(it.key)) }
             }
