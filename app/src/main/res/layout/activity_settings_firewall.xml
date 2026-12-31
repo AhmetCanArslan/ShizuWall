@@ -309,6 +309,7 @@
                         android:indeterminate="true"
                         android:visibility="gone"
                         app:indicatorSize="26dp"
+                        app:showDelay="500"
                         app:trackThickness="3dp" />
                     </FrameLayout>
 

@@ -15,6 +15,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.NumberPicker
+import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
@@ -32,6 +33,7 @@ import com.arslan.shizuwall.utils.AppKey
 import com.arslan.shizuwall.utils.FirewallUtils
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.progressindicator.CircularProgressIndicator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -58,7 +60,7 @@ class FirewallSettingsActivity : BaseActivity() {
 
     private lateinit var radioGroupFirewallMode: RadioGroup
     private lateinit var vpnModeNotice: TextView
-    private lateinit var firewallModeProgress: View
+    private lateinit var firewallModeProgress: CircularProgressIndicator
     private val modeRadios = mapOf(
         R.id.radioModeDefault to FirewallMode.DEFAULT,
         R.id.radioModeAdaptive to FirewallMode.ADAPTIVE,
@@ -263,15 +265,15 @@ class FirewallSettingsActivity : BaseActivity() {
     }
 
     private fun setModeBusy(busy: Boolean) {
-        radioGroupFirewallMode.alpha = if (busy) 0.5f else 1f
         val vpn = WorkingMode.of(this) == WorkingMode.VPN
         vpnModeNotice.isVisible = vpn && FirewallMode.values().any { FirewallUtils.lockedInVpn(it) }
         radioGroupFirewallMode.children.forEach {
             val locked = vpn && modeRadios[it.id]?.let(FirewallUtils::lockedInVpn) == true
-            it.isEnabled = !busy && !locked
+            it.isEnabled = !locked
+            it.isClickable = !busy && it is RadioButton
             it.alpha = if (locked) 0.5f else 1f
         }
-        firewallModeProgress.isVisible = busy
+        if (busy) firewallModeProgress.show() else firewallModeProgress.hide()
     }
 
     private fun checkModeRadio(mode: FirewallMode) {
