@@ -51,7 +51,7 @@ class BootReceiver : BroadcastReceiver() {
             }
             return
         }
-        if (action != Intent.ACTION_BOOT_COMPLETED && action != Intent.ACTION_LOCKED_BOOT_COMPLETED) {
+        if (action != Intent.ACTION_BOOT_COMPLETED) {
             Log.d(TAG, "Ignoring action: $action")
             return
         }
@@ -103,11 +103,6 @@ class BootReceiver : BroadcastReceiver() {
             if (enabled && action == Intent.ACTION_BOOT_COMPLETED) {
                 maybeStartForegroundDetection(context, dpPrefs, normalPrefs)
             }
-            return
-        }
-
-        if (action == Intent.ACTION_LOCKED_BOOT_COMPLETED) {
-            Log.d(TAG, "Deferring reboot state handling until BOOT_COMPLETED")
             return
         }
 
