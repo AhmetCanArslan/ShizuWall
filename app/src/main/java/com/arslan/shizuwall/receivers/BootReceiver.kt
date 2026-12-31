@@ -18,6 +18,7 @@ import com.arslan.shizuwall.R
 import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.services.AppMonitorService
 import com.arslan.shizuwall.services.ForegroundDetectionService
+import com.arslan.shizuwall.services.ScreenLockMonitorService
 import com.arslan.shizuwall.shell.ShellExecutorProvider
 import com.arslan.shizuwall.ui.MainActivity
 import com.arslan.shizuwall.utils.AppKey
@@ -172,6 +173,7 @@ class BootReceiver : BroadcastReceiver() {
         if (firewallMode.requiresForegroundDetection()) {
             ForegroundDetectionService.start(context)
         }
+        ScreenLockMonitorService.sync(context)
     }
 
     private fun getDeviceProtectedPrefs(context: Context): SharedPreferences {
