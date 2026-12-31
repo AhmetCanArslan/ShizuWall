@@ -255,6 +255,7 @@ class MainActivity : BaseActivity() {
 
     private val binderReceivedListener = Shizuku.OnBinderReceivedListener {
         refreshBackendBanner()
+        ForegroundDetectionService.sync(this)
         if (currentWorkingMode() != WorkingMode.SHIZUKU) return@OnBinderReceivedListener
         if (!sharedPreferences.getBoolean(KEY_AUTO_ENABLE_ON_SHIZUKU_START, false)) {
             checkShizukuPermission()
