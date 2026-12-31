@@ -24,7 +24,7 @@ class FloatingButtonService : Service() {
 
     companion object {
         const val CHANNEL_ID = "floating_button_channel"
-        const val NOTIFICATION_ID = 4001
+        const val NOTIFICATION_ID = 4002
         const val KEY_FLOATING_BUTTON_ENABLED = "floating_button_enabled"
 
         const val KEY_FLOATING_IDLE_OPACITY = "floating_button_idle_opacity"
