@@ -156,7 +156,7 @@ object FirewallUtils {
         return targets
     }
 
-    suspend fun toggle(context: Context, prefs: SharedPreferences, enable: Boolean): Boolean {
+    suspend fun toggle(context: Context, prefs: SharedPreferences, enable: Boolean, strict: Boolean = false): Boolean {
         val targets = withContext(Dispatchers.Main) {
             when {
                 !checkBackendReady(context) -> null
@@ -164,7 +164,7 @@ object FirewallUtils {
                 else -> enableTargets(context, prefs)
             }
         } ?: return false
-        return if (enable) enable(context, prefs, targets) else disable(context, prefs)
+        return if (enable) enable(context, prefs, targets, strict) else disable(context, prefs)
     }
 
     suspend fun applyDelta(
@@ -274,11 +274,12 @@ object FirewallUtils {
         return putStringSet(MainActivity.KEY_SELECTED_APPS, next).putInt(MainActivity.KEY_SELECTED_COUNT, next.size)
     }
 
-    private suspend fun enable(context: Context, prefs: SharedPreferences, targets: EnableTargets): Boolean = withContext(Dispatchers.IO) {
+    private suspend fun enable(context: Context, prefs: SharedPreferences, targets: EnableTargets, strict: Boolean): Boolean = withContext(Dispatchers.IO) {
         val mode = firewallMode(prefs)
         val executor = ShellExecutorProvider.forContext(context)
         val successful = mutableListOf<String>()
         val stuck = mutableListOf<String>()
+        var nothingApplied = false
         stateLock.withLock {
             val chainOk = executor.exec(FirewallCommands.CHAIN3_ENABLE).isEffectivelySuccess
             if (chainOk) {
@@ -290,9 +291,10 @@ object FirewallUtils {
                 val results = executor.execBatch(FirewallCommands.blockAll(toBlock))
                 logFailures(context, toBlock, results)
                 toBlock.forEachIndexed { index, pkg -> if (results[index].isEffectivelySuccess) successful.add(pkg) }
+                nothingApplied = toBlock.isNotEmpty() && successful.isEmpty()
             }
 
-            if (chainOk && (successful.isNotEmpty() || mode.allowsDynamicSelection())) {
+            if (chainOk && !(strict && nothingApplied) && (successful.isNotEmpty() || mode.allowsDynamicSelection())) {
                 saveFirewallEnabled(context, prefs, true)
                 saveActivePackages(prefs, (successful + stuck).toSet())
                 if (prefs.getBoolean(FloatingButtonService.KEY_FLOATING_BUTTON_ENABLED, false)) {
@@ -373,7 +375,7 @@ object FirewallUtils {
                 .putBoolean(MainActivity.KEY_SKIP_ENABLE_CONFIRM, true)
                 .apply()
         }
-        if (!live || toggle(context, prefs, true)) return true
+        if (!live || toggle(context, prefs, true, strict = true)) return true
         setWorkingMode(context, prefs, old)
         prefs.edit().putString(MainActivity.KEY_FIREWALL_MODE, previousMode).apply()
         toggle(context, prefs, true)
