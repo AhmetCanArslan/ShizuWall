@@ -9,7 +9,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.core.app.NotificationCompat
 import com.arslan.shizuwall.R
-import com.arslan.shizuwall.WorkingMode
 import com.arslan.shizuwall.firewall.FirewallTargets
 import com.arslan.shizuwall.firewall.ForegroundTaskProbe
 import com.arslan.shizuwall.firewall.ForegroundTaskWatcher
@@ -390,7 +389,7 @@ class FloatingButtonService : Service() {
     private fun syncFrontAppWatch() {
         watchJob?.cancel()
         showFrontApp(null)
-        if (!frontAppEnabled() || !loadFirewallEnabled()) return
+        if (!frontAppControl() || !loadFirewallEnabled()) return
         watchJob = scope.launch(Dispatchers.IO) {
             val owner = Any()
             try {
@@ -410,10 +409,7 @@ class FloatingButtonService : Service() {
     private fun frontKey(key: String): String =
         if (MultiUserApps.isEnabled(this)) key else AppKey.packageOf(key)
 
-    private fun frontAppEnabled(): Boolean = sharedPreferences.getBoolean(KEY_FLOATING_FRONT_APP, false)
-
-    private fun frontAppControl(): Boolean =
-        frontAppEnabled() && (WorkingMode.of(this) != WorkingMode.VPN || FirewallUtils.shizukuReady())
+    private fun frontAppControl(): Boolean = sharedPreferences.getBoolean(KEY_FLOATING_FRONT_APP, false)
 
     private fun onFabClicked() {
         if (frontAppControl()) toggleFrontApp() else toggleFirewall()
