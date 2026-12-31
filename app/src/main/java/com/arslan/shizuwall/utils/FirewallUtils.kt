@@ -366,9 +366,16 @@ object FirewallUtils {
         val old = WorkingMode.of(context)
         val live = loadFirewallEnabled(prefs) && WorkingMode.VPN in listOf(old, mode)
         if (live && !(checkBackendReady(context, mode = mode) && toggle(context, prefs, false))) return false
+        val previousMode = prefs.getString(MainActivity.KEY_FIREWALL_MODE, null)
         setWorkingMode(context, prefs, mode)
+        if (mode == WorkingMode.VPN && old != mode && lockedInVpn(firewallMode(prefs))) {
+            prefs.edit().putString(MainActivity.KEY_FIREWALL_MODE, FirewallMode.ADAPTIVE.name)
+                .putBoolean(MainActivity.KEY_SKIP_ENABLE_CONFIRM, true)
+                .apply()
+        }
         if (!live || toggle(context, prefs, true)) return true
         setWorkingMode(context, prefs, old)
+        prefs.edit().putString(MainActivity.KEY_FIREWALL_MODE, previousMode).apply()
         toggle(context, prefs, true)
         return false
     }
@@ -387,10 +394,6 @@ object FirewallUtils {
             .putInt(MainActivity.KEY_SELECTED_COUNT, next.size)
             .putStringSet(MainActivity.KEY_VPN_PARKED_APPS, parked)
         if (vpn && !loadFirewallEnabled(prefs)) edit.remove(MainActivity.KEY_FIREWALL_ENABLED)
-        if (vpn && lockedInVpn(firewallMode(prefs))) {
-            edit.putString(MainActivity.KEY_FIREWALL_MODE, FirewallMode.ADAPTIVE.name)
-                .putBoolean(MainActivity.KEY_SKIP_ENABLE_CONFIRM, true)
-        }
         edit.apply()
     }
 
