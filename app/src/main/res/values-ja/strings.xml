@@ -508,6 +508,7 @@
     <string name="backend_banner_message_shizuku">アプリをブロックするには、Shizuku が実行中で権限が許可されている必要があります。</string>
     <string name="backend_banner_message_ladb">アプリをブロックするには ShizuWall のヘルパーが必要です。ワイヤレス デバッグでペア設定して起動してください。</string>
     <string name="backend_banner_message_root">アプリをブロックするには root 権限が必要です。</string>
+    <string name="backend_banner_message_foreground">選択中のファイアウォールモードでは、開いているアプリを判別するために Shizuku が必要です。Shizuku が再び実行されるまで、アプリの切り替え処理は一時停止します。</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">アプリをブロックするには VPN の許可が必要です。別の VPN が「常時接続」に設定されている場合は、先にオフにしてください。</string>
     <string name="vpn_mode_info">VPN モードは、ヘルパーをインストールした後にのみ他のプロファイルのアプリをブロックします。インストールには一度だけ Shizuku、LADB または root が必要です。スマートフォアグラウンド、フォーカストラッカー、ハイブリッドには Shizuku の実行が必要です。セキュリティフォルダには対応していません。そこに ShizuWall を個別にインストールして Shizuku モードを使用してください。</string>

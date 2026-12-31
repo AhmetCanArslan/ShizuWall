@@ -506,6 +506,7 @@
     <string name="backend_banner_message_shizuku">O ShizuWall precisa que o Shizuku esteja em execução e com a permissão concedida antes de bloquear qualquer app.</string>
     <string name="backend_banner_message_ladb">O ShizuWall precisa do serviço auxiliar em execução para bloquear apps. Pareie pela depuração por Wi-Fi para iniciá-lo.</string>
     <string name="backend_banner_message_root">O ShizuWall precisa de acesso root antes de bloquear qualquer app.</string>
+    <string name="backend_banner_message_foreground">O modo de firewall selecionado precisa do Shizuku para saber qual app está aberto. A alternância entre apps fica pausada até o Shizuku voltar a rodar.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">O ShizuWall precisa da permissão de VPN antes de bloquear qualquer app. Se outra VPN estiver definida como \"VPN sempre ativa\", desative-a primeiro.</string>
     <string name="vpn_mode_info">O modo VPN bloqueia apps de outros perfis somente após instalar o auxiliar neles, o que exige Shizuku, LADB ou root uma vez. Primeiro plano inteligente, Focus Tracker e Híbrido exigem o Shizuku em execução. A Pasta Segura não é suportada: instale o ShizuWall nela separadamente e use o modo Shizuku.</string>

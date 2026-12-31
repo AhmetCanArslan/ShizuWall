@@ -505,6 +505,7 @@
     <string name="backend_banner_message_shizuku">ShizuWall 需要 Shizuku 正在运行并已授予权限，才能拦截应用。</string>
     <string name="backend_banner_message_ladb">ShizuWall 需要先运行辅助服务才能阻止应用。请通过无线调试配对来启动它。</string>
     <string name="backend_banner_message_root">ShizuWall 需要 root 权限才能拦截应用。</string>
+    <string name="backend_banner_message_foreground">所选防火墙模式需要 Shizuku 来识别当前打开的应用。在 Shizuku 重新运行之前，应用切换处理将暂停。</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall 需要 VPN 权限才能拦截应用。如果其他 VPN 已设为\"始终开启\"，请先将其关闭。</string>
     <string name="vpn_mode_info">VPN 模式仅在其他配置文件中安装助手后才会阻止其中的应用,安装需要一次 Shizuku、LADB 或 root。智能前台、专注追踪和混合模式需要 Shizuku 正在运行。不支持安全文件夹:请在其中单独安装 ShizuWall 并使用 Shizuku 模式。</string>

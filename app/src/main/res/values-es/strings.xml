@@ -508,6 +508,7 @@
     <string name="backend_banner_message_shizuku">ShizuWall necesita que Shizuku esté en ejecución y con el permiso concedido antes de poder bloquear aplicaciones.</string>
     <string name="backend_banner_message_ladb">ShizuWall necesita su servicio auxiliar en ejecución para bloquear apps. Vincula con la depuración inalámbrica para iniciarlo.</string>
     <string name="backend_banner_message_root">ShizuWall necesita acceso root antes de poder bloquear aplicaciones.</string>
+    <string name="backend_banner_message_foreground">El modo de cortafuegos seleccionado necesita Shizuku para saber qué aplicación está abierta. El cambio entre aplicaciones queda en pausa hasta que Shizuku vuelva a ejecutarse.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall necesita el permiso de VPN antes de poder bloquear aplicaciones. Si otra VPN está configurada como «VPN siempre activada», desactívala primero.</string>
     <string name="vpn_mode_info">El modo VPN bloquea apps de otros perfiles solo después de instalar allí el ayudante, lo que requiere Shizuku, LADB o root una vez. Primer plano inteligente, Focus Tracker e Híbrido requieren que Shizuku esté en ejecución. La Carpeta Segura no es compatible: instala ShizuWall allí por separado y usa el modo Shizuku.</string>

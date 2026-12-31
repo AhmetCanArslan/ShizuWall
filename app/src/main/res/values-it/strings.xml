@@ -507,6 +507,7 @@
     <string name="backend_banner_message_shizuku">ShizuWall richiede che Shizuku sia in esecuzione e che l\'autorizzazione sia concessa prima di poter bloccare le app.</string>
     <string name="backend_banner_message_ladb">ShizuWall ha bisogno del servizio di supporto attivo per bloccare le app. Associa con il debug wireless per avviarlo.</string>
     <string name="backend_banner_message_root">ShizuWall richiede l\'accesso root prima di poter bloccare le app.</string>
+    <string name="backend_banner_message_foreground">La modalità firewall selezionata richiede Shizuku per sapere quale app è aperta. Il passaggio tra app è in pausa finché Shizuku non torna in esecuzione.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall richiede l\'autorizzazione VPN prima di poter bloccare le app. Se un\'altra VPN è impostata come «VPN sempre attiva», disattivala prima.</string>
     <string name="vpn_mode_info">La modalità VPN blocca le app di altri profili solo dopo l\'installazione dell\'helper, che richiede Shizuku, LADB o root una volta. Primo piano intelligente, Focus Tracker e Ibrida richiedono Shizuku in esecuzione. La Cartella sicura non è supportata: installa ShizuWall lì separatamente e usa la modalità Shizuku.</string>

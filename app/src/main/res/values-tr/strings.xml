@@ -506,6 +506,7 @@
     <string name="backend_banner_message_shizuku">ShizuWall herhangi bir uygulamayı engelleyebilmek için Shizuku\'nun çalışmasına ve izin verilmesine ihtiyaç duyar.</string>
     <string name="backend_banner_message_ladb">ShizuWall\'un uygulamaları engelleyebilmesi için yardımcı servisin çalışması gerekir. Başlatmak için Kablosuz hata ayıklama ile eşleştirin.</string>
     <string name="backend_banner_message_root">ShizuWall herhangi bir uygulamayı engelleyebilmek için root erişimine ihtiyaç duyar.</string>
+    <string name="backend_banner_message_foreground">Seçili firewall modu, hangi uygulamanın açık olduğunu görmek için Shizuku\'ya ihtiyaç duyar. Shizuku yeniden çalışana kadar uygulama takibi duraklatılır.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall herhangi bir uygulamayı engelleyebilmek için VPN iznine ihtiyaç duyar. Başka bir VPN \"Her zaman açık\" olarak ayarlıysa önce onu kapatın.</string>
     <string name="vpn_mode_info">VPN modu diğer profillerdeki uygulamaları yalnızca oraya helper kurulduktan sonra engeller; bunun için bir kez Shizuku, LADB veya root gerekir. Akıllı Ön Plan, Odak Takibi ve Hibrit için Shizuku\'nun çalışıyor olması gerekir. Güvenli Klasör desteklenmez: ShizuWall\'ı oraya ayrıca kurup Shizuku modunu kullanın.</string>

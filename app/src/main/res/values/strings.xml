@@ -508,6 +508,7 @@
     <string name="backend_banner_message_shizuku">ShizuWall needs Shizuku running and permission granted before it can block any app.</string>
     <string name="backend_banner_message_ladb">ShizuWall needs its helper service running before it can block apps. Pair with Wireless debugging to start it.</string>
     <string name="backend_banner_message_root">ShizuWall needs root access before it can block any app.</string>
+    <string name="backend_banner_message_foreground">The selected firewall mode needs Shizuku to see which app is open. App switching is paused until Shizuku is running again.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">ShizuWall needs VPN permission before it can block any app. If another VPN is set to Always-on, turn that off first.</string>
     <string name="vpn_mode_info">VPN mode blocks apps in other profiles only after the helper is installed there, which needs Shizuku, LADB or root once. Smart Foreground, Focus Tracker and Hybrid need Shizuku to be running. Secure Folder is not supported: install ShizuWall there separately and use Shizuku mode.</string>

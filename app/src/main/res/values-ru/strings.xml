@@ -510,6 +510,7 @@
     <string name="backend_banner_message_shizuku">Чтобы блокировать приложения, ShizuWall нужен запущенный Shizuku с выданным разрешением.</string>
     <string name="backend_banner_message_ladb">Чтобы блокировать приложения, ShizuWall нужна запущенная вспомогательная служба. Выполните сопряжение по Wi-Fi, чтобы запустить её.</string>
     <string name="backend_banner_message_root">Чтобы блокировать приложения, ShizuWall нужен root-доступ.</string>
+    <string name="backend_banner_message_foreground">Выбранному режиму файрвола нужен Shizuku, чтобы определять открытое приложение. Переключение между приложениями приостановлено, пока Shizuku не запустится снова.</string>
     <string name="working_mode_vpn">VPN</string>
     <string name="vpn_permission_required">Чтобы блокировать приложения, ShizuWall нужно разрешение VPN. Если для другого VPN включён режим «Постоянная VPN», сначала отключите его.</string>
     <string name="vpn_mode_info">Режим VPN блокирует приложения в других профилях только после установки туда помощника, для чего один раз нужен Shizuku, LADB или root. Для режимов «Умный передний план», Focus Tracker и «Гибридный» нужен запущенный Shizuku. Защищённая папка не поддерживается: установите ShizuWall туда отдельно и используйте режим Shizuku.</string>

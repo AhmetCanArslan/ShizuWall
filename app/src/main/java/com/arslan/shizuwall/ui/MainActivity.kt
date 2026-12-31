@@ -291,7 +291,8 @@ class MainActivity : BaseActivity() {
     }
 
     private val binderDeadListener = Shizuku.OnBinderDeadListener {
-        if (currentWorkingMode() != WorkingMode.SHIZUKU) return@OnBinderDeadListener
+        refreshBackendBanner()
+        if (currentWorkingMode() != WorkingMode.SHIZUKU || firewallMode.requiresForegroundDetection()) return@OnBinderDeadListener
 
         Toast.makeText(this, getString(R.string.shizuku_service_dead), Toast.LENGTH_SHORT).show()
         finish()
@@ -2147,8 +2148,12 @@ class MainActivity : BaseActivity() {
     private fun refreshBackendBanner() {
         if (!::backendBanner.isInitialized) return
 
+        val mode = currentWorkingMode()
+        val paused = firewallMode.requiresForegroundDetection() &&
+            (mode == WorkingMode.SHIZUKU || mode == WorkingMode.VPN) && !FirewallUtils.shizukuReady()
+
         lifecycleScope.launch {
-            val ready = withContext(Dispatchers.IO) {
+            val ready = !paused && withContext(Dispatchers.IO) {
                 try {
                     com.arslan.shizuwall.utils.FirewallUtils.checkBackendReady(this@MainActivity, showToast = false)
                 } catch (_: Throwable) {
@@ -2160,15 +2165,22 @@ class MainActivity : BaseActivity() {
             backendBanner.visibility = if (ready) View.GONE else View.VISIBLE
             if (ready) return@launch
 
-            val mode = currentWorkingMode()
+            findViewById<TextView>(R.id.backendBannerTitle).setText(
+                when {
+                    !paused -> R.string.backend_banner_title
+                    Shizuku.pingBinder() -> R.string.shizuku_permission_required
+                    else -> R.string.shizuku_not_running
+                }
+            )
             backendBannerMessage.setText(
-                when (mode) {
-                    WorkingMode.LADB -> R.string.backend_banner_message_ladb
-                    WorkingMode.ROOT -> R.string.backend_banner_message_root
+                when {
+                    paused -> R.string.backend_banner_message_foreground
+                    mode == WorkingMode.LADB -> R.string.backend_banner_message_ladb
+                    mode == WorkingMode.ROOT -> R.string.backend_banner_message_root
                     else -> R.string.backend_banner_message_shizuku
                 }
             )
-            val shizuku = mode == WorkingMode.SHIZUKU
+            val shizuku = paused || mode == WorkingMode.SHIZUKU
             backendBannerAction.setText(if (shizuku) R.string.shizuku_setup_guide else R.string.backend_banner_action)
             backendBannerOpenShizuku.visibility = if (shizuku) View.VISIBLE else View.GONE
         }
@@ -2180,7 +2192,7 @@ class MainActivity : BaseActivity() {
     private fun openBackendSetup() {
         val intent = when (currentWorkingMode()) {
             WorkingMode.LADB -> Intent(this, com.arslan.shizuwall.LadbSetupActivity::class.java)
-            WorkingMode.ROOT, WorkingMode.VPN -> Intent(this, BackendSettingsActivity::class.java)
+            WorkingMode.ROOT -> Intent(this, BackendSettingsActivity::class.java)
             else -> Intent(this, ShizukuSetupActivity::class.java)
         }
         try { startActivity(intent) } catch (_: Exception) { }
