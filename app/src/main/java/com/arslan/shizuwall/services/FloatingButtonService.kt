@@ -32,6 +32,8 @@ class FloatingButtonService : Service() {
         const val KEY_FLOATING_EDGE_SNAP = "floating_button_edge_snap"
         const val KEY_FLOATING_DISABLE_DIM = "floating_button_disable_dim"
         const val KEY_FLOATING_FRONT_APP = "floating_button_front_app_control"
+        private const val KEY_FLOATING_ON_RIGHT = "floating_button_on_right"
+        private const val KEY_FLOATING_Y = "floating_button_y"
 
         private const val WATCH_CHECK_MS = 60_000L
 
@@ -64,8 +66,6 @@ class FloatingButtonService : Service() {
 
     private var snappedRight = true   
     private var isTucked = false      
-    private var lastX = 0
-    private var lastY = 0
     private var inactivityJob: Job? = null
     private var watchJob: Job? = null
     private var frontApp: String? = null
@@ -173,8 +173,10 @@ class FloatingButtonService : Service() {
         fabIcon = floatingView?.findViewById(R.id.fabFirewallIcon)
         fabIcon?.layoutParams = FrameLayout.LayoutParams(iconSizePx, iconSizePx, Gravity.CENTER)
 
-        snappedRight = true
+        snappedRight = sharedPreferences.getBoolean(KEY_FLOATING_ON_RIGHT, true)
         isTucked = false
+        val screen = resources.displayMetrics
+        val maxY = (screen.heightPixels - sizePx) / 2
 
         val params = WindowManager.LayoutParams(
             sizePx,
@@ -186,8 +188,8 @@ class FloatingButtonService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
-            x = lastX
-            y = lastY
+            x = if (snappedRight) 0 else screen.widthPixels - sizePx
+            y = sharedPreferences.getInt(KEY_FLOATING_Y, 0).coerceIn(-maxY, maxY)
         }
         layoutParams = params
 
@@ -255,12 +257,11 @@ class FloatingButtonService : Service() {
                     longPress?.cancel()
                     if (moved) {
                         snapToEdge()
+                        sharedPreferences.edit().putBoolean(KEY_FLOATING_ON_RIGHT, snappedRight).putInt(KEY_FLOATING_Y, params.y).apply()
                     } else if (event.action == MotionEvent.ACTION_UP && !wasTucked && !longPressed) {
                         val held = event.eventTime - event.downTime >= ViewConfiguration.getLongPressTimeout()
                         if (held && frontAppControl()) toggleFirewall() else onFabClicked()
                     }
-                    lastX = params.x
-                    lastY = params.y
                     resetInactivityTimer()
                     true
                 }
