@@ -543,10 +543,10 @@ class ForegroundDetectionService : Service() {
 
                 sharedPreferences.edit()
                     .putStringSet(MainActivity.KEY_ACTIVE_PACKAGES, currentActive)
-                    .putString(MainActivity.KEY_SMART_FOREGROUND_APP, "")
+                    .putString(MainActivity.KEY_SMART_FOREGROUND_APP, lastManagedPackage.orEmpty())
                     .apply()
 
-                withContext(Dispatchers.Main) { updateNotification(null) }
+                withContext(Dispatchers.Main) { updateNotification(lastManagedPackage) }
             } catch (e: Exception) {
                 Log.e(TAG, "Error blocking $packageName", e)
             }
